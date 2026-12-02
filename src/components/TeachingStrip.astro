@@ -1,0 +1,95 @@
+---
+const { showLink = true } = Astro.props;
+
+const courses = [
+  'Artificial Intelligence',
+  'Machine Learning',
+  'Deep Learning',
+  'Computer Vision',
+  'Digital Image Processing',
+  'Python for AI',
+];
+---
+
+<section class="teaching" aria-labelledby="teaching-heading">
+  <div class="container teaching-inner">
+    <div class="teaching-text">
+      <span class="section-label">TEACHING</span>
+      <h2 id="teaching-heading" class="teaching-title">Teaching &amp; Courses</h2>
+      <p>
+        Courses taught to engineering students at Saveetha Engineering College,
+        Chennai, alongside open learning resources for anyone.
+      </p>
+      {showLink && (
+        <a href="/learning/" class="teaching-link">Explore learning resources →</a>
+      )}
+    </div>
+
+    <ul class="course-list">
+      {courses.map((course) => <li>{course}</li>)}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .teaching {
+    padding: 56px 0;
+    border-block: 1px solid #e2e8f0;
+    background: #f8fafc;
+  }
+
+  .teaching-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .teaching-title {
+    margin: 10px 0;
+    color: #172554;
+    font-family: Manrope, sans-serif;
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 800;
+    letter-spacing: -.8px;
+  }
+
+  .teaching-text p {
+    max-width: 520px;
+    margin: 0 0 16px;
+    color: #64748b;
+    font-size: 14px;
+  }
+
+  .teaching-link {
+    color: #4338ca;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .course-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .course-list li {
+    padding: 9px 15px;
+    border: 1px solid #c7d2fe;
+    border-radius: 999px;
+    background: #fff;
+    color: #3730a3;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 850px) {
+    .teaching-inner {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+  }
+</style>

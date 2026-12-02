@@ -1,38 +1,53 @@
-<section class="updates">
-  <div class="container updates-inner">
-    <div class="updates-heading">
-      <span class="live-dot"></span>
-      <span class="updates-label">WHAT'S NEW</span>
+---
+import { news } from '../data/news';
+---
+
+<section class="updates" aria-labelledby="whats-new-heading">
+  <div class="container">
+    <div class="updates-top">
+      <div class="updates-heading">
+        <span class="live-dot" aria-hidden="true"></span>
+        <h2 id="whats-new-heading" class="updates-label">WHAT'S NEW</h2>
+      </div>
+
+      <a href="/insights/" class="updates-link">All updates →</a>
     </div>
 
-    <div class="updates-content">
-      <p>Explore the latest developments across research, innovation, teaching and technology.</p>
-    </div>
-
-    <a href="/insights/" class="updates-link">
-      Explore Updates <span aria-hidden="true">→</span>
-    </a>
+    <ul class="updates-list">
+      {news.map((item) => (
+        <li>
+          <a href={item.href} target="_blank" rel="noopener noreferrer">
+            <span class="update-meta">
+              <span class="update-when">{item.when}</span>
+              <span class="update-tag">{item.tag}</span>
+            </span>
+            <span class="update-title">{item.title} ↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 <style>
   .updates {
+    padding: 26px 0 30px;
     border-bottom: 1px solid #e2e8f0;
     background: #f8fafc;
   }
 
-  .updates-inner {
-    min-height: 76px;
+  .updates-top {
     display: flex;
     align-items: center;
-    gap: 25px;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
   }
 
   .updates-heading {
     display: flex;
     align-items: center;
     gap: 9px;
-    flex-shrink: 0;
   }
 
   .live-dot {
@@ -43,43 +58,76 @@
   }
 
   .updates-label {
+    margin: 0;
     color: #172554;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 800;
     letter-spacing: 1.4px;
   }
 
-  .updates-content {
-    flex: 1;
-  }
-
-  .updates-content p {
-    margin: 0;
-    color: #64748b;
-    font-size: 13px;
-  }
-
   .updates-link {
-    flex-shrink: 0;
-    color: #4f46e5;
-    font-size: 12px;
+    color: #4338ca;
+    font-size: 13px;
     font-weight: 700;
   }
 
-  @media(max-width: 640px) {
-    .updates-inner {
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      padding-block: 15px;
-    }
+  .updates-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
 
-    .updates-content {
-      order: 3;
-      flex-basis: 100%;
-    }
+  .updates-list a {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px 18px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
 
-    .updates-link {
-      margin-left: auto;
+  .updates-list a:hover {
+    border-color: #c7d2fe;
+    box-shadow: 0 8px 22px #1725540d;
+  }
+
+  .update-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .update-when {
+    color: #4338ca;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .update-tag {
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 11px;
+    font-weight: 700;
+  }
+
+  .update-title {
+    color: #334155;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .updates-list {
+      grid-template-columns: 1fr;
     }
   }
 </style>

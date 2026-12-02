@@ -44,6 +44,16 @@ button {
   font: inherit;
 }
 
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #4f46e5;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
 .container {
   width: min(var(--container), calc(100% - 48px));
   margin-inline: auto;
