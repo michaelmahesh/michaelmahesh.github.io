@@ -1,43 +1,69 @@
-
 ---
 import MainLayout from '../layouts/MainLayout.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
+import StatsStrip from '../components/StatsStrip.astro';
 import WhatsNew from '../components/WhatsNew.astro';
-import AcademicHighlights from '../components/AcademicHighlights.astro';
-import InsightsSection from '../components/InsightsSection.astro';
-import StartupSection from '../components/StartupSection.astro';
-import ProjectSection from '../components/ProjectSection.astro';
+import ResearchThemes from '../components/ResearchThemes.astro';
 import PublicationSection from '../components/PublicationSection.astro';
+import ProjectSection from '../components/ProjectSection.astro';
+import TeachingStrip from '../components/TeachingStrip.astro';
+import StartupSection from '../components/StartupSection.astro';
+import InsightsSection from '../components/InsightsSection.astro';
 import Footer from '../components/Footer.astro';
+
+// Structured data so search engines can connect this site to the academic profiles.
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'K. Michael Mahesh',
+  honorificPrefix: 'Dr.',
+  jobTitle: 'Professor, Department of Electronics and Communication Engineering',
+  url: 'https://michaelmahesh.github.io/',
+  image: 'https://michaelmahesh.github.io/images/profile.jpg',
+  worksFor: {
+    '@type': 'CollegeOrUniversity',
+    name: 'Saveetha Engineering College',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chennai',
+      addressCountry: 'IN',
+    },
+  },
+  knowsAbout: [
+    'Deep Learning',
+    'Computer Vision',
+    'Medical Image Analysis',
+    'Advanced Driver Assistance Systems',
+    'Generative AI',
+    'Agentic AI',
+  ],
+  sameAs: [
+    'https://orcid.org/0000-0002-9948-5743',
+    'https://scholar.google.com/citations?user=YxDQyvIAAAAJ&hl=en',
+    'https://www.scopus.com/authid/detail.uri?authorId=57202852137',
+    'https://www.webofscience.com/wos/author/record/AAU-5370-2021',
+    'https://www.linkedin.com/in/michaelmahesh/',
+    'https://github.com/michaelmahesh',
+    'https://medium.com/@michaelmahesh',
+  ],
+};
 ---
 
-<MainLayout>
+<MainLayout schema={personSchema}>
   <Header />
 
-  <main>
-    <!-- 1. Hero / Academic Profile -->
+  <main id="top">
     <Hero />
-
-    <!-- 2. Latest Updates -->
+    <StatsStrip />
     <WhatsNew />
-
-    <!-- 3. Academic & Research Highlights -->
-    <AcademicHighlights />
-
-    <!-- 4. Research Insights & Blogs -->
-    <InsightsSection />
-
-    <!-- 5. Innovation & Startup Portfolio -->
-    <StartupSection />
-
-    <!-- 6. Research & Technical Projects -->
-    <ProjectSection />
-
-    <!-- 7. Complete Research Publications -->
+    <ResearchThemes />
     <PublicationSection />
+    <ProjectSection />
+    <TeachingStrip />
+    <StartupSection />
+    <InsightsSection />
   </main>
 
-  <!-- 8. Connect & Contact -->
   <Footer />
 </MainLayout>

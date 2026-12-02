@@ -1,0 +1,93 @@
+---
+import { publications } from '../data/publications';
+
+const journalPapers = publications.filter((paper) => paper.type === 'Journal Article');
+const topQuartile = publications.filter(
+  (paper) => paper.quartile === 'Q1' || paper.quartile === 'Q2'
+);
+
+const stats = [
+  { value: String(publications.length), label: 'Publications', note: `${journalPapers.length} journal articles` },
+  { value: String(topQuartile.length), label: 'Q1 / Q2 papers', note: 'Journal articles' },
+  { value: '6', label: 'Ph.D. scholars guided', note: 'Anna University' },
+  { value: '3', label: 'Patents', note: '1 granted · 2 under examination' },
+  { value: '15+', label: 'Years of teaching', note: 'Since 2011' },
+];
+---
+
+<section class="stats" aria-label="Career at a glance">
+  <div class="container">
+    <dl class="stats-grid">
+      {stats.map((stat) => (
+        <div class="stat">
+          <dt>{stat.label}</dt>
+          <dd class="stat-value">{stat.value}</dd>
+          <dd class="stat-note">{stat.note}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .stats {
+    padding: 34px 0;
+    border-bottom: 1px solid #e2e8f0;
+    background: #fff;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin: 0;
+  }
+
+  .stat {
+    display: flex;
+    flex-direction: column;
+    padding: 4px 0 4px 16px;
+    border-left: 3px solid #c7d2fe;
+  }
+
+  dt {
+    order: 2;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .stat-value {
+    order: 1;
+    color: #172554;
+    font-family: Manrope, sans-serif;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+
+  .stat-note {
+    order: 3;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  @media (max-width: 960px) {
+    .stats-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 24px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

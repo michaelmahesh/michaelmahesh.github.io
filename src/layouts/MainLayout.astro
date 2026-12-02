@@ -4,12 +4,19 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
+  image?: string;
+  schema?: Record<string, unknown>;
 }
 
 const {
-  title = 'Dr. K. Michael Mahesh | Professor, Researcher & Innovator',
-  description = 'Academic and research portfolio of Dr. K. Michael Mahesh, Professor at Saveetha Engineering College, Chennai.'
+  title = 'Dr. K. Michael Mahesh | Professor, Deep Learning & Computer Vision',
+  description = 'Professor at Saveetha Engineering College, Chennai, working on deep learning, computer vision, medical imaging and ADAS. Publications, research, projects and courses.',
+  image = '/images/profile.jpg',
+  schema,
 } = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -20,7 +27,26 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#ffffff" />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalURL} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dr. K. Michael Mahesh" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:alt" content="Portrait of Dr. K. Michael Mahesh" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+
+    {schema && (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    )}
   </head>
   <body>
     <slot />
