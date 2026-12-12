@@ -1,0 +1,134 @@
+---
+import MainLayout from '../../../layouts/MainLayout.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'Model Context Protocol (MCP): Connecting AI Applications with External Tools and Services',
+  description: 'A developer-focused guide to MCP architecture, tools, resources, prompts, REST integration, Agentic AI and security.',
+  image: 'https://michaelmahesh.github.io/images/blogs/mcp-concept.svg',
+  datePublished: '2026-12-12',
+  dateModified: '2026-12-12',
+  author: { '@type': 'Person', name: 'Dr. Michael Mahesh K.', jobTitle: 'Professor – Department of Electronics and Communication Engineering', affiliation: { '@type': 'CollegeOrUniversity', name: 'Saveetha Engineering College' }, url: 'https://michaelmahesh.github.io/about/' },
+  mainEntityOfPage: 'https://michaelmahesh.github.io/insights/model-context-protocol-mcp/',
+  keywords: 'MCP, Model Context Protocol, Generative AI, Agentic AI, LLM, AI Agents, LangGraph, REST API, Python'
+};
+---
+<MainLayout title="Model Context Protocol (MCP): Connecting AI Applications with External Tools and Services | Dr. Michael Mahesh K." description="A developer-focused guide to Model Context Protocol (MCP), covering REST integration, architecture, tools, resources, prompts, Agentic AI applications and security." image="/images/blogs/mcp-concept.svg" schema={schema}>
+<Header />
+<main class="article-page"><div class="article-shell">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">Model Context Protocol (MCP)</span></nav>
+<header class="article-header">
+<span class="eyebrow">GENERATIVE AI · DEVELOPER GUIDE</span>
+<h1>Model Context Protocol (MCP): Connecting AI Applications with External Tools and Services</h1>
+<p class="dek">A practical introduction to the open protocol that gives AI applications a consistent way to discover and use external tools and context.</p>
+<div class="byline"><img src="/images/profile.jpg" alt="Portrait of Dr. Michael Mahesh K." width="58" height="58"/><div class="author"><strong>Dr. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai</span></div><div class="article-meta"><span>12 December 2026</span><span>7–8 min read</span></div></div>
+<ul class="tag-list" aria-label="Article tags"><li>MCP</li><li>Model Context Protocol</li><li>Generative AI</li><li>Agentic AI</li><li>LLM</li><li>AI Agents</li><li>LangGraph</li><li>REST API</li><li>Python</li></ul>
+</header>
+<figure class="hero-figure"><img src="/images/blogs/mcp-concept.svg" alt="MCP as a standardized layer between an AI assistant and databases, GitHub, web search, file systems and external APIs." fetchpriority="high" width="1600" height="900"/><figcaption>Figure 1. MCP provides a consistent protocol boundary between an AI application and external capabilities.</figcaption></figure>
+<div class="article-layout"><article class="prose">
+<section id="introduction"><h2>1. Introduction to Model Context Protocol</h2>
+<p>Generative AI applications are increasingly expected to do more than produce text. An assistant may need to search a knowledge base, inspect a software repository, read a document, query a database or trigger a business workflow. Each connection introduces a different interface, authentication method and data format.</p>
+<p><strong>Model Context Protocol (MCP)</strong> is an open protocol introduced by Anthropic to standardize how AI applications connect to external data sources and tools. It defines a common interaction pattern so an AI application can discover and use capabilities exposed by compatible servers, rather than requiring a completely different integration design for every service.</p>
+<p>A useful analogy is USB-C: the connector standard does not make every device identical, but provides a shared way to connect compatible devices. Similarly, MCP standardizes communication without requiring every connected service to use the same internal technology.</p></section>
+
+<section id="rest"><h2>2. Understanding Traditional REST API Integration</h2>
+<p>In a conventional REST-based design, an application communicates directly with each service through HTTP endpoints. Developers write code for routes, request parameters, response parsing, authentication, retries and error handling. A search integration might use one provider's JSON schema, while a repository or database service uses another.</p>
+<figure class="diagram"><img src="/images/blogs/rest-integration.svg" alt="AI application connected through separate custom adapters to search, database, GitHub and storage REST APIs." loading="lazy" width="1600" height="900"/><figcaption>Figure 2. Direct REST integrations often require a separate adapter and maintenance path for each service.</figcaption></figure></section>
+
+<section id="challenges"><h2>3. Challenges with Traditional AI Tool Integration</h2>
+<p>Direct API integration remains effective, but effort grows as an AI product connects to more services. Teams must maintain provider-specific code, map different schemas into model-friendly descriptions, manage credentials and permissions, and keep pace with API changes. Reusing an integration in another AI application may require additional adaptation.</p>
+<p>There is also an orchestration challenge: an LLM needs a controlled description of what a tool can do, the arguments it accepts and the result it returns. Building this capability-discovery and invocation layer independently for every application can lead to duplicated engineering work.</p></section>
+
+<section id="what-is-mcp"><h2>4. What is Model Context Protocol?</h2>
+<p>MCP defines a standardized, JSON-RPC-based protocol for communication between an AI application's host, its clients and external servers. A server can expose three important capability types:</p>
+<ul><li><strong>Tools:</strong> callable operations that perform actions or computation, such as searching, creating an issue or running a query. Tool calls can have side effects, so authorization and user approval matter.</li>
+<li><strong>Resources:</strong> data and contextual content identified by URIs, such as documents, records or files that a client can make available to the model or user.</li>
+<li><strong>Prompts:</strong> reusable prompt templates or guided workflows that a client can present to a user.</li></ul>
+<p>MCP is not a replacement for REST, GraphQL or database protocols. An MCP server may call REST endpoints, query SQL databases, read local files or use an SDK internally. MCP standardizes the interface presented to the AI application; it does not dictate how the server implements its work.</p></section>
+
+<section id="architecture"><h2>5. MCP Architecture: Host, Client and Server</h2>
+<p>The architecture separates the AI application from the connectors and the services that provide capabilities:</p>
+<ul><li><strong>MCP Host:</strong> the user-facing AI application. It manages the model, user interaction, policy and connected MCP clients.</li>
+<li><strong>MCP Client:</strong> a component inside the host that communicates with a particular MCP server and handles protocol operations.</li>
+<li><strong>MCP Server:</strong> a program or service that exposes tools, resources and prompts, and connects those capabilities to underlying systems.</li></ul>
+<figure class="diagram"><img src="/images/blogs/mcp-architecture.svg" alt="MCP host containing an LLM and three clients, each connected to an MCP server exposing tools, resources and prompts." loading="lazy" width="1600" height="900"/><figcaption>Figure 3. A host can manage multiple clients, typically with each client connected to a server.</figcaption></figure>
+<p>For local integrations, a client may launch a server process using standard input/output (stdio). Remote deployments commonly use Streamable HTTP. The transport choice affects deployment and security configuration, while the protocol defines the messages and capability semantics.</p></section>
+
+<section id="workflow"><h2>6. How MCP Works – Step-by-Step Workflow</h2>
+<p>Consider an assistant asked to find recent issues in a software repository. A typical interaction can be understood in seven stages:</p>
+<ol><li>The user submits a natural-language request.</li><li>The host and model determine which capability is needed.</li><li>The MCP client discovers the server's available tools and their input descriptions.</li><li>The host authorizes the proposed action and the client sends a tool invocation.</li><li>The MCP server validates the arguments and executes the operation, perhaps by calling a GitHub API.</li><li>The server returns a result to the client and host.</li><li>The model interprets the result and generates a response for the user.</li></ol>
+<figure class="diagram"><img src="/images/blogs/mcp-workflow.svg" alt="Seven-step MCP workflow from user query through capability discovery, tool invocation, server execution and final response." loading="lazy" width="1600" height="900"/><figcaption>Figure 4. Simplified tool interaction; exact lifecycle messages depend on the negotiated MCP specification version.</figcaption></figure>
+<p>The published specification evolves. At the time of writing, the current specification is dated 2026-07-28 and describes stateless, self-contained requests with per-request capability negotiation. Earlier protocol versions use an initialization and session-oriented lifecycle. Developers should check the version implemented by both client and server instead of assuming every deployment follows an identical handshake.</p></section>
+
+<section id="comparison"><h2>7. REST API vs MCP – Technical Comparison</h2>
+<p>These technologies solve related but different problems. REST describes a widely used style for designing web APIs; MCP defines a protocol through which AI applications discover and interact with capabilities.</p>
+<div class="table-wrap"><table><thead><tr><th>Aspect</th><th>Direct REST integration</th><th>MCP-based integration</th></tr></thead><tbody>
+<tr><th>Interface</th><td>Service-specific HTTP endpoints</td><td>Standardized MCP messages and capability model</td></tr>
+<tr><th>Discovery</th><td>Often configured in application code or API docs</td><td>Clients can discover server capabilities</td></tr>
+<tr><th>AI tool descriptions</th><td>Usually designed by the application team</td><td>Tools expose names, descriptions and input schemas</td></tr>
+<tr><th>Reuse</th><td>Adapters may be application-specific</td><td>Compatible clients can reuse an MCP server</td></tr>
+<tr><th>Internal implementation</th><td>HTTP service or other backend</td><td>Can use REST, databases, files or other systems</td></tr>
+<tr><th>Maintenance</th><td>Manage each API integration</td><td>Protocol compatibility and server-specific maintenance still required</td></tr></tbody></table></div>
+<figure class="diagram"><img src="/images/blogs/rest-vs-mcp.svg" alt="Side-by-side comparison of individual AI-to-REST API connections and a standardized MCP client connected to reusable MCP servers." loading="lazy" width="1600" height="900"/><figcaption>Figure 5. MCP can reduce duplicated interface work, but does not eliminate the need to maintain underlying integrations.</figcaption></figure></section>
+
+<section id="agentic-ai"><h2>8. MCP in Generative AI and Agentic AI</h2>
+<p>In a basic generative AI application, MCP can provide access to relevant context—for example, retrieving a policy document or searching a product catalogue before the model answers. In an Agentic AI system, an agent can select tools as part of a larger plan, use their results and decide what step should follow.</p>
+<p>Consider a LangGraph-style workflow with a Research Agent, an Analysis Agent and a Report Generation Agent. The orchestrator routes state between nodes and may use conditional edges to decide whether more research is required. MCP servers can provide shared access to web search, databases, repository information and document storage. The graph orchestrator controls the workflow; MCP provides standardized access to external capabilities.</p>
+<figure class="diagram"><img src="/images/blogs/agentic-workflow.svg" alt="Graph-style Agentic AI workflow with Research, Analysis and Report Generation agents and MCP servers for search, databases and files." loading="lazy" width="1600" height="900"/><figcaption>Figure 6. Orchestration coordinates agents while MCP servers provide external capabilities.</figcaption></figure></section>
+
+<section id="applications"><h2>9. Practical Applications of MCP</h2>
+<ul><li><strong>Software engineering:</strong> inspect repositories, search code, create issues and retrieve build information.</li>
+<li><strong>Research assistance:</strong> search scholarly sources, retrieve institutional documents and organize references.</li>
+<li><strong>Enterprise knowledge:</strong> connect assistants to approved internal documents, databases and business systems.</li>
+<li><strong>Education:</strong> let learning assistants access course materials, calendars and learning-management data under institutional permissions.</li>
+<li><strong>Data analysis:</strong> expose governed queries, metadata and approved analytical operations to AI workflows.</li></ul></section>
+
+<section id="advantages"><h2>10. Advantages and Limitations of MCP</h2>
+<p><strong>Advantages:</strong> a common protocol can improve interoperability, support capability discovery, encourage reusable integrations and separate AI application logic from service-specific implementation. It can also make it easier to compose tools from different providers in a single workflow.</p>
+<p><strong>Limitations:</strong> MCP does not guarantee that every server is trustworthy, secure or compatible. Teams still need to manage protocol versions, SDK updates, server availability, credentials, permissions, schema changes, observability and operational failures. A poorly designed server can expose excessive data or unsafe actions just as a poorly designed API can.</p>
+<p><strong>Security is essential.</strong> Treat tool descriptions and returned content as untrusted input. Apply least-privilege access, validate arguments, protect secrets, restrict network access where appropriate, and obtain clear user consent before sharing private data or performing consequential actions. Remote deployments need robust authentication and authorization; never pass a user's access token through to an unrelated downstream service without a deliberate security design.</p></section>
+
+<section id="conclusion"><h2>11. Conclusion</h2>
+<p>Model Context Protocol offers a practical foundation for connecting language-model applications with external tools and context through a shared interface. It complements existing APIs rather than replacing them. For developers building Generative AI assistants and Agentic AI workflows, understanding the host-client-server model, capability types, lifecycle, version compatibility and security controls is an important step towards building systems that are useful, maintainable and responsible.</p></section>
+
+<section id="references"><h2>12. References and Further Reading</h2>
+<ol class="references"><li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener noreferrer">Model Context Protocol – Official Documentation</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/" target="_blank" rel="noopener noreferrer">Model Context Protocol – Current Specification (2026-07-28)</a></li>
+<li><a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">MCP Documentation – Architecture</a></li>
+<li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices" target="_blank" rel="noopener noreferrer">MCP – Security Best Practices</a></li>
+<li><a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener noreferrer">Anthropic – Introducing the Model Context Protocol</a></li></ol></section>
+
+<div class="author-note"><strong>Prepared by: Dr. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai.</span><a href="/about/">Academic profile and research interests →</a></div>
+<nav class="article-share" aria-label="Share this article"><strong>Share this article</strong><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fmodel-context-protocol-mcp%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fmodel-context-protocol-mcp%2F" target="_blank" rel="noopener noreferrer">X</a><a href="https://api.whatsapp.com/send?text=Model%20Context%20Protocol%20(MCP)%20https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fmodel-context-protocol-mcp%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
+</article>
+
+<aside class="sidebar"><div class="side-card toc"><h2>On this page</h2><ol>
+<li><a href="#introduction">Introduction to MCP</a></li><li><a href="#rest">Traditional REST API integration</a></li><li><a href="#challenges">Integration challenges</a></li><li><a href="#what-is-mcp">What is MCP?</a></li><li><a href="#architecture">MCP architecture</a></li><li><a href="#workflow">How MCP works</a></li><li><a href="#comparison">REST API vs MCP</a></li><li><a href="#agentic-ai">MCP in Agentic AI</a></li><li><a href="#applications">Practical applications</a></li><li><a href="#advantages">Advantages and limitations</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#references">References</a></li></ol></div>
+<div class="side-card"><h2>Key takeaways</h2><ul class="takeaways"><li>MCP standardizes how AI applications connect to tools and context.</li><li>Host, client and server have distinct responsibilities.</li><li>Tools, resources and prompts serve different purposes.</li><li>MCP complements REST and other backend technologies.</li><li>Security, consent and version compatibility remain essential.</li></ul></div>
+<div class="side-card"><h2>Related areas</h2><a href="/research/">AI and applied research →</a><a href="/projects/">Technology projects →</a><a href="/learning/">Teaching and learning resources →</a></div></aside>
+</div></div></main>
+<Footer />
+</MainLayout>
+
+<style>
+.article-page{background:#fff;color:#334155;min-height:100vh}.article-shell{width:min(1180px,calc(100% - 40px));margin:0 auto;padding:24px 0 80px}
+.breadcrumbs{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#94a3b8;font-size:12px;margin:4px 0 34px}.breadcrumbs a{color:#4f46e5;text-decoration:none}
+.article-header{max-width:900px;margin-bottom:26px}.eyebrow{display:inline-block;color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe;border-radius:30px;padding:7px 12px;font-size:10px;font-weight:800;letter-spacing:1px}
+h1{color:#172554;font:800 clamp(34px,4.5vw,52px)/1.13 Manrope,Arial,sans-serif;letter-spacing:-1.6px;margin:18px 0}.dek{max-width:780px;color:#64748b;font-size:18px;line-height:1.7;margin:0 0 24px}
+.byline{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 0;border-block:1px solid #e2e8f0}.byline img{width:58px;height:58px;border-radius:50%;object-fit:cover;border:2px solid #e0e7ff}
+.author{display:flex;flex-direction:column;gap:3px;min-width:240px;flex:1;font-size:12px;color:#64748b}.author strong{font-size:14px;color:#172554}.article-meta{display:flex;gap:16px;color:#64748b;font-size:12px}
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:18px 0 0;list-style:none}.tag-list li{background:#f1f5f9;border:1px solid #e2e8f0;color:#475569;border-radius:20px;padding:6px 10px;font-size:11px}
+.hero-figure,.diagram{margin:26px 0 32px}figure img{display:block;width:100%;height:auto;border:1px solid #e2e8f0;border-radius:14px;background:#f8fafc}figcaption{font-size:12px;color:#64748b;text-align:center;line-height:1.6;margin:9px auto 0}
+.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:46px;align-items:start}.prose{min-width:0;font-size:15px;line-height:1.85;color:#334155}.prose section{scroll-margin-top:28px;margin:0 0 34px}
+.prose h2{font:800 25px/1.3 Manrope,Arial,sans-serif;color:#172554;margin:0 0 14px;padding-left:14px;border-left:4px solid #4f46e5}.prose p{margin:0 0 14px}.prose strong{color:#1e293b}.prose ul,.prose ol{padding-left:24px;margin:12px 0 18px}.prose li{padding-left:4px;margin:7px 0}.prose a{color:#4338ca;text-decoration:underline;text-underline-offset:3px}
+.table-wrap{overflow-x:auto;margin:20px 0 24px;border:1px solid #e2e8f0;border-radius:12px}table{width:100%;border-collapse:collapse;min-width:620px;font-size:13px;line-height:1.6}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid #e2e8f0}thead th{background:#eef2ff;color:#172554}tbody th{color:#1e293b;background:#f8fafc}tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+.references li{margin:10px 0}.author-note{display:flex;flex-direction:column;gap:5px;padding:20px;border:1px solid #c7d2fe;border-radius:14px;background:#f8faff;font-size:13px;color:#64748b;margin:35px 0}.author-note strong{color:#172554;font-size:15px}.author-note a{margin-top:5px;font-weight:700}
+.article-share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:20px;font-size:12px}.article-share strong{margin-right:5px;color:#172554}.article-share a{padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none}
+.sidebar{position:sticky;top:22px;display:grid;gap:16px}.side-card{border:1px solid #e2e8f0;border-radius:13px;padding:18px;background:#fff}.side-card h2{font:800 15px Manrope,Arial,sans-serif;color:#172554;margin:0 0 12px}.toc ol{margin:0;padding-left:20px;font-size:12px;line-height:1.65}.toc li{margin:5px 0}.toc a,.side-card>a{color:#475569;text-decoration:none}
+.takeaways{list-style:none;padding:0;margin:0;font-size:12px;line-height:1.65}.takeaways li{position:relative;padding-left:17px;margin:8px 0}.takeaways li:before{content:"✓";position:absolute;left:0;color:#059669;font-weight:800}.side-card>a{display:block;font-size:12px;margin:9px 0}
+@media(max-width:900px){.article-layout{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}.toc{grid-row:span 2}}
+@media(max-width:600px){.article-shell{width:calc(100% - 28px);padding-top:16px}.breadcrumbs{margin-bottom:22px}.dek{font-size:16px}.byline{align-items:flex-start}.article-meta{width:100%;padding-left:72px}.article-layout{gap:24px}.prose{font-size:14px}.prose h2{font-size:22px}.sidebar{grid-template-columns:1fr}.toc{grid-row:auto}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
