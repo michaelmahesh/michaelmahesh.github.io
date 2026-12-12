@@ -5,6 +5,9 @@ interface Props {
   title?: string;
   description?: string;
   image?: string;
+  imageAlt?: string;
+  ogType?: string;
+  twitterCard?: string;
   schema?: Record<string, unknown>;
 }
 
@@ -12,6 +15,9 @@ const {
   title = 'Dr. K. Michael Mahesh | Professor, Deep Learning & Computer Vision',
   description = 'Professor at Saveetha Engineering College, Chennai, working on deep learning, computer vision, medical imaging and ADAS. Publications, research, projects and courses.',
   image = '/images/profile.jpg',
+  imageAlt = 'Portrait of Dr. K. Michael Mahesh',
+  ogType = 'website',
+  twitterCard = 'summary',
   schema,
 } = Astro.props;
 
@@ -31,15 +37,15 @@ const imageURL = new URL(image, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="Dr. K. Michael Mahesh" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={imageURL} />
-    <meta property="og:image:alt" content="Portrait of Dr. K. Michael Mahesh" />
+    <meta property="og:image:alt" content={imageAlt} />
 
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={imageURL} />
