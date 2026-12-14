@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="t d">
+<title id="t">Don't just build apps. Build AI-powered service businesses.</title>
+<desc id="d">A student startup team uses AI and human review to turn a real customer problem into a completed service outcome.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8fbff"/><stop offset="1" stop-color="#eef2ff"/></linearGradient>
+ <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#172554" flood-opacity=".13"/></filter>
+</defs>
+<rect width="1600" height="900" rx="34" fill="url(#bg)"/>
+<circle cx="1420" cy="70" r="250" fill="#e0e7ff" opacity=".7"/><circle cx="130" cy="850" r="220" fill="#dbeafe" opacity=".6"/>
+<g font-family="Arial,sans-serif">
+ <text x="90" y="115" font-size="24" font-weight="700" letter-spacing="4" fill="#4f46e5">A NEW WAY TO THINK ABOUT STARTUPS</text>
+ <text x="90" y="230" font-size="76" font-weight="800" fill="#172554">DON'T JUST</text>
+ <text x="90" y="320" font-size="76" font-weight="800" fill="#172554">BUILD <tspan fill="#5b55dc">APPS.</tspan></text>
+ <text x="90" y="420" font-size="64" font-weight="800" fill="#5b55dc">BUILD AI-POWERED</text>
+ <text x="90" y="495" font-size="64" font-weight="800" fill="#172554">SERVICE BUSINESSES.</text>
+ <text x="95" y="560" font-size="26" fill="#64748b">Find a real problem. Deliver a useful result.</text>
+ <text x="95" y="598" font-size="26" fill="#64748b">Use AI to do the work—keep people accountable.</text>
+</g>
+<g filter="url(#sh)">
+ <rect x="890" y="115" width="610" height="570" rx="34" fill="#fff"/>
+ <rect x="930" y="155" width="530" height="125" rx="22" fill="#eef2ff"/>
+ <rect x="950" y="177" width="85" height="80" rx="16" fill="#dbeafe"/>
+ <circle cx="992" cy="203" r="15" fill="#2563eb"/><path d="M965 244q27-42 54 0" fill="#2563eb"/>
+ <path d="M1050 218h40m-12-12 12 12-12 12" stroke="#7c3aed" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <rect x="1100" y="177" width="85" height="80" rx="16" fill="#ede9fe"/>
+ <path d="M1120 198h44v38h-44zM1128 190h28v8" stroke="#6d28d9" stroke-width="5" fill="none" stroke-linejoin="round"/>
+ <path d="M1200 218h40m-12-12 12 12-12 12" stroke="#7c3aed" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <rect x="1250" y="177" width="85" height="80" rx="16" fill="#f3e8ff"/>
+ <rect x="1270" y="198" width="45" height="38" rx="12" fill="url(#violet)"/><circle cx="1283" cy="214" r="4" fill="#fff"/><circle cx="1302" cy="214" r="4" fill="#fff"/><path d="M1283 225q10 8 20 0" stroke="#fff" stroke-width="3" fill="none"/>
+ <path d="M1350 218h32m-12-12 12 12-12 12" stroke="#7c3aed" stroke-width="6" fill="none" stroke-linecap="round"/>
+ <rect x="1390" y="177" width="48" height="80" rx="14" fill="#dcfce7"/><path d="M1400 218l12 12 20-26" stroke="#16a34a" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <text x="1195" y="322" text-anchor="middle" font-size="25" font-weight="700" fill="#312e81" font-family="Arial">PROBLEM → AI WORKFLOW → VERIFIED RESULT</text>
+ <rect x="945" y="355" width="500" height="270" rx="22" fill="#f8fafc"/>
+ <circle cx="1080" cy="440" r="48" fill="#dbeafe"/><circle cx="1080" cy="423" r="17" fill="#2563eb"/><path d="M1045 478q35-56 70 0" fill="#2563eb"/>
+ <circle cx="1190" cy="440" r="48" fill="#ede9fe"/><circle cx="1190" cy="425" r="20" fill="url(#violet)"/><path d="M1158 476q32-52 64 0" fill="#7c3aed"/>
+ <circle cx="1300" cy="440" r="48" fill="#fce7f3"/><circle cx="1300" cy="423" r="17" fill="#be185d"/><path d="M1265 478q35-56 70 0" fill="#be185d"/>
+ <rect x="1000" y="515" width="390" height="62" rx="16" fill="#eef2ff"/><text x="1195" y="554" text-anchor="middle" font-size="22" font-weight="700" fill="#4338ca" font-family="Arial">STUDENT FOUNDERS • REAL CUSTOMERS</text>
+</g>
+<rect x="90" y="740" width="1410" height="92" rx="22" fill="#172554"/>
+<text x="795" y="798" text-anchor="middle" font-family="Arial,sans-serif" font-size="31" font-weight="700" fill="#fff">DON'T SELL THE TOOL. DELIVER THE OUTCOME.</text>
+</svg>
