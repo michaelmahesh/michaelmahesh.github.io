@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Engineering education in the age of AI</title><desc id="desc">A modern engineering campus where faculty and students work together on AI, robotics, semiconductors and industry projects.</desc>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eff6ff"/><stop offset=".55" stop-color="#f8fafc"/><stop offset="1" stop-color="#ede9fe"/></linearGradient><linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#2563eb"/><stop offset="1" stop-color="#6d28d9"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#172554" flood-opacity=".13"/></filter></defs>
+<rect width="1600" height="900" fill="url(#bg)"/>
+<circle cx="1360" cy="120" r="210" fill="#bfdbfe" opacity=".4"/><circle cx="180" cy="770" r="230" fill="#ddd6fe" opacity=".35"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<text x="100" y="112" fill="#4338ca" font-size="24" font-weight="700" letter-spacing="5">ENGINEERING EDUCATION · 2027–2030</text>
+<text x="100" y="205" fill="#172554" font-size="68" font-weight="800">The Future of</text><text x="100" y="285" fill="#172554" font-size="68" font-weight="800">Engineering Colleges</text>
+<text x="103" y="345" fill="#475569" font-size="29">Faculty • AI • Industry • Research • Future Jobs</text>
+<rect x="100" y="395" width="1400" height="390" rx="32" fill="#fff" filter="url(#shadow)"/>
+<rect x="135" y="430" width="820" height="320" rx="24" fill="#eff6ff"/>
+<g transform="translate(175 485)">
+<rect x="0" y="110" width="260" height="125" rx="15" fill="#1e3a8a"/><rect x="17" y="125" width="226" height="92" rx="8" fill="#dbeafe"/>
+<path d="M40 190 L78 160 L112 178 L158 138 L205 151" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+<g fill="#60a5fa"><rect x="42" y="165" width="13" height="35"/><rect x="75" y="145" width="13" height="55"/><rect x="108" y="155" width="13" height="45"/><rect x="141" y="132" width="13" height="68"/></g>
+<circle cx="390" cy="105" r="70" fill="#dbeafe" stroke="#2563eb" stroke-width="5"/><path d="M350 110 Q390 45 430 110 Q390 170 350 110Z" fill="none" stroke="#2563eb" stroke-width="5"/><path d="M390 38 V173 M320 105 H460" stroke="#2563eb" stroke-width="4"/>
+<rect x="520" y="40" width="205" height="185" rx="18" fill="#fff" stroke="#c7d2fe" stroke-width="3"/><rect x="545" y="65" width="155" height="18" rx="8" fill="#c4b5fd"/><g fill="#7c3aed"><rect x="548" y="105" width="30" height="85" rx="5"/><rect x="590" y="130" width="30" height="60" rx="5"/><rect x="632" y="95" width="30" height="95" rx="5"/></g>
+<g fill="#172554" font-size="20" font-weight="700"><text x="0" y="275">LEARN</text><text x="340" y="205">QUESTION</text><text x="535" y="260">BUILD &amp; TEST</text></g>
+</g>
+<g transform="translate(1030 450)">
+<rect x="0" y="0" width="420" height="90" rx="18" fill="url(#blue)"/><text x="30" y="56" fill="#fff" font-size="29" font-weight="800">AI + HUMAN JUDGEMENT</text>
+<g font-size="24" fill="#172554" font-weight="700"><text x="15" y="145">01  Strong fundamentals</text><text x="15" y="205">02  Practical engineering</text><text x="15" y="265">03  Meaningful research</text></g>
+<g fill="#16a34a"><circle cx="390" cy="136" r="11"/><circle cx="390" cy="196" r="11"/><circle cx="390" cy="256" r="11"/></g>
+</g>
+<text x="100" y="840" fill="#64748b" font-size="22">A practical perspective for faculty, academic leaders and engineering students</text>
+</g></svg>
