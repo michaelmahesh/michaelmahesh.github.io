@@ -1,0 +1,224 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const title = 'The Future of Engineering Colleges in the AI Era: Faculty, Industry and the Skills We Must Build';
+const description = 'A human-centred guide to how engineering faculty, HODs, coordinators and Principals can prepare students and institutions for AI-driven industry change, changing jobs, research expectations and the 2027–2030 skills landscape.';
+const url = 'https://michaelmahesh.github.io/insights/future-engineering-colleges-ai-era/';
+const image = 'https://michaelmahesh.github.io/images/blogs/future-engineering-colleges-ai-era.svg';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  image,
+  datePublished: '2026-12-15',
+  dateModified: '2026-12-15',
+  author: {
+    '@type': 'Person',
+    name: 'Dr. Michael Mahesh K.',
+    jobTitle: 'Professor – Department of Electronics and Communication Engineering',
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'Saveetha Engineering College, Chennai' },
+    url: 'https://michaelmahesh.github.io/about/'
+  },
+  mainEntityOfPage: url,
+  keywords: 'future of engineering education, AI in engineering colleges, faculty development, engineering jobs 2030, industry skills, research quality, India GCC, AI layoffs'
+};
+---
+<MainLayout title={`${title} | Dr. Michael Mahesh K.`} description={description} image="/images/blogs/future-engineering-colleges-ai-era.svg" imageAlt="Engineering faculty and students learning, building and testing technologies for an AI-driven industry" ogType="article" twitterCard="summary_large_image" schema={schema}>
+<Header />
+<main class="article-page">
+  <div class="article-shell">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">Future of Engineering Colleges</span></nav>
+    <header class="article-header">
+      <span class="eyebrow">ENGINEERING EDUCATION · AI · INDUSTRY 2027–2030</span>
+      <h1>The Future of Engineering Colleges in the AI Era: Are We Preparing Students for the Right Future?</h1>
+      <p class="dek">AI is changing how companies work, how engineers solve problems and what employers expect from graduates. This is a practical conversation about what faculty, academic leaders and engineering institutions must do next.</p>
+      <div class="byline"><img src="/images/profile.jpg" alt="Portrait of Dr. Michael Mahesh K." width="58" height="58"/><div class="author"><strong>Dr. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai</span></div><div class="article-meta"><span>15 December 2026</span><span>15–18 min read</span></div></div>
+      <ul class="tag-list" aria-label="Article tags"><li>Engineering Education</li><li>Artificial Intelligence</li><li>Faculty Development</li><li>Future Jobs</li><li>Industry Readiness</li></ul>
+    </header>
+    <figure class="hero-figure"><img src="/images/blogs/future-engineering-colleges-ai-era.svg" alt="Engineering faculty and students learning, questioning and building technology for the AI era." fetchpriority="high" width="1600" height="900"/><figcaption>Figure 1. The future engineering college connects strong fundamentals with practical work, research and industry needs.</figcaption></figure>
+    <div class="article-layout">
+      <article class="prose">
+        <section id="opening"><h2>1. A question every engineering college should ask</h2>
+          <p>Imagine a student entering an engineering college today. Within a few minutes, that student can ask an AI assistant to explain a difficult concept, generate a Python programme, prepare a presentation, analyse a dataset or suggest a project architecture. The student has access to tools that were not part of a typical engineering classroom a few years ago.</p>
+          <p>Now comes a question for us as educators: <strong>if students can access so much information and assistance, what additional value should a professor bring?</strong></p>
+          <p>My answer is not that teachers are becoming unnecessary. It is that the responsibility of a teacher is becoming more important in a different way. Students need someone who can question an AI-generated answer, connect theory with reality, identify unsafe assumptions, guide experiments and help them develop engineering judgement. AI can generate code for an image-processing task; a knowledgeable teacher helps a student decide whether the result is correct, why it fails and how to improve it.</p>
+          <p>This article is not intended to criticise faculty or institutions. Many teachers are already doing excellent work with limited time and resources. The purpose is to have an honest, practical discussion about how our roles and institutions can keep moving forward.</p>
+        </section>
+        <section id="industry-change"><h2>2. What is changing in industry—and why layoffs are part of the conversation</h2>
+          <p>We hear about technology companies restructuring teams, slowing some kinds of recruitment and investing in AI. It is tempting to conclude that AI is directly responsible for every layoff. That would be too simple. Workforce changes can also come from over-hiring corrections, cost reduction, changing client demand, business uncertainty, mergers and shifts away from older service models.</p>
+          <p>However, AI is changing the economics of certain tasks. Work that once required many hours of routine coding, documentation, data processing or manual testing can increasingly be assisted or partly automated. Companies are reviewing how many people they need for those activities and what higher-value work they can deliver.</p>
+          <p>India's NITI Aayog, in its February 2026 report <em>India's Technology Services – Reimagination Ahead</em>, discussed the risk of disruption to an estimated 7.5–8 million technology-services professionals, particularly those in entry and junior roles. The report frames this as an estimate of people at risk of disruption, not a prediction that all of them will lose their jobs. It also argues for reskilling and redeployment. <a href="https://www.niti.gov.in/sites/default/files/2026-02/Technology-Services-Reimagination-Ahead.pdf" target="_blank" rel="noopener noreferrer">Read the NITI Aayog report</a>.</p>
+          <p>At the same time, hiring has not stopped. A Quess Corp outlook reported by <em>The Economic Times</em> in November 2026 projected 12–15% growth in Indian technology hiring in 2027, with demand concentrated in areas such as AI, cloud, cybersecurity and data engineering, and with Global Capability Centres (GCCs) playing an important role. This is a forecast, not a guaranteed outcome. <a href="https://economictimes.indiatimes.com/jobs/fresher/tech-hiring-in-india-may-grow-12-15-in-2027-led-by-gccs/articleshow/136280548.cms" target="_blank" rel="noopener noreferrer">Read the hiring outlook</a>.</p>
+          <div class="callout"><strong>The important distinction:</strong> some routine tasks and entry-level pathways may come under pressure, while specialised roles and new kinds of work are emerging. The challenge for colleges is to prepare students to move with that change—not to frighten them with predictions.</div>
+        </section>
+        <section id="example-testing"><h2>3. A simple example: how a software testing job can change</h2>
+          <p>Consider a company that has a team of people manually repeating the same test cases whenever an application is updated. The company introduces automated testing and AI-assisted test generation. Some repetitive work may require fewer manual hours.</p>
+          <p>But the company still needs people who understand what should be tested, design meaningful scenarios, identify security and performance risks, check whether AI-generated tests are valid, investigate unusual failures and decide whether the product is safe to release.</p>
+          <p>The work is changing from repeating a test to designing and assuring a reliable system. This does not mean every worker can automatically move into a new role. People need time, training and opportunities to reskill. Colleges should teach the deeper concepts that make such transitions possible.</p>
+        </section>
+        <section id="industries"><h2>4. Which industries should engineering colleges watch?</h2>
+          <p>We should look beyond the traditional idea that every engineering graduate will enter an IT services company. India's technology and manufacturing landscape includes several areas where engineering knowledge can be combined with digital technologies.</p>
+          <div class="industry-grid">
+            <div><b>Semiconductors and electronics</b><p>VLSI, chip design, verification, FPGA, embedded systems, semiconductor processes and hardware security.</p></div>
+            <div><b>EV and automotive</b><p>Battery management, power electronics, motor control, embedded software, sensors and ADAS.</p></div>
+            <div><b>Advanced manufacturing</b><p>Robotics, PLCs, industrial IoT, machine vision, digital twins and predictive maintenance.</p></div>
+            <div><b>IT, GCCs and product engineering</b><p>AI engineering, data engineering, cloud, cybersecurity, MLOps, platform engineering and enterprise systems.</p></div>
+            <div><b>Healthcare technology</b><p>Medical imaging, biosensors, medical devices, health data, AI validation and privacy-aware systems.</p></div>
+            <div><b>Energy and infrastructure</b><p>Renewables, energy storage, smart grids, BIM, GIS, remote sensing and structural monitoring.</p></div>
+          </div>
+          <p>These are areas worth watching and building capability in; they are not a promise that every sector will recruit large numbers of fresh graduates. Actual demand depends on investment, geography, company strategy and the quality of available talent.</p>
+        </section>
+        <section id="future-jobs"><h2>5. What might employers expect from graduates in 2027–2030?</h2>
+          <p>Employers increasingly need people who can combine engineering fundamentals with practical implementation. A certificate may show that a student attended a course. A working project, a clear explanation and a tested result provide stronger evidence of capability.</p>
+          <p>For example, compare two ECE graduates. One can describe image filtering and has completed a basic programming assignment. The other understands the same theory, uses Python and OpenCV, builds an image-processing application, tests it on different images, explains where it fails and documents the code using GitHub. The second graduate has more practical evidence to discuss in an interview. It does not guarantee selection, but it makes the student's capability easier to evaluate.</p>
+          <ul>
+            <li><strong>Engineering fundamentals:</strong> mathematics, circuits, mechanics, algorithms, materials and the principles behind the tools.</li>
+            <li><strong>AI literacy:</strong> understand generative AI, machine learning, AI agents, model limitations and responsible use.</li>
+            <li><strong>Practical implementation:</strong> build, test, debug, deploy and maintain working systems.</li>
+            <li><strong>Data and analytical thinking:</strong> collect evidence, interpret results and make defensible decisions.</li>
+            <li><strong>System integration:</strong> connect hardware, software, networks, sensors, cloud and data.</li>
+            <li><strong>Communication and teamwork:</strong> explain technical decisions, listen to users and work across disciplines.</li>
+            <li><strong>Adaptability:</strong> learn unfamiliar tools without losing sight of engineering principles.</li>
+          </ul>
+          <p>The World Economic Forum's <em>Future of Jobs Report 2025</em> estimates that 170 million jobs could be created and 92 million displaced globally by 2030 across sectors. It identifies technological skills alongside analytical thinking, creativity, resilience and collaboration as important. These are global estimates, not a forecast of engineering vacancies in India. <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">Read the report</a>.</p>
+        </section>
+        <section id="gcc"><h2>6. Why GCCs matter to Indian engineering graduates</h2>
+          <p>Global Capability Centres are no longer only support offices for overseas companies. Many are expanding into product engineering, data, AI, cybersecurity, enterprise platforms and business-critical technology. This matters to colleges because it changes the type of work graduates may be asked to do.</p>
+          <p>A Quess Corp report on Indian GCC hiring for July–September 2026, reported by <em>The Economic Times</em>, said AI, data and cybersecurity accounted for 30.3% of technology hiring demand in that quarter, up from 25.8% in the preceding quarter. The report also described supply gaps in these specialist areas. These figures refer to the report's measured hiring demand, not the entire Indian job market. <a href="https://economictimes.indiatimes.com/tech/information-technology/gccs-ramp-up-hiring-for-ai-data-cybersecurity-professionals-face-talent-shortage-report/articleshow/135575072.cms" target="_blank" rel="noopener noreferrer">Read the report coverage</a>.</p>
+          <p>There is another lesson here: employers need more than people who know how to use an AI tool. They need people who understand the domain in which the tool is being used. An AI engineer who understands manufacturing quality, banking processes, healthcare workflows or communication networks can connect technology with an actual business problem.</p>
+        </section>
+        <section id="faculty-roles"><h2>7. How should the roles of faculty members change?</h2>
+          <h3>Assistant Professor: explain, demonstrate and guide</h3>
+          <p>An Assistant Professor should have strong subject fundamentals and be comfortable demonstrating relevant tools. A faculty member teaching Digital Image Processing, for example, should be able to explain the mathematics and show how filtering, edge detection or segmentation works in OpenCV. Students should see not only a successful output but also the cases where an algorithm fails.</p>
+          <p>The expectation is not that every Assistant Professor becomes an expert in every new technology. It is that they keep their subject knowledge current and can guide students towards practical work.</p>
+          <h3>Associate Professor: mentor people and lead projects</h3>
+          <p>An Associate Professor should be able to guide a team of faculty and students around a research or development problem. Imagine an AI-based agriculture project: one person coordinates the research question, another handles sensors, another develops the model, and students test it in realistic conditions. The Associate Professor helps the team plan, review evidence, work with external experts and complete the project responsibly.</p>
+          <h3>Professor: build a research direction and academic capability</h3>
+          <p>A Professor should contribute beyond an individual publication list. This includes building a recognisable research area, mentoring doctoral scholars and junior faculty, developing collaborations, pursuing funding and bringing new knowledge into teaching. A Professor should be able to explain what is changing in the discipline and what the department should prepare for next.</p>
+          <h3>HOD: understand the department's technical future</h3>
+          <p>An HOD does not need to master every technology in the department. But an ECE HOD should understand why VLSI, embedded AI, edge computing, intelligent sensing and communication technologies matter. The HOD should know who can teach them, what facilities are needed and where the department has capability gaps.</p>
+          <h3>Academic coordinators: improve learning, not only documentation</h3>
+          <p>Coordinators responsible for OBE, curriculum, examinations, research, accreditation or placements should understand how their work affects student learning and technical readiness. A curriculum coordinator should ask whether students actually use the tools listed in a syllabus. A placement coordinator should understand the difference between a certificate and a demonstrable skill. A research coordinator should pay attention to ethics, reproducibility and the quality of outputs.</p>
+          <h3>Principal: create the conditions for change</h3>
+          <p>A Principal's role is to connect academic priorities, people, finance, infrastructure and partnerships. Buying GPUs or announcing an AI centre is not enough. The institution also needs faculty who can use the infrastructure, suitable datasets, technical support, responsible-use policies, student projects and clear outcomes. Leadership means making those pieces work together.</p>
+        </section>
+        <section id="common-tech"><h2>8. What technology knowledge should faculty develop?</h2>
+          <p>Every faculty member does not need to become an AI specialist. However, all engineering faculty should understand the broad changes affecting their profession and develop practical competence in the tools relevant to their subject.</p>
+          <div class="skill-grid">
+            <div><b>AI and generative AI</b><p>LLMs, multimodal AI, AI agents, RAG, model evaluation, limitations and responsible use.</p></div>
+            <div><b>Data and analytics</b><p>Python or relevant tools, statistics, data preparation, visualisation and experimental analysis.</p></div>
+            <div><b>Cloud and cybersecurity</b><p>APIs, deployment, databases, authentication, privacy and secure development practices.</p></div>
+            <div><b>Automation and IoT</b><p>Sensors, embedded systems, robotics, edge computing and industrial automation.</p></div>
+            <div><b>Simulation and digital engineering</b><p>CAD/CAE, modelling, digital twins, numerical simulation and validation.</p></div>
+            <div><b>Modern software practice</b><p>Git/GitHub, testing, version control, software architecture and deployment.</p></div>
+          </div>
+          <p>For ECE, I would give particular attention to AI and edge intelligence, semiconductor and embedded systems, and intelligent sensing and robotics. Other departments should identify their own three or four priority areas rather than follow a single technology checklist.</p>
+        </section>
+        <section id="research"><h2>9. After PhD, should faculty continue publishing research papers?</h2>
+          <p>Yes. A PhD should be the beginning of an independent research journey, not the end of research activity. But I would not recommend judging a researcher mainly by the number of papers published each year.</p>
+          <p>Consider two hypothetical researchers. One publishes many papers across unrelated topics, but the individual contribution and validation are difficult to identify. Another publishes fewer papers in a connected research direction, carefully validates the methods, shares reproducible results, guides students and develops a working prototype. The publication count alone does not tell us which person has made the stronger contribution.</p>
+          <p>High publication volume is not automatically a problem. Large teams and well-organised research programmes can produce many valid papers. The concern is whether each paper adds an original contribution, uses sound methods, reports honest results and gives proper credit to everyone involved.</p>
+          <p>For institutional planning, an active researcher might aim for one or two substantial papers in a year when the work is ready. That is an illustrative planning target, not a universal quota. Some studies take longer; some fields produce different kinds of outputs. A college should assess research quality, originality, methodology, reproducibility, credible peer review, citations in context, funding, patents, software, datasets, prototypes and student mentoring.</p>
+          <div class="callout"><strong>My suggestion:</strong> Do not ask only, “How many papers did you publish?” Also ask, “What did this research add, how was it validated, who can use it and what did your students learn from it?”</div>
+          <p>Institutions should also watch for predatory journals, duplicate publication, fragmented papers, inappropriate authorship, fabricated data and citation manipulation. Research integrity is not a separate administrative formality; it is part of research quality.</p>
+        </section>
+        <section id="research-groups"><h2>10. Move from individual publications to research groups</h2>
+          <p>Imagine an ECE department creating a research group around intelligent healthcare and edge AI. It could bring together medical image analysis, biosensors, signal processing, embedded intelligence and privacy-aware computing. The group might work with a hospital or healthcare technology partner to understand a real problem, define a valid research question and test a prototype responsibly.</p>
+          <p>The outputs could include distinct research papers, validated algorithms, datasets, prototypes, student projects, funded work and technology transfer where appropriate. The centre should not exist only as a name on a website. It needs people, a defined problem, facilities, partners, ethical review where required and measurable technical work.</p>
+          <p>The same approach can work in other departments: EV and advanced manufacturing in Mechanical, smart grids and energy storage in EEE, digital infrastructure in Civil, and secure AI or data engineering in CSE.</p>
+        </section>
+        <section id="recruitment"><h2>11. What skilled professionals should an engineering college recruit?</h2>
+          <p>Academic faculty cannot be expected to operate every new technology platform, maintain all laboratories, manage cloud systems and provide specialised technical support in addition to teaching and research. A modern institution needs a mix of academics, technical professionals and industry practitioners.</p>
+          <ul>
+            <li><strong>AI/ML and data specialists</strong> to support applied AI projects, datasets and model evaluation.</li>
+            <li><strong>Cloud and DevOps engineers</strong> to help deploy and maintain student and research applications.</li>
+            <li><strong>Cybersecurity professionals</strong> to support secure systems, networks and data protection.</li>
+            <li><strong>Embedded, IoT and robotics engineers</strong> to support hardware integration and practical laboratories.</li>
+            <li><strong>VLSI/FPGA specialists</strong> to support semiconductor and digital design activities.</li>
+            <li><strong>Research and grants managers</strong> to coordinate funding applications, project reporting and collaborations.</li>
+            <li><strong>Technology transfer and IP professionals</strong> to help with patents, licensing and commercialisation.</li>
+            <li><strong>Industry relations and learning-design specialists</strong> to connect curriculum, practical learning and employer expectations.</li>
+          </ul>
+          <p>Not every college needs to hire all these people full-time. Some roles can be shared institutionally, supported through partnerships or engaged as visiting experts. The key is to make sure that technical capability exists somewhere in the institution and that faculty and students can access it.</p>
+        </section>
+        <section id="assessment"><h2>12. How should a college evaluate faculty capability?</h2>
+          <p>Attending a workshop, completing a certificate or presenting a paper shows participation. It does not automatically show that someone can apply the knowledge. A practical assessment should give faculty a chance to demonstrate what they can do.</p>
+          <p>For example, a Digital Electronics faculty member might design and simulate a digital system, implement it using HDL or FPGA, test it, document the results and convert the work into a student laboratory exercise. A machine-learning faculty member might prepare a reproducible experiment, evaluate a model, analyse errors and explain the limitations. A faculty member should be able to use AI tools where appropriate but independently verify important results.</p>
+          <p>I would encourage every faculty member to complete at least one meaningful technical development activity each academic year. It could be a modernised lab experiment, a validated prototype, an improved teaching application, an industry-linked project or a research method. This is a proposed development practice, not a compulsory publication or patent target.</p>
+        </section>
+        <section id="institution-plan"><h2>13. A practical 12-month plan for an engineering college</h2>
+          <ol>
+            <li><strong>Months 1–2 – Understand the starting point:</strong> Audit faculty technical strengths, student project quality, laboratory usage, industry feedback and placement skill gaps.</li>
+            <li><strong>Months 3–4 – Set priorities:</strong> Each department selects three or four emerging technology areas and identifies the faculty and technical support needed.</li>
+            <li><strong>Months 5–6 – Build practical capability:</strong> Upgrade selected laboratory experiments, provide hands-on technical development and bring in industry practitioners.</li>
+            <li><strong>Months 7–9 – Work on real problems:</strong> Launch interdisciplinary projects defined with companies, hospitals, public services or local industries.</li>
+            <li><strong>Months 10–11 – Review evidence:</strong> Ask technical panels to review prototypes, research methods, student explanations and actual project results.</li>
+            <li><strong>Month 12 – Improve the next cycle:</strong> Evaluate what worked, what did not and what infrastructure or faculty development should come next.</li>
+          </ol>
+          <p>Do not try to transform every department at once. Start with a few areas where the college has motivated faculty, a real problem and a realistic chance of demonstrating progress. Then expand what works.</p>
+        </section>
+        <section id="what-to-stop"><h2>14. What should institutions reconsider?</h2>
+          <ul>
+            <li>Do not measure faculty development only by the number of certificates collected.</li>
+            <li>Do not make publication count the only measure of research performance.</li>
+            <li>Do not treat a project as successful merely because the report and presentation are complete.</li>
+            <li>Do not buy advanced laboratory equipment without people who can use and maintain it.</li>
+            <li>Do not begin placement preparation only in the final year.</li>
+            <li>Do not introduce AI as a fashionable subject while ignoring the engineering fundamentals students need to verify AI outputs.</li>
+            <li>Do not invite industry only for recruitment; involve practitioners in problem definition, project review and curriculum feedback.</li>
+          </ul>
+          <p>Accreditation and documentation matter, but they should reflect genuine improvements in learning and technical capability—not become substitutes for them.</p>
+        </section>
+        <section id="conclusion"><h2>15. The future professor is a lifelong learner</h2>
+          <p>I do not believe every professor must become an AI specialist, nor should we create fear by saying that AI will eliminate all engineering jobs. But we cannot ignore what is changing. Some routine tasks are being automated, entry-level pathways are evolving and employers are looking for stronger practical and specialised skills.</p>
+          <p>A future-ready professor is a strong subject expert who continues learning, uses modern tools responsibly, guides students through real problems and contributes to research with integrity. A future-ready HOD connects departmental knowledge with the technologies and people the department needs. A future-ready Principal creates the environment in which all of this can happen.</p>
+          <p>Our responsibility is not to predict every job that will exist in 2030. It is to help students develop the fundamentals, confidence and ability to learn that will let them adapt when those jobs change.</p>
+          <div class="closing-quote">Do not prepare students only for the jobs that exist today. Prepare them to learn, build and contribute when the jobs of tomorrow arrive.</div>
+        </section>
+        <section id="discussion"><h2>Questions for faculty meetings and academic discussions</h2>
+          <ol>
+            <li>Which technologies are changing our department's discipline, and who can demonstrate them?</li>
+            <li>Can our students build and explain a working system—not just submit a project report?</li>
+            <li>Are we rewarding research quality, reproducibility and student mentoring alongside publication output?</li>
+            <li>Which local industries, GCCs, hospitals or public organisations could define real problems for our students?</li>
+            <li>What technical support professionals should our college recruit or share across departments?</li>
+            <li>What is one practical capability our department can demonstrate twelve months from now?</li>
+          </ol>
+          <p>I hope these questions encourage a constructive discussion among faculty members, HODs, coordinators, Principals, students and industry partners.</p>
+        </section>
+        <section class="author-note">
+          <h2>About the Author</h2>
+          <p><strong>Dr. Michael Mahesh K.</strong> is a Professor in the Department of Electronics and Communication Engineering at Saveetha Engineering College, Chennai. His academic and research interests include image processing, deep learning, medical imaging, intelligent systems and emerging AI applications. He is interested in connecting engineering education, research and practical problem-solving.</p>
+          <p><a href="/about/">Read more about the author →</a></p>
+        </section>
+        <section class="references">
+          <h2>Selected reports and further reading</h2>
+          <ol>
+            <li><a href="https://www.niti.gov.in/sites/default/files/2026-02/Technology-Services-Reimagination-Ahead.pdf" target="_blank" rel="noopener noreferrer">NITI Aayog, India's Technology Services – Reimagination Ahead (February 2026).</a></li>
+            <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227308&lang=1&reg=1" target="_blank" rel="noopener noreferrer">Press Information Bureau, NITI Aayog technology-services roadmap release (12 February 2026).</a></li>
+            <li><a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/" target="_blank" rel="noopener noreferrer">World Economic Forum, Future of Jobs Report 2025.</a></li>
+            <li><a href="https://economictimes.indiatimes.com/jobs/fresher/tech-hiring-in-india-may-grow-12-15-in-2027-led-by-gccs/articleshow/136280548.cms" target="_blank" rel="noopener noreferrer">The Economic Times, India technology hiring outlook for 2027, based on Quess Corp research (30 November 2026).</a></li>
+            <li><a href="https://economictimes.indiatimes.com/tech/information-technology/gccs-ramp-up-hiring-for-ai-data-cybersecurity-professionals-face-talent-shortage-report/articleshow/135575072.cms" target="_blank" rel="noopener noreferrer">The Economic Times, GCC hiring demand for AI, data and cybersecurity (2026).</a></li>
+            <li><a href="https://www.dnb.co.in/files/reports/Global-Capability-Center-NCR-2026.pdf" target="_blank" rel="noopener noreferrer">Dun & Bradstreet, Signals of Change: Inside India's GCC Evolution (2026).</a></li>
+            <li><a href="https://www.niti.gov.in/sites/default/files/2025-10/Roadmap_for_Job_Creation_in_the_AI_Economy.pdf" target="_blank" rel="noopener noreferrer">NITI Aayog, Roadmap for Job Creation in the AI Economy (2025).</a></li>
+          </ol>
+        </section>
+        <p class="disclaimer">Editorial note: This article is an educational and strategic perspective, not a prediction of guaranteed job outcomes or a formal regulatory standard. Employment estimates and hiring forecasts are attributed to their original sources and should be read with their dates, definitions and limitations. Each institution should adapt the recommendations to its disciplines, resources and local industry context.</p>
+      </article>
+      <aside class="article-sidebar">
+        <div class="sidebar-card"><strong>In this article</strong><a href="#industry-change">Industry change</a><a href="#industries">Industries to watch</a><a href="#future-jobs">Future graduate skills</a><a href="#faculty-roles">Faculty roles</a><a href="#research">Research after PhD</a><a href="#recruitment">Skilled professionals</a><a href="#institution-plan">12-month plan</a></div>
+        <div class="sidebar-card sidebar-cta"><strong>Continue the discussion</strong><p>What should your department change first to prepare students for the AI era?</p><a href="/contact/">Share your thoughts →</a></div>
+      </aside>
+    </div>
+  </div>
+</main>
+<Footer />
+<style>
+.article-page{background:#fff;color:#1e293b}.article-shell{width:min(1120px,calc(100% - 40px));margin:auto}.breadcrumbs{display:flex;flex-wrap:wrap;gap:10px;padding:28px 0;color:#94a3b8;font-size:12px}.breadcrumbs a{color:#4f46e5}.article-header{max-width:900px;margin:26px auto 38px}.eyebrow{display:inline-block;padding:7px 12px;border:1px solid #c7d2fe;border-radius:30px;background:#eef2ff;color:#4338ca;font-size:10px;font-weight:800;letter-spacing:1.2px}.article-header h1{margin:20px 0;color:#172554;font:800 clamp(36px,5vw,58px)/1.12 Manrope,sans-serif;letter-spacing:-1.8px}.dek{max-width:780px;color:#64748b;font-size:18px;line-height:1.75}.byline{display:flex;align-items:center;gap:14px;margin:28px 0}.byline img{border-radius:50%;object-fit:cover}.author{display:flex;flex:1;flex-direction:column;gap:4px;font-size:12px;color:#64748b}.author strong{color:#172554;font-size:14px}.article-meta{display:flex;flex-direction:column;gap:5px;color:#64748b;font-size:11px}.tag-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.tag-list li{padding:7px 10px;border-radius:20px;background:#f1f5f9;color:#475569;font-size:11px}.hero-figure{margin:35px 0 55px}.hero-figure img{display:block;width:100%;border-radius:20px}.hero-figure figcaption{margin-top:10px;color:#94a3b8;text-align:center;font-size:12px}.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:55px;align-items:start}.prose{max-width:780px;font-size:16px;line-height:1.9;color:#475569}.prose section{margin:0 0 48px;scroll-margin-top:30px}.prose h2{margin:0 0 18px;color:#172554;font:800 27px/1.3 Manrope,sans-serif;letter-spacing:-.5px}.prose h3{margin:24px 0 10px;color:#172554;font:700 19px/1.4 Manrope,sans-serif}.prose p{margin:0 0 18px}.prose ul,.prose ol{padding-left:25px;margin:14px 0 22px}.prose li{padding-left:5px;margin:0 0 10px}.prose strong{color:#172554}.prose a{color:#4f46e5;font-weight:650;text-decoration:underline;text-underline-offset:3px}.callout{margin:24px 0;padding:20px 22px;border-left:4px solid #6366f1;border-radius:0 12px 12px 0;background:#f5f7ff;color:#334155}.industry-grid,.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0}.industry-grid>div,.skill-grid>div{padding:19px;border:1px solid #e2e8f0;border-radius:14px;background:#fbfdff}.industry-grid b,.skill-grid b{color:#172554;font-size:15px}.industry-grid p,.skill-grid p{margin:8px 0 0;font-size:14px;line-height:1.7}.closing-quote{margin:25px 0;padding:26px;border-radius:15px;background:linear-gradient(135deg,#eef2ff,#f5f3ff);color:#312e81;font:800 22px/1.5 Manrope,sans-serif}.author-note{padding:25px;border:1px solid #e2e8f0;border-radius:16px;background:#f8fafc}.author-note h2,.references h2{font-size:22px}.author-note p{font-size:14px}.author-note a,.sidebar-card a{color:#4f46e5;font-weight:700}.references{padding:24px;border:1px solid #e2e8f0;border-radius:16px;background:#fbfdff}.references li{font-size:14px}.disclaimer{color:#94a3b8;font-size:12px}.article-sidebar{position:sticky;top:25px;display:grid;gap:15px}.sidebar-card{display:grid;gap:12px;padding:19px;border:1px solid #e2e8f0;border-radius:14px;background:#fff;font-size:12px}.sidebar-card strong{color:#172554;font:800 14px Manrope,sans-serif}.sidebar-cta{background:#f5f7ff}.sidebar-cta p{margin:0;color:#64748b;line-height:1.7}
+@media(max-width:850px){.article-layout{grid-template-columns:1fr}.article-sidebar{position:static;grid-row:1;grid-template-columns:1fr 1fr}.prose{max-width:none}}
+@media(max-width:560px){.article-shell{width:min(100% - 28px,1120px)}.byline{align-items:flex-start;flex-wrap:wrap}.article-meta{width:100%;padding-left:72px}.industry-grid,.skill-grid,.article-sidebar{grid-template-columns:1fr}.prose h2{font-size:23px}.dek{font-size:16px}.hero-figure{margin:25px 0 38px}}
+</style>
+</MainLayout>
