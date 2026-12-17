@@ -1,0 +1,235 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'FPGA-Based AI Acceleration: Powering the Next Generation of Edge Intelligence',
+  description: 'A practical, research-informed guide to FPGA acceleration for AI inference, edge computing, CNNs, quantization, hardware architecture and current FPGA platforms.',
+  image: 'https://michaelmahesh.github.io/images/blogs/fpga-edge-ai-cover.svg',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-17',
+  author: {
+    '@type': 'Person',
+    name: 'Dr. K. Michael Mahesh K.',
+    jobTitle: 'Professor – Department of Electronics and Communication Engineering',
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'Saveetha Engineering College, Chennai' },
+    url: 'https://michaelmahesh.github.io/about/'
+  },
+  mainEntityOfPage: 'https://michaelmahesh.github.io/insights/fpga-ai-edge-acceleration/',
+  keywords: 'FPGA, AI acceleration, Edge AI, deep learning, CNN accelerator, FPGA inference, quantization, Vitis AI, Agilex, ASIC'
+};
+---
+<MainLayout
+  title="FPGA-Based AI Acceleration: Powering the Next Generation of Edge Intelligence | Dr. Michael Mahesh K."
+  description="Explore how FPGAs accelerate AI at the edge: GPU comparisons, CNN dataflow, MAC units, quantization, current platforms, deployment trade-offs and ASIC prototyping."
+  image="/images/blogs/fpga-edge-ai-cover.svg"
+  imageAlt="An FPGA accelerator processing sensor and camera data locally for edge AI"
+  ogType="article"
+  twitterCard="summary_large_image"
+  schema={schema}
+>
+<Header />
+<main class="article-page">
+<div class="article-shell">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">FPGA-Based AI Acceleration</span></nav>
+<header class="article-header">
+<span class="eyebrow">EDGE AI · FPGA · DEEP LEARNING</span>
+<h1>FPGA-Based AI Acceleration: Powering the Next Generation of Edge Intelligence</h1>
+<p class="dek">AI is moving out of the data centre and into cameras, vehicles, factories and connected devices. This is where reconfigurable hardware becomes interesting—not because it replaces every GPU, but because it gives engineers another way to build computing around a specific job.</p>
+<div class="byline">
+<img src="/images/profile.jpg" alt="Portrait of Dr. K. Michael Mahesh K." width="58" height="58" />
+<div class="author"><strong>Dr. K. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai</span></div>
+<div class="article-meta"><span>17 December 2026</span><span>12–15 min read</span></div>
+</div>
+<ul class="tag-list" aria-label="Article tags"><li>FPGA</li><li>Edge AI</li><li>Deep Learning</li><li>CNN</li><li>Hardware Acceleration</li><li>Quantization</li><li>ASIC</li></ul>
+</header>
+<figure class="hero-figure"><img src="/images/blogs/fpga-edge-ai-cover.svg" alt="Sensors and a camera send information to an FPGA, which performs parallel AI processing and produces a local decision." fetchpriority="high" width="1600" height="900"/><figcaption>Figure 1. The central idea of edge AI: process useful information close to where it is generated.</figcaption></figure>
+
+<div class="article-layout">
+<article class="prose">
+<section id="opening">
+<h2>1. The next AI challenge is not only training—it is deployment</h2>
+<p>When we talk about artificial intelligence, the conversation often goes straight to large models, powerful GPUs and cloud data centres. Those technologies are important. But there is another side to AI that receives less attention: what happens when intelligence has to run inside a small device, close to a camera, a machine or a sensor?</p>
+<p>Think about a camera monitoring a production line. It may need to identify a defect before the product moves to the next station. Or consider a mobile robot that must recognise an obstacle and respond immediately. Sending every frame to a remote server may introduce network delay, require continuous bandwidth and create questions about where sensitive data is processed.</p>
+<p>In these situations, the system may need to make decisions locally. It needs enough computing power to run the model, but it must also respect limits on power, heat, size, cost and response time. This is one of the reasons engineers look at <strong>Field-Programmable Gate Arrays (FPGAs)</strong>.</p>
+<p>An FPGA is not automatically the best answer for every AI application. Its value is that the hardware can be configured around a workload. When the algorithm, dataflow and system requirements are understood, this flexibility can be used to build an efficient accelerator.</p>
+</section>
+
+<section id="what-is-fpga">
+<h2>2. What exactly is an FPGA?</h2>
+<p>A Field-Programmable Gate Array is an integrated circuit whose digital logic and interconnections can be configured after manufacturing. Rather than executing every operation through one fixed processor pipeline, an FPGA designer describes a hardware structure that is mapped into configurable logic, registers, memory blocks, DSP resources and routing connections.</p>
+<p>A useful way to think about it is this: a CPU or GPU is a processor that runs a program on a largely predefined architecture. An FPGA lets the designer configure parts of the architecture itself. You can build a datapath that performs several operations in parallel, create a custom pipeline, connect high-speed interfaces, and tailor data movement to the application.</p>
+<p>FPGAs are programmed using hardware description languages such as Verilog and VHDL, or through higher-level approaches such as High-Level Synthesis (HLS), where supported C/C++ descriptions are converted into hardware. The output is not simply a software executable. It is a hardware configuration, commonly called a bitstream, for the target device.</p>
+<p>Modern devices also include hard processor systems, memory controllers, high-speed transceivers and dedicated AI or DSP resources. Therefore, many practical platforms are heterogeneous systems: a CPU handles control and operating-system tasks while programmable logic accelerates selected data-intensive operations.</p>
+</section>
+
+<section id="why-fpga">
+<h2>3. Why consider an FPGA when GPUs already exist?</h2>
+<p>This is the right question to ask. GPUs are excellent at highly parallel numerical workloads. They have mature software ecosystems, extensive framework support and enormous computing capacity. They are widely used for training deep learning models and for inference in data centres, workstations and many edge systems.</p>
+<p>But not every deployment has the same objective. A cloud service may prioritise total throughput across thousands of requests. A small embedded device may care more about predictable response time, power budget, physical size, sensor interfaces and the ability to keep data on-site.</p>
+<p>FPGAs can be designed to process streaming data, run multiple operations concurrently and connect directly to sensors or other hardware interfaces. They can also combine AI processing with pre-processing, filtering, protocol handling and control logic on one device. This can reduce unnecessary movement between separate chips or software stages.</p>
+<div class="callout"><strong>The important distinction:</strong> GPUs are not only for training, and FPGAs are not only for inference. Both can support inference, and both can be used in different system roles. The right choice depends on the model, workload, latency target, throughput, power, cost, development time and available tools.</div>
+<h3>GPU and FPGA: a practical comparison</h3>
+<div class="table-wrap"><table><thead><tr><th>Dimension</th><th>GPU</th><th>FPGA</th></tr></thead><tbody>
+<tr><th>Basic idea</th><td>Programmable processor with many parallel compute units</td><td>Reconfigurable logic and interconnect used to create a tailored datapath</td></tr>
+<tr><th>Strength</th><td>High throughput and mature AI software ecosystem</td><td>Custom dataflow, fine-grained parallelism and flexible I/O integration</td></tr>
+<tr><th>Latency</th><td>Can be very low, but depends on batching, runtime and system design</td><td>Can provide predictable, low-latency pipelines when carefully designed</td></tr>
+<tr><th>Power</th><td>Ranges widely by device and workload; high-end accelerators can have substantial power needs</td><td>Can be energy-efficient for selected workloads, but poor designs can consume significant power too</td></tr>
+<tr><th>Development</th><td>Often faster to develop using established frameworks</td><td>Requires hardware-aware design, compilation and verification skills</td></tr>
+<tr><th>Best fit</th><td>Training, large-scale inference and general parallel workloads</td><td>Specialised inference, streaming, deterministic processing and tightly integrated edge systems</td></tr>
+</tbody></table></div>
+<p>So we should avoid saying that an FPGA always consumes less power than a GPU. A fair comparison must use the same model, precision, batch size, input rate and measurement boundary. Board power, accelerator-chip power and full-system power are different measurements. Energy per inference is often more useful than a headline power number.</p>
+</section>
+
+<section id="edge-ai">
+<h2>4. Why edge AI makes this discussion important</h2>
+<p>Edge AI means running some or all AI processing near the source of the data instead of sending everything to a distant cloud. The edge could be a camera, vehicle, industrial controller, medical instrument, gateway or mobile robot.</p>
+<figure class="diagram"><img src="/images/blogs/fpga-edge-ai-architecture.svg" alt="Edge AI pipeline showing sensors, CPU or SoC pre-processing, FPGA inference, decision logic and an actuator, with optional cloud management." loading="lazy" width="1600" height="900"/><figcaption>Figure 2. A typical edge-AI architecture. The CPU, FPGA, sensor interfaces and cloud services can share responsibilities.</figcaption></figure>
+<p>Consider a visual inspection camera on a factory line. In a cloud-first design, image data is captured, compressed, transmitted, processed remotely and then a result is returned. That may work well when connectivity is reliable and the delay is acceptable. But if the network is congested or unavailable, the inspection process may be interrupted.</p>
+<p>With local inference, the camera or connected edge computer can process images nearby and send only events, summaries or selected samples to a central system. This can reduce network traffic and may improve response time. It can also help keep raw images within the facility. However, privacy is not guaranteed simply because processing is local: access control, secure boot, encryption, retention policies and system maintenance still matter.</p>
+<p>Voice assistants are another useful example, but the architecture should be described accurately. Modern voice assistants often perform some operations locally, such as wake-word detection, while more complex requests may use cloud services. The design is usually a hybrid rather than a device continuously uploading every sound without any local processing.</p>
+<h3>Where FPGAs can fit</h3>
+<ul>
+<li><strong>Industrial inspection:</strong> stream camera data through pre-processing and inference with a predictable response path.</li>
+<li><strong>Robotics:</strong> accelerate selected vision or sensor-fusion stages close to the control system.</li>
+<li><strong>Automotive and ADAS:</strong> support sensor interfaces and real-time processing within a larger safety-oriented architecture.</li>
+<li><strong>Medical and scientific instruments:</strong> process signals or images near the acquisition hardware, subject to validation and regulatory requirements.</li>
+<li><strong>Smart infrastructure:</strong> analyse video or sensor streams locally and transmit events rather than every raw sample.</li>
+</ul>
+</section>
+
+<section id="cnn">
+<h2>5. Why CNNs are a natural starting point for FPGA acceleration</h2>
+<p>Convolutional Neural Networks (CNNs) are widely used in image classification, object detection and segmentation. Their computation contains repeated operations that can be mapped to parallel hardware, especially convolution and matrix-like multiply–accumulate work.</p>
+<p>A convolution applies a small set of learned weights, called a kernel or filter, across an input feature map. At each position, values are multiplied and accumulated to produce an output value. A CNN repeats this process across many spatial positions, input channels and output channels.</p>
+<p>At a high level, a convolution output can be expressed as:</p>
+<div class="formula">Y[o,y,x] = b[o] + Σ<sub>c</sub> Σ<sub>i</sub> Σ<sub>j</sub> X[c,y+i,x+j] · W[o,c,i,j]</div>
+<p>Here, X is the input feature map, W is the filter weight tensor, b is the bias, and Y is the output feature map. An activation function such as ReLU may then be applied. In most deep-learning libraries, the operation commonly called convolution is implemented as cross-correlation (the kernel is not flipped), but the term convolution is widely used in machine learning.</p>
+<p>The repeated multiplication and accumulation is a key hardware opportunity. An FPGA can instantiate multiple arithmetic units, arrange them as a pipeline or array, and keep frequently used data close to the compute units.</p>
+<figure class="diagram"><img src="/images/blogs/fpga-cnn-dataflow.svg" alt="Conceptual FPGA CNN dataflow with input tiles, parallel MAC arrays, local buffers, activation and pooling stages." loading="lazy" width="1600" height="900"/><figcaption>Figure 3. A conceptual CNN accelerator. Efficient data reuse and memory organisation matter as much as arithmetic parallelism.</figcaption></figure>
+<h3>What is a MAC unit?</h3>
+<p>A Multiply–Accumulate (MAC) unit computes a product and adds it to an accumulated value. In a convolution, many MAC operations contribute to one output element. DSP slices in many FPGA families can implement multiplication and accumulation efficiently, although exact capabilities vary by device.</p>
+<p>Imagine a small 3 × 3 kernel applied to a grayscale image. One output value requires nine multiplications and a sum. The next output location repeats a similar pattern, with much of the input window overlapping the previous one. A good accelerator tries to reuse those pixels and weights instead of repeatedly fetching everything from external memory.</p>
+</section>
+
+<section id="architecture">
+<h2>6. FPGA building blocks used by AI accelerators</h2>
+<h3>Look-Up Tables (LUTs)</h3><p>LUTs implement combinational logic. They can realise control functions, arithmetic fragments, address generation and custom logic around the AI datapath.</p>
+<h3>Flip-flops and registers</h3><p>Registers store values between clock cycles. They are essential for pipelining, synchronisation, counters and keeping intermediate values available to later stages.</p>
+<h3>DSP slices</h3><p>Dedicated DSP blocks accelerate arithmetic such as multiplication, addition and multiply–accumulate. They are particularly useful for convolution and matrix operations.</p>
+<h3>Block RAM and on-chip memory</h3><p>Block RAM (BRAM) and other on-chip memory resources can store weights, input tiles, feature maps and partial sums. Local storage reduces the need to repeatedly access external memory, which can be a major performance and energy bottleneck.</p>
+<h3>Interconnect and I/O</h3><p>Programmable routing connects logic blocks. Interfaces such as AXI, PCIe, Ethernet, camera links and memory interfaces allow the FPGA to communicate with processors, sensors and the rest of the system. Actual interfaces depend on the FPGA family and board.</p>
+<p>These resources are finite. A design that uses more parallel MAC units may need more DSP blocks, more memory bandwidth and more routing. The fastest arithmetic architecture is not necessarily the most efficient complete design.</p>
+</section>
+
+<section id="optimization">
+<h2>7. The real optimisation problem: move data efficiently</h2>
+<p>It is tempting to think that accelerating AI means adding as many multipliers as possible. In practice, an accelerator can spend a large amount of time waiting for data. If the design cannot supply weights and feature-map values quickly enough, extra compute units remain idle.</p>
+<p>That is why FPGA CNN designs use tiling, buffering, streaming and data reuse. Instead of moving an entire large feature map through the system repeatedly, the design processes manageable tiles and reuses data while it is available. Line buffers are common in streaming image-processing pipelines because neighbouring convolution windows overlap.</p>
+<p>Designers must balance several choices:</p>
+<ul><li><strong>Parallelism:</strong> how many input channels, output channels or pixels should be processed at once?</li><li><strong>Pipelining:</strong> can different stages work on different data items simultaneously?</li><li><strong>Memory:</strong> which weights and activations fit on-chip, and what must be fetched from external memory?</li><li><strong>Precision:</strong> what numerical representation preserves acceptable model accuracy?</li><li><strong>Scheduling:</strong> should layers execute sequentially, or can some operations overlap?</li></ul>
+<p>These choices are interdependent. Increasing parallelism can raise memory demand. Reducing precision can save resources, but may affect accuracy. A practical design is the result of measurement and iteration, not one universal architecture.</p>
+</section>
+
+<section id="quantization">
+<h2>8. Quantization: making neural networks hardware-friendly</h2>
+<p>Many models are trained using 32-bit floating-point values. That is convenient for numerical optimisation, but edge inference may not need the same precision. Quantization represents weights and activations using fewer bits, such as 16-bit, 8-bit or, for selected workloads, lower-bit formats.</p>
+<p>Reducing precision can lower memory usage and data movement, and may allow more arithmetic operations to fit into the available hardware. It can also improve throughput or energy efficiency when the FPGA architecture and toolchain support the chosen format effectively.</p>
+<p>There are two common starting approaches:</p>
+<ul><li><strong>Post-training quantization (PTQ):</strong> convert a trained model to a lower-precision representation and evaluate the accuracy impact.</li><li><strong>Quantization-aware training (QAT):</strong> simulate quantization effects during training so the model can adapt to the target numerical format.</li></ul>
+<p>Quantization is not simply “change float to integer and expect the same output.” Scale factors, zero points, rounding, saturation and accumulation width must be handled carefully. Some layers may tolerate aggressive quantization while others need more precision. Mixed-precision designs use different numerical formats where they provide a useful trade-off.</p>
+<div class="callout"><strong>Research point:</strong> Report both model quality and hardware results. Accuracy, latency, throughput, power, energy per inference, resource utilisation and memory use should be considered together.</div>
+</section>
+
+<section id="toolchains">
+<h2>9. Current FPGA AI platforms and development toolchains</h2>
+<p>The FPGA ecosystem has moved beyond hand-coding every multiply and memory transfer. Vendors now provide model conversion, quantization, compiler, runtime and reference-design flows. These tools lower the entry barrier, but they do not remove the need to understand the hardware.</p>
+<h3>AMD: Vitis AI and adaptive SoCs</h3>
+<p>AMD's Vitis AI developer platform targets AI inference on AMD adaptive SoCs. Its documented flow includes model optimisation and quantization, compilation, runtime components and support for selected neural-network architectures. AMD's Versal AI Edge family combines programmable logic with dedicated AI Engine resources and processing-system components. It is important to distinguish a traditional FPGA fabric from a heterogeneous adaptive SoC: the latter may use several types of compute engines in one device.</p>
+<p>For developers, the practical lesson is to check the exact device and software release supported by the model compiler. A model that runs in a desktop framework does not automatically map to every target device or every operator.</p>
+<h3>Altera: Agilex and FPGA AI Suite</h3>
+<p>Altera's Agilex family includes devices aimed at embedded and edge applications, with AI-oriented hardware resources in selected products. In its April 2026 announcement, Altera described FPGA AI Suite 2026.1.1 and a spatial compiler approach for mapping supported AI models onto Agilex devices. The announcement highlights streaming dataflow and deterministic execution for physical-AI workloads. These are vendor claims and should be evaluated against independent measurements and the specific target design.</p>
+<h3>Intel FPGA ecosystem and OpenVINO</h3>
+<p>Intel's educational material describes FPGA use across edge, data-centre and networking workloads, with an emphasis on reconfigurability, I/O and application-specific acceleration. Tool support and product ownership have evolved over time, so developers should verify the current vendor documentation, device support and licensing before choosing a workflow.</p>
+<p>In all cases, the right starting point is not the most impressive product name. It is a verified compatibility matrix: model architecture, operator support, quantization format, compiler version, board, runtime and measurement method.</p>
+</section>
+
+<section id="asic">
+<h2>10. FPGA and ASIC: prototype before committing to silicon</h2>
+<p>There is another important use for FPGAs beyond deploying an AI model: they can help validate a custom hardware design before an ASIC is manufactured.</p>
+<p>An Application-Specific Integrated Circuit (ASIC) is designed for a particular product or class of workloads. Once fabricated, its logic is generally fixed. An FPGA can be reconfigured, which makes it useful for functional prototyping, interface validation and early system testing of digital designs.</p>
+<p>A simplified development path may look like this:</p>
+<ol><li>Define the algorithm, throughput, latency and power requirements.</li><li>Design the hardware architecture and describe it in RTL or a supported high-level design flow.</li><li>Simulate the design and verify its functional behaviour.</li><li>Map a prototype to an FPGA and test it with realistic data and interfaces.</li><li>Refine the design and complete ASIC-specific verification, synthesis and physical-design steps.</li><li>Proceed through fabrication preparation and tapeout when the design is ready.</li></ol>
+<p>FPGA prototyping is valuable, but it is not a mandatory step in every ASIC project. Simulation, formal verification, emulation and other prototyping approaches may also be used. An FPGA prototype also does not guarantee that the final ASIC will meet timing, power or area targets: ASIC implementation has its own libraries, constraints, physical design and sign-off requirements.</p>
+</section>
+
+<section id="limitations">
+<h2>11. Limitations and trade-offs: when an FPGA may not be the right choice</h2>
+<p>FPGAs are powerful, but they are not a universal accelerator. Development can take longer than a software deployment on a GPU or CPU. Hardware debugging and timing closure require specialised skills. Device resources, external-memory bandwidth and toolchain support may limit the model size or operator set.</p>
+<p>For a frequently changing model, a GPU or CPU may be easier to update. For very high-volume products with a stable workload, an ASIC may offer better unit economics once development cost and manufacturing volume are considered. For small models with modest throughput, a microcontroller or low-power NPU may be sufficient.</p>
+<p>There is also a model-evolution challenge. CNNs remain important, but modern AI includes vision Transformers, language models and multimodal networks. These models can have different memory patterns, dynamic shapes, attention operations and runtime requirements. A 2026 survey of FPGA deep-learning deployment methods notes that practical performance increasingly depends on memory capacity, operator coverage, state management and the complete compiler/runtime flow—not only peak MAC throughput.</p>
+<p>Therefore, before selecting an FPGA, ask: Does the workload need custom I/O? Is latency predictable and important? Can the model be quantized? Does the toolchain support its operators? Can the team verify and maintain the design? These questions are more useful than assuming one processor type is always superior.</p>
+</section>
+
+<section id="evaluation">
+<h2>12. How should we evaluate an FPGA AI accelerator?</h2>
+<p>A credible evaluation should compare complete and clearly defined systems. At minimum, report:</p>
+<ul><li><strong>Model and dataset:</strong> exact architecture, input size, preprocessing and evaluation split.</li><li><strong>Numerical precision:</strong> floating-point or integer format, calibration method and accuracy impact.</li><li><strong>Latency:</strong> per-inference delay, including or excluding preprocessing and data transfer—state which.</li><li><strong>Throughput:</strong> inferences or frames per second under a specified batch size and input rate.</li><li><strong>Power and energy:</strong> measurement point, idle baseline, board/system boundary and energy per inference.</li><li><strong>Resource use:</strong> LUTs, registers, DSPs, BRAM/URAM and external memory bandwidth.</li><li><strong>Implementation evidence:</strong> distinguish simulation, HLS estimates, post-synthesis estimates, post-route timing and actual board measurements.</li><li><strong>Toolchain:</strong> FPGA part number, board, compiler/runtime version, clock frequency and build settings.</li></ul>
+<p>Without these details, a statement such as “the FPGA is faster” is difficult to interpret or reproduce. Fair benchmarking is part of the engineering contribution.</p>
+</section>
+
+<section id="roadmap">
+<h2>13. A practical learning roadmap for students and researchers</h2>
+<p>Students who know Python and basic digital electronics can approach FPGA-based AI step by step. There is no need to begin with a large neural network or an expensive board.</p>
+<ol><li><strong>Build the software baseline:</strong> implement a small image-processing or CNN inference task in Python using NumPy and a deep-learning framework.</li><li><strong>Understand the arithmetic:</strong> identify convolution, matrix multiplication, activation and data movement. Count MAC operations for a small layer.</li><li><strong>Learn digital design:</strong> study combinational logic, registers, finite-state machines, pipelining and timing.</li><li><strong>Write a small RTL module:</strong> implement a counter, MAC unit or simple streaming filter in Verilog or VHDL and verify it with a testbench.</li><li><strong>Explore HLS and vendor tools:</strong> understand how loops, memory access and pipelining affect generated hardware.</li><li><strong>Quantize a model:</strong> test an 8-bit or other supported model and record the accuracy change.</li><li><strong>Deploy one small layer:</strong> begin with a convolution or image filter, measure the hardware and compare it with the software baseline.</li><li><strong>Scale carefully:</strong> add buffering, multiple compute units and system-level integration only after the first implementation is understood.</li></ol>
+<p>A good first project is a streaming 3 × 3 image filter, followed by a small convolution layer. Students can compare a Python implementation with an FPGA implementation and discuss latency, resource use and power measurement. This makes the connection between mathematics, algorithms and digital hardware tangible.</p>
+</section>
+
+<section id="future">
+<h2>14. Where is FPGA-based AI heading?</h2>
+<p>Three directions are especially worth watching.</p>
+<h3>Heterogeneous computing</h3><p>Future systems will increasingly combine CPU cores, GPU or NPU engines, FPGA fabric and specialised accelerators. The design question becomes which stage should run where, and how data should move between them.</p>
+<h3>Hardware-aware model design</h3><p>Model architecture, quantization and compiler decisions will be increasingly considered together. Rather than training a model first and asking hardware engineers to fit it later, teams can consider memory, precision and operator support earlier in the design process.</p>
+<h3>Physical AI and real-time systems</h3><p>Robots, autonomous machines and industrial systems need to sense, interpret and act within a time budget. Deterministic dataflow, sensor integration and local processing make reconfigurable hardware an interesting option, although safety and reliability must be established through rigorous system validation.</p>
+<p>Large language models and multimodal AI are also attracting attention in FPGA research. But it is important to separate early demonstrations and individual accelerated operators from complete, practical end-to-end deployments. Memory capacity, attention-state management, operator coverage and software maturity remain significant challenges.</p>
+</section>
+
+<section id="conclusion">
+<h2>15. Conclusion: choose the architecture around the problem</h2>
+<p>FPGAs are not here to replace GPUs, CPUs or ASICs. They offer a different point in the computing design space: hardware that can be configured to match a particular dataflow and integrated closely with the rest of an embedded or edge system.</p>
+<p>For deep learning, their potential comes from parallel arithmetic, streaming pipelines, local data reuse, flexible interfaces and the ability to tailor an accelerator to a workload. Their success, however, depends on more than the number of multipliers. Memory movement, quantization, compiler support, verification, power measurement and the complete system architecture all matter.</p>
+<p>For students, the most useful way to learn is to move from a small Python model to a simple hardware datapath, then measure the difference honestly. That journey reveals something important about modern AI engineering: intelligence is not only about designing a model. It is also about building the computing system that can deliver the model's result where and when it is needed.</p>
+</section>
+
+<section id="references">
+<h2>References and further reading</h2>
+<ol class="references">
+<li>Intel, <a href="https://www.intel.com/content/www/us/en/learn/fpga-for-ai.html" target="_blank" rel="noopener noreferrer">Field-Programmable Gate Arrays (FPGAs) for Artificial Intelligence (AI)</a>.</li>
+<li>AMD, <a href="https://www.amd.com/en/developer/resources/vitis-ai.html" target="_blank" rel="noopener noreferrer">Vitis AI Software Developer Hub</a>.</li>
+<li>AMD, <a href="https://docs.amd.com/r/2026.1-English/ug1603-ai-engine-ml-kernel-graph/Overview" target="_blank" rel="noopener noreferrer">AI Engine-ML Kernel and Graph Programming Guide, 2026.1</a>.</li>
+<li>Altera, <a href="https://www.altera.com/newsroom/altera-fpga-ai-suite-26-1-1-deterministic-physical-ai-spatial-architecture" target="_blank" rel="noopener noreferrer">Altera FPGA AI Suite 2026.1.1 announcement</a>, 30 April 2026.</li>
+<li>Wang et al., <a href="https://www.mdpi.com/2079-9292/15/16/3536" target="_blank" rel="noopener noreferrer">Analysis of Research Progress on Deployment Methods for Deep Learning Models on FPGAs</a>, <em>Electronics</em>, 2026, 15(16), 3536.</li>
+<li><a href="https://ieeexplore.ieee.org/abstract/document/11538436" target="_blank" rel="noopener noreferrer">Neural Network Quantization for FPGA: A Unified Taxonomy and Survey of Methods, Platforms, and Deployment</a>, IEEE, 2026.</li>
+<li>Blankestijn, Odyurt and Yousefzadeh, <a href="https://www.sciencedirect.com/science/article/pii/S1383762126001591" target="_blank" rel="noopener noreferrer">Recent developments in Transformer inference deployment on FPGA platforms: A survey</a>, <em>Journal of Systems Architecture</em>, 2026.</li>
+</ol>
+<p class="editorial-note"><strong>Editorial note:</strong> This article is an educational overview, not a benchmark of any one FPGA product. Vendor capabilities and software support change; check the latest device documentation before making a design decision. Performance and energy-efficiency claims should be validated on the target hardware using comparable workloads and clearly stated measurement methods.</p>
+</section>
+</article>
+
+<aside class="article-sidebar">
+<div class="sidebar-card"><h3>In this article</h3><a href="#opening">The edge-AI challenge</a><a href="#what-is-fpga">What is an FPGA?</a><a href="#why-fpga">GPU vs FPGA</a><a href="#edge-ai">Edge AI architecture</a><a href="#cnn">CNN acceleration</a><a href="#architecture">FPGA building blocks</a><a href="#optimization">Data movement</a><a href="#quantization">Quantization</a><a href="#toolchains">Current platforms</a><a href="#asic">FPGA and ASIC</a><a href="#limitations">Limitations</a><a href="#evaluation">Evaluation metrics</a><a href="#roadmap">Learning roadmap</a><a href="#future">Future directions</a><a href="#references">References</a></div>
+<div class="sidebar-card author-card"><img src="/images/profile.jpg" alt="Dr. K. Michael Mahesh K." width="76" height="76"/><h3>Dr. K. Michael Mahesh K.</h3><p>Professor, Electronics and Communication Engineering. Research interests include deep learning, computer vision, medical imaging and intelligent systems.</p><a href="/about/">About the author →</a></div>
+</aside>
+</div>
+</div>
+</main>
+<Footer />
+</MainLayout>
+
+<style>
+.article-page{background:#fff;color:#24324b}.article-shell{max-width:1160px;margin:0 auto;padding:28px 24px 90px}.breadcrumbs{display:flex;gap:10px;flex-wrap:wrap;color:#94a3b8;font-size:12px;margin:10px 0 34px}.breadcrumbs a{color:#4f46e5}.article-header{max-width:900px;margin:0 auto 34px}.eyebrow{display:inline-block;padding:7px 12px;border:1px solid #c7d2fe;border-radius:30px;background:#eef2ff;color:#4338ca;font-size:10px;font-weight:800;letter-spacing:1.1px}.article-header h1{font:800 clamp(34px,5vw,54px)/1.14 Manrope,sans-serif;letter-spacing:-1.8px;color:#172554;margin:20px 0}.dek{font-size:18px;line-height:1.8;color:#64748b;max-width:850px}.byline{display:flex;align-items:center;gap:14px;margin:28px 0 18px;padding:18px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}.byline img{border-radius:50%;object-fit:cover}.author{display:flex;flex-direction:column;gap:4px;flex:1}.author strong{color:#172554;font-size:14px}.author span,.article-meta{color:#64748b;font-size:11px;line-height:1.5}.article-meta{display:flex;flex-direction:column;text-align:right}.tag-list{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:18px 0}.tag-list li{padding:6px 10px;border-radius:20px;background:#f1f5f9;color:#475569;font-size:11px}.hero-figure{max-width:1000px;margin:32px auto 52px}.hero-figure img,.diagram img{display:block;width:100%;height:auto;border-radius:16px}.hero-figure figcaption,.diagram figcaption{font-size:12px;color:#94a3b8;text-align:center;line-height:1.6;margin-top:10px}.article-layout{display:grid;grid-template-columns:minmax(0,760px) 240px;gap:56px;align-items:start;max-width:1060px;margin:0 auto}.prose{font-size:16px;line-height:1.9;color:#475569;min-width:0}.prose section{scroll-margin-top:30px;margin:0 0 48px}.prose h2{font:800 27px/1.35 Manrope,sans-serif;color:#172554;letter-spacing:-.5px;margin:0 0 18px}.prose h3{font:750 19px/1.45 Manrope,sans-serif;color:#263b80;margin:26px 0 8px}.prose p{margin:0 0 17px}.prose ul,.prose ol{padding-left:24px;margin:12px 0 22px}.prose li{padding-left:4px;margin:8px 0}.prose a{color:#4f46e5;text-decoration:underline;text-underline-offset:3px}.callout{padding:18px 20px;margin:24px 0;border-left:4px solid #6366f1;border-radius:0 12px 12px 0;background:#f5f7ff;color:#394867}.formula{padding:18px 14px;margin:22px 0;text-align:center;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;color:#1e3a8a;font:600 18px/1.7 Georgia,serif;overflow-wrap:anywhere}.diagram{margin:28px 0}.table-wrap{overflow-x:auto;margin:22px 0}.prose table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65}.prose th,.prose td{border:1px solid #e2e8f0;padding:11px 12px;text-align:left;vertical-align:top}.prose thead th{background:#eef2ff;color:#263b80}.prose tbody th{color:#263b80;background:#f8fafc;min-width:105px}.references{font-size:13px;line-height:1.7}.editorial-note{padding:16px;background:#f8fafc;border-radius:10px;font-size:13px}.article-sidebar{position:sticky;top:24px}.sidebar-card{border:1px solid #e2e8f0;border-radius:14px;padding:18px;margin-bottom:18px;background:#fff}.sidebar-card h3{font:800 14px Manrope,sans-serif;color:#172554;margin:0 0 14px}.sidebar-card>a{display:block;padding:7px 0;color:#64748b;font-size:12px;border-bottom:1px solid #f1f5f9}.sidebar-card>a:last-child{border:0}.author-card{text-align:center}.author-card img{border-radius:50%;object-fit:cover}.author-card p{font-size:12px;line-height:1.7;color:#64748b}.author-card>a{color:#4f46e5;border:0;font-weight:700}
+@media(max-width:850px){.article-layout{grid-template-columns:1fr;gap:20px}.article-sidebar{position:static;display:grid;grid-template-columns:1fr 1fr}.article-meta{min-width:95px}}@media(max-width:560px){.article-shell{padding:20px 17px 60px}.byline{align-items:flex-start;flex-wrap:wrap}.article-meta{width:100%;text-align:left;flex-direction:row;gap:12px;padding-left:72px}.article-sidebar{grid-template-columns:1fr}.prose h2{font-size:24px}.dek{font-size:16px}}
+</style>
