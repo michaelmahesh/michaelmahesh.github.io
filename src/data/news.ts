@@ -8,6 +8,12 @@ export interface NewsItem {
 // Newest first. Add a new item at the top whenever something is published.
 export const news: NewsItem[] = [
   {
+    when: 'Dec 2026',
+    tag: 'New article',
+    title: 'LearnHarness vs ChatGPT: How Students Can Use AI to Learn Better',
+    href: '/insights/learnharness-vs-chatgpt-student-learning/',
+  },
+  {
     when: 'Sep 2026',
     tag: 'Journal · Q1',
     title: 'Rice leaf disease classification and severity identification using a Hybrid ResCNN, published in Scientific Reports',
