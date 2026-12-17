@@ -2,7 +2,6 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import ArticleEssentials from '../../components/ArticleEssentials.astro';
 import ArticleFooter from '../../components/ArticleFooter.astro';
 
 const schema = {
@@ -48,7 +47,6 @@ const schema = {
 </div>
 <ul class="tag-list" aria-label="Article tags"><li>FPGA</li><li>Edge AI</li><li>Deep Learning</li><li>CNN</li><li>Hardware Acceleration</li><li>Quantization</li><li>ASIC</li></ul>
 </header>
-<ArticleEssentials title="FPGA-Based AI Acceleration: Powering the Next Generation of Edge Intelligence" url="https://michaelmahesh.github.io/insights/fpga-ai-edge-acceleration/" takeaways={["FPGAs can be configured as task-specific parallel pipelines for suitable AI workloads.","CNN acceleration depends on efficient MAC operations, memory movement and quantization—not compute units alone.","Begin with a small Python/OpenCV baseline, then compare a Verilog or FPGA implementation using measured results."]} />
 
 <figure class="hero-figure"><img src="/images/blogs/fpga-edge-ai-cover.svg" alt="Sensors and a camera send information to an FPGA, which performs parallel AI processing and produces a local decision." fetchpriority="high" width="1600" height="900"/><figcaption>Figure 1. The central idea of edge AI: process useful information close to where it is generated.</figcaption></figure>
 
