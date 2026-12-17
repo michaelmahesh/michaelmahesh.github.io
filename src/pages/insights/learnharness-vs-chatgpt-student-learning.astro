@@ -1,0 +1,130 @@
+---
+import MainLayout from '../../layouts/MainLayout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: 'LearnHarness vs ChatGPT: How Students Can Use AI to Learn Better',
+  description: 'A beginner-friendly comparison of LearnHarness and ChatGPT, including ChatGPT Study Mode, practical engineering examples, learning workflows and responsible AI use.',
+  datePublished: '2026-12-17',
+  dateModified: '2026-12-17',
+  author: { '@type': 'Person', name: 'Dr. Michael Mahesh K.', jobTitle: 'Professor – Department of Electronics and Communication Engineering', affiliation: { '@type': 'CollegeOrUniversity', name: 'Saveetha Engineering College' }, url: 'https://michaelmahesh.github.io/about/' },
+  mainEntityOfPage: 'https://michaelmahesh.github.io/insights/learnharness-vs-chatgpt-student-learning/',
+  keywords: 'LearnHarness, ChatGPT, ChatGPT Study Mode, AI learning, engineering students, active learning, AI tutor'
+};
+---
+<MainLayout title="LearnHarness vs ChatGPT: How Students Can Use AI to Learn Better | Dr. Michael Mahesh K." description="A practical, beginner-friendly guide comparing LearnHarness and ChatGPT Study Mode, with engineering examples and advice for students." image="/images/blogs/learnharness-vs-chatgpt.svg" imageAlt="Student learning with AI through a guided study workflow" ogType="article" twitterCard="summary_large_image" schema={schema}>
+<Header />
+<main class="article-page"><div class="article-shell">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">LearnHarness vs ChatGPT</span></nav>
+<header class="article-header">
+<span class="eyebrow">AI IN EDUCATION · STUDENT GUIDE</span>
+<h1>LearnHarness vs ChatGPT: How Students Can Use AI to Learn Better</h1>
+<p class="dek">Two useful AI learning companions, two different ways of working. A simple guide to choosing the right tool for your study habits—and using either one without giving up your own thinking.</p>
+<div class="byline"><img src="/images/profile.jpg" alt="Portrait of Dr. Michael Mahesh K." width="58" height="58"/><div class="author"><strong>Dr. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai</span></div><div class="article-meta"><span>17 December 2026</span><span>8–10 min read</span></div></div>
+<ul class="tag-list" aria-label="Article tags"><li>LearnHarness</li><li>ChatGPT</li><li>Study Mode</li><li>AI in Education</li><li>Engineering Students</li></ul>
+</header>
+<figure class="hero-figure"><img src="/images/blogs/learnharness-vs-chatgpt.svg" alt="A student choosing between a flexible AI assistant and a structured learning workspace" fetchpriority="high" width="1600" height="900"/><figcaption>Figure 1. AI can support learning in different ways; the student still needs to do the thinking.</figcaption></figure>
+<div class="article-layout"><article class="prose">
+<section id="intro"><h2>1. A question for every student: Are you learning, or just collecting answers?</h2>
+<p>Think about a normal study evening. You are revising Digital Image Processing and get stuck on image segmentation. You open an AI chatbot, type a question and receive a clear explanation in a few seconds. It feels helpful—and it is. But after reading the answer, can you explain the idea in your own words? Can you choose a suitable method for a new image? Can you write and test the code yourself?</p>
+<p>This is the difference between getting an answer and building understanding. AI can make learning easier, but we need to use it in a way that makes us think, practise and remember.</p>
+<p>In this article, I will introduce <strong>LearnHarness</strong> and compare it fairly with <strong>ChatGPT</strong>, including ChatGPT's Study Mode. My aim is not to declare one tool the winner. I want students to understand what each tool is useful for and decide how to include it in their own learning routine.</p></section>
+
+<section id="learnharness"><h2>2. What is LearnHarness?</h2>
+<p>LearnHarness is an open-source desktop application built around guided, ongoing learning. You choose a topic and use its <strong>Teach</strong> experience to explore what you already know, work through a learning plan and answer questions as you go. Its <strong>Practice</strong> experience focuses on solving problems. It can also maintain a knowledge graph containing concepts and relationships gathered from learning activity.</p>
+<p>Think of it as a study workspace that tries to keep your learning journey organised. It is not an AI model by itself: you connect a supported AI provider or a compatible model endpoint. Provider charges, account limits and model availability depend on the connection you choose.</p>
+<p>Official resources: <a href="https://learnharness.ai/" target="_blank" rel="noopener noreferrer">LearnHarness website</a> · <a href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noopener noreferrer">GitHub repository</a> · <a href="https://github.com/amosblomqvist/learnharness/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer">Getting started guide</a>.</p></section>
+
+<section id="chatgpt"><h2>3. What can ChatGPT do for learning?</h2>
+<p>ChatGPT is a general-purpose AI assistant. Students can use it to ask questions, request simple explanations, discuss ideas, work with supported files and images, practise programming, brainstorm project topics and prepare revision material.</p>
+<p>There is also a feature that students should know about: <strong>Study Mode</strong>. It is designed to guide learning through questions, hints, step-by-step explanations and checks of understanding. Students can ask it to quiz them one question at a time, explain a difficult part of their notes or help them work through a problem rather than immediately giving the final answer.</p>
+<p>To try it, open a regular ChatGPT chat and choose <strong>Study</strong> from the tools menu, or visit <a href="https://chatgpt.com/studymode" target="_blank" rel="noopener noreferrer">ChatGPT Study Mode</a>. The available controls may vary by app version and account.</p>
+<p>Official instructions: <a href="https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt" target="_blank" rel="noopener noreferrer">Using Study Mode in ChatGPT</a>.</p></section>
+
+<section id="comparison"><h2>4. LearnHarness vs ChatGPT: What is the difference?</h2>
+<p>It is important to make a fair comparison. ChatGPT is not limited to giving short answers; Study Mode can also ask questions and guide a student step by step. LearnHarness, on the other hand, is built as a dedicated learning environment with Teach and Practice sessions and a knowledge graph.</p>
+<div class="table-wrap"><table><thead><tr><th>What you need</th><th>LearnHarness</th><th>ChatGPT</th></tr></thead><tbody>
+<tr><th>Quick questions and explanations</th><td>Can explain topics within a learning session</td><td>Very flexible for questions, explanations and follow-up discussion</td></tr>
+<tr><th>Guided learning</th><td>Teach workflow probes starting knowledge and develops a plan</td><td>Study Mode can guide thinking with questions, hints and step-by-step explanations</td></tr>
+<tr><th>Problem practice</th><td>Dedicated Practice sessions</td><td>Can create quizzes, ask one question at a time and work through problems in Study Mode</td></tr>
+<tr><th>Learning connections</th><td>Knowledge graph records propositions and reasoning chains</td><td>Can connect ideas in conversation and use available memory or chat history settings; this is not the same as LearnHarness's graph</td></tr>
+<tr><th>General academic support</th><td>Primarily organised around learning sessions</td><td>Broad assistant for writing, coding, brainstorming, explanations and many other tasks</td></tr>
+<tr><th>Setup</th><td>Desktop app; configure a supported AI provider or compatible endpoint</td><td>Use ChatGPT on the web or supported apps; available features depend on account and app</td></tr>
+<tr><th>Cost</th><td>Application is open source; AI provider usage may cost money</td><td>Free and paid plans have different limits and capabilities</td></tr>
+</tbody></table></div>
+<p>Neither tool guarantees that an answer is correct or that a student has mastered a topic. Always check important technical details against textbooks, lecture notes, standards, experiments and trusted sources.</p></section>
+
+<section id="diagrams"><h2>5. Two ways to organise a learning session</h2>
+<p>The diagrams below show the general learning approaches. They are simplified illustrations, not screenshots or a claim that the two products use identical internal steps.</p>
+<figure class="diagram"><div class="flow-diagram"><div class="flow-node">Choose a topic</div><span class="flow-arrow">↓</span><div class="flow-node">LearnHarness: Teach</div><span class="flow-arrow">↓</span><div class="flow-node">Explore what you know</div><span class="flow-arrow">↓</span><div class="flow-node">Follow a learning plan</div><span class="flow-arrow">↓</span><div class="flow-node">Answer questions and reflect</div><span class="flow-arrow">↓</span><div class="flow-node">Practice problems and revisit concepts</div></div><figcaption>Figure 2. A simplified LearnHarness learning journey.</figcaption></figure>
+<figure class="diagram"><div class="flow-diagram"><div class="flow-node">Choose a topic in ChatGPT</div><span class="flow-arrow">↓</span><div class="flow-node">Select Study Mode</div><span class="flow-arrow">↓</span><div class="flow-node">Share your level and learning goal</div><span class="flow-arrow">↓</span><div class="flow-node">Discuss, answer guiding questions and request hints</div><span class="flow-arrow">↓</span><div class="flow-node">Check understanding with practice</div></div><figcaption>Figure 3. A suggested ChatGPT Study Mode workflow.</figcaption></figure>
+<p>The common point is more important than the difference: students should participate actively. Do not just read a generated explanation and move on.</p></section>
+
+<section id="example"><h2>6. A real classroom example: Learn image filtering</h2>
+<p>Imagine that you are studying mean, median and Gaussian filters in Digital Image Processing. You have a lecture note, but the difference between the filters is not clear.</p>
+<p><strong>With LearnHarness:</strong> Start a Teach session and write: “I am an engineering student. I know what a pixel is, but I am new to spatial filtering. First check my basic understanding, then teach mean, median and Gaussian filtering with simple examples. Ask me questions as we go.” After the lesson, open Practice and try questions without looking at the explanation.</p>
+<p><strong>With ChatGPT Study Mode:</strong> Turn on Study Mode and write: “Teach me spatial filtering from the beginning. Ask one question at a time. Use a small 3 × 3 pixel example to explain mean and median filters. Do not give me the final answer until I try.” You can also upload the relevant lecture slide or notes if file uploads are available.</p>
+<p><strong>What should you do next?</strong> Open Python and OpenCV. Apply the filters to the same noisy image, compare the outputs and explain which method worked better for that example. AI can guide you, but the experiment is yours.</p></section>
+
+<section id="other-subjects"><h2>7. More ways engineering students can use these tools</h2>
+<ul>
+<li><strong>Computer Networks:</strong> Ask for a beginner-friendly explanation of how a browser reaches a web server. Then draw the steps yourself and answer questions about IP addresses, DNS, TCP and HTTP.</li>
+<li><strong>Digital Electronics:</strong> Learn Boolean algebra, truth tables and sequential circuits. Ask for one practice problem at a time, then verify your logic manually.</li>
+<li><strong>Deep Learning:</strong> Build the prerequisites for CNNs—matrices, filters, neurons, activation functions and training. Ask the AI to test your understanding before moving to the next topic.</li>
+<li><strong>FPGA:</strong> Learn logic gates and sequential circuits before trying a Verilog counter. Simulate your design and explain the waveform.</li>
+<li><strong>Research projects:</strong> Use AI to understand unfamiliar terminology, organise a reading plan and generate questions about a paper. Verify claims using the original research articles.</li>
+</ul></section>
+
+<section id="prompts"><h2>8. Prompts students can try today</h2>
+<p>You can adapt these prompts in LearnHarness Teach or ChatGPT Study Mode.</p>
+<blockquote><p><strong>Start from my level:</strong> “I am a first-time learner of this topic. Ask me a few questions to understand what I already know. Then teach me from the basics.”</p></blockquote>
+<blockquote><p><strong>Learn through examples:</strong> “Explain this concept using a simple real-world example first. Then connect it to the engineering definition and application.”</p></blockquote>
+<blockquote><p><strong>Practise instead of copying:</strong> “Give me one problem at a time. Wait for my attempt. Give me a hint if I am stuck, and explain my mistake after I answer.”</p></blockquote>
+<blockquote><p><strong>Prepare for an examination:</strong> “Help me revise this chapter. Identify the key concepts, ask short questions and explain why my answers are right or wrong. Do not write an assignment for me.”</p></blockquote>
+<blockquote><p><strong>Understand code:</strong> “Help me write a small Python program for this task. First explain the approach, then let me try each step. Review my code and help me understand errors.”</p></blockquote></section>
+
+<section id="which"><h2>9. So, which one should students use?</h2>
+<p>My practical advice is: <strong>do not feel that you must choose only one.</strong> Try both and see which learning style helps you stay engaged and understand your subject.</p>
+<ul>
+<li>Choose <strong>LearnHarness</strong> if you want a dedicated desktop learning environment, structured Teach and Practice sessions, and a knowledge graph that connects concepts across your learning activity.</li>
+<li>Choose <strong>ChatGPT</strong> if you want a flexible assistant for a wide range of study tasks, quick clarifications, coding discussions, writing support and research exploration. Try Study Mode when your goal is to understand rather than simply obtain an answer.</li>
+<li>Use <strong>both</strong> if that works for you: organise a topic in LearnHarness, then use ChatGPT to ask for another explanation or explore a practical example—or reverse the process.</li>
+</ul>
+<p>I encourage students to explore LearnHarness because it offers an interesting, open-source approach to structured learning. I also encourage them to learn how to use ChatGPT Study Mode. The best choice is the tool that helps you think independently, practise consistently and explain what you have learned.</p>
+<p>Before installing anything, check the current documentation, provider requirements and usage costs. LearnHarness is open source, but the AI model you connect may not be free. ChatGPT features and usage limits also depend on the plan and product availability.</p></section>
+
+<section id="responsible"><h2>10. A few important rules for responsible AI learning</h2>
+<ol>
+<li><strong>Try first.</strong> Make an attempt before asking AI to solve the entire problem.</li>
+<li><strong>Ask for hints.</strong> A hint can help you move forward without taking away the learning opportunity.</li>
+<li><strong>Verify technical answers.</strong> Check formulas, code, diagrams and factual claims using reliable course material and practical tests.</li>
+<li><strong>Protect your information.</strong> Do not upload confidential college records, personal student data, unpublished research or examination material without permission. Understand where your prompts and files are processed.</li>
+<li><strong>Follow academic rules.</strong> Use AI in line with your institution's policies. A generated assignment is not a substitute for your own work.</li>
+<li><strong>Explain it yourself.</strong> Close the AI tool and try to teach the concept to a friend. If you cannot explain it, revisit the topic.</li>
+</ol></section>
+
+<section id="conclusion"><h2>11. Final thoughts: Let AI support your learning, not replace it</h2>
+<p>LearnHarness and ChatGPT offer useful ways to bring AI into everyday study. LearnHarness gives students a dedicated environment for guided lessons, practice and connected learning notes. ChatGPT offers a flexible assistant and a Study Mode that can also guide students through questions and step-by-step explanations.</p>
+<p>For me, the most important question is not “Which AI tool gives the fastest answer?” It is “Which tool helps a student understand the subject well enough to solve a new problem independently?”</p>
+<p>My suggestion is simple: try LearnHarness, explore ChatGPT Study Mode, and use the one—or combination—that genuinely improves your learning. Do not use AI to avoid thinking. Use it to ask better questions, test your understanding and become more confident in solving problems.</p>
+<p><strong>Remember: the goal of education is not to collect answers. It is to develop the ability to ask questions, understand ideas and solve problems.</strong></p>
+<p>Happy learning!</p></section>
+
+<section id="resources"><h2>Useful resources</h2>
+<ul>
+<li><a href="https://learnharness.ai/" target="_blank" rel="noopener noreferrer">LearnHarness – Official Website</a></li>
+<li><a href="https://github.com/amosblomqvist/learnharness" target="_blank" rel="noopener noreferrer">LearnHarness – GitHub Repository</a></li>
+<li><a href="https://github.com/amosblomqvist/learnharness/blob/main/docs/getting-started.md" target="_blank" rel="noopener noreferrer">LearnHarness – Getting Started</a></li>
+<li><a href="https://chatgpt.com/studymode" target="_blank" rel="noopener noreferrer">ChatGPT – Study Mode</a></li>
+<li><a href="https://help.openai.com/en/articles/11780217-using-study-mode-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI Help – Using Study Mode in ChatGPT</a></li>
+</ul>
+<p class="editorial-note"><em>Editorial note: This article is an educational introduction based on the products' published documentation available at the time of writing. Features, provider integrations, pricing and availability can change. Check official documentation before installation or use.</em></p></section>
+</article></div></div></main>
+<Footer />
+</MainLayout>
+<style>
+.article-page{padding:36px 0 80px;background:#fff;color:#243047}.article-shell{width:min(1050px,calc(100% - 40px));margin:0 auto}.breadcrumbs{display:flex;gap:9px;flex-wrap:wrap;color:#64748b;font-size:12px;margin:10px 0 30px}.breadcrumbs a{color:#4f46e5;text-decoration:none}.article-header{max-width:850px;margin:0 auto 28px}.eyebrow{color:#4f46e5;font-size:11px;font-weight:800;letter-spacing:1.5px}.article-header h1{font:800 clamp(34px,5vw,54px)/1.12 Manrope,sans-serif;letter-spacing:-1.8px;color:#172554;margin:16px 0}.dek{font-size:18px;line-height:1.7;color:#64748b}.byline{display:flex;align-items:center;gap:13px;margin:25px 0}.byline img{border-radius:50%;object-fit:cover}.author{display:grid;gap:3px;font-size:12px;color:#64748b}.author strong{font-size:14px;color:#172554}.article-meta{margin-left:auto;display:grid;text-align:right;gap:4px;color:#64748b;font-size:11px}.tag-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.tag-list li{background:#eef2ff;color:#4338ca;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:700}.hero-figure{margin:28px 0 42px}.hero-figure img{display:block;width:100%;border-radius:16px;background:#f1f5f9}.hero-figure figcaption,.diagram figcaption{font-size:12px;color:#64748b;text-align:center;margin-top:10px}.article-layout{display:grid;grid-template-columns:minmax(0,780px);justify-content:center}.prose{font-size:16px;line-height:1.85;color:#334155}.prose h2{font:800 27px/1.3 Manrope,sans-serif;color:#172554;margin:48px 0 16px;letter-spacing:-.5px}.prose h3{color:#172554}.prose p{margin:0 0 18px}.prose li{margin:8px 0}.prose a{color:#4338ca;text-decoration:underline;text-underline-offset:3px}.prose strong{color:#172554}.prose blockquote{margin:20px 0;padding:14px 20px;border-left:4px solid #818cf8;background:#f8fafc;border-radius:0 10px 10px 0}.prose blockquote p{margin:0}.table-wrap{overflow-x:auto;margin:22px 0}.prose table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}.prose th,.prose td{padding:12px;border:1px solid #e2e8f0;text-align:left;vertical-align:top}.prose thead th{background:#eef2ff;color:#312e81}.prose tbody th{min-width:130px;background:#f8fafc}.diagram{margin:26px 0;padding:20px;border:1px solid #e2e8f0;border-radius:14px;background:#fbfdff}.flow-diagram{max-width:540px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:7px}.flow-node{width:100%;padding:12px 16px;text-align:center;border:1px solid #c7d2fe;border-radius:9px;background:#eef2ff;color:#27346b;font-weight:700;font-size:14px}.flow-arrow{color:#6366f1;font-size:22px;line-height:1}.editorial-note{padding:14px 16px;background:#f8fafc;border-radius:10px;color:#64748b;font-size:13px}@media(max-width:640px){.article-shell{width:min(100% - 30px,700px)}.byline{flex-wrap:wrap}.article-meta{width:100%;margin-left:70px;text-align:left;display:flex;gap:12px}.prose{font-size:15px}.prose h2{font-size:23px}.diagram{padding:12px}.prose table{min-width:650px}}
+</style>
