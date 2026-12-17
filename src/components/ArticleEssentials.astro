@@ -1,0 +1,40 @@
+---
+interface Props { title: string; url: string; takeaways: string[]; }
+const { title, url, takeaways } = Astro.props;
+---
+<section class="article-essentials" aria-label="Article guide">
+  <div class="essentials-card toc-card">
+    <h2>On this page</h2>
+    <ol class="article-toc-list"><li><a href="#article-start">Introduction</a></li></ol>
+  </div>
+  <div class="essentials-card takeaway-card">
+    <h2>Key takeaways</h2>
+    <ul>{takeaways.map((item) => <li>{item}</li>)}</ul>
+  </div>
+</section>
+<script>
+  document.querySelectorAll('.article-essentials').forEach((root) => {
+    const article = root.parentElement?.querySelector('.prose');
+    const list = root.querySelector('.article-toc-list');
+    if (!article || !list) return;
+    const headings = Array.from(article.querySelectorAll('h2'));
+    list.innerHTML = '';
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = 'article-section-' + (index + 1);
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = '#' + heading.id;
+      a.textContent = heading.textContent?.trim() || 'Section ' + (index + 1);
+      li.append(a); list.append(li);
+    });
+  });
+</script>
+<style>
+.article-essentials{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;max-width:1000px;margin:24px auto 30px}
+.essentials-card{padding:20px 22px;border:1px solid #e2e8f0;border-radius:14px;background:#fbfdff}
+.essentials-card h2{margin:0 0 12px;color:#172554;font:800 16px/1.35 Manrope,Arial,sans-serif}
+.essentials-card ol,.essentials-card ul{margin:0;padding-left:20px;color:#475569;font-size:13px;line-height:1.7}
+.essentials-card li{margin:5px 0}.essentials-card a{color:#4338ca;text-decoration:none}
+.takeaway-card ul{list-style:disc}
+@media(max-width:650px){.article-essentials{grid-template-columns:1fr;margin:18px auto 24px}.essentials-card{padding:17px}}
+</style>
