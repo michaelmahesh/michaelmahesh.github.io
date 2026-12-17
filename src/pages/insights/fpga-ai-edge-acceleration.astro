@@ -146,17 +146,17 @@ const schema = {
 <p>For a student project, begin with a recorded video and a laptop running Python and OpenCV. Use a pre-trained detector, count people and measure the processing time per frame. Then identify which stages could potentially be moved to FPGA hardware. This creates a software baseline before hardware implementation.</p>
 <div class="callout"><strong>Privacy note:</strong> A campus people-counting prototype does not need face recognition. Count anonymous detections, minimise video retention and obtain the required institutional permissions.</div></section>
 <section id="architecture">
-<h2>6. FPGA building blocks used by AI accelerators</h2>
-<h3>Look-Up Tables (LUTs)</h3><p>LUTs implement combinational logic. They can realise control functions, arithmetic fragments, address generation and custom logic around the AI datapath.</p>
+<h2>7. FPGA building blocks used by AI accelerators</h2>
+<p>Think of these as the small building blocks from which the FPGA's digital logic is formed.</p><h3>Look-Up Tables (LUTs)</h3><p>LUTs implement combinational logic. They can realise control functions, arithmetic fragments, address generation and custom logic around the AI datapath.</p>
 <h3>Flip-flops and registers</h3><p>Registers store values between clock cycles. They are essential for pipelining, synchronisation, counters and keeping intermediate values available to later stages.</p>
-<h3>DSP slices</h3><p>Dedicated DSP blocks accelerate arithmetic such as multiplication, addition and multiply–accumulate. They are particularly useful for convolution and matrix operations.</p>
-<h3>Block RAM and on-chip memory</h3><p>Block RAM (BRAM) and other on-chip memory resources can store weights, input tiles, feature maps and partial sums. Local storage reduces the need to repeatedly access external memory, which can be a major performance and energy bottleneck.</p>
+<p>For AI students, DSP slices are especially important because CNNs perform many multiplication-and-addition operations.</p><h3>DSP slices</h3><p>Dedicated DSP blocks accelerate arithmetic such as multiplication, addition and multiply–accumulate. They are particularly useful for convolution and matrix operations.</p>
+<p>A simple analogy: keeping frequently used ingredients on the kitchen counter is faster than walking to the storeroom for every step. On-chip memory plays a similar role for data.</p><h3>Block RAM and on-chip memory</h3><p>Block RAM (BRAM) and other on-chip memory resources can store weights, input tiles, feature maps and partial sums. Local storage reduces the need to repeatedly access external memory, which can be a major performance and energy bottleneck.</p>
 <h3>Interconnect and I/O</h3><p>Programmable routing connects logic blocks. Interfaces such as AXI, PCIe, Ethernet, camera links and memory interfaces allow the FPGA to communicate with processors, sensors and the rest of the system. Actual interfaces depend on the FPGA family and board.</p>
 <p>These resources are finite. A design that uses more parallel MAC units may need more DSP blocks, more memory bandwidth and more routing. The fastest arithmetic architecture is not necessarily the most efficient complete design.</p>
 </section>
 
 <section id="optimization">
-<h2>7. The real optimisation problem: move data efficiently</h2>
+<p>Imagine a factory with many workers but only one slow delivery cart. The workers may be ready, but they cannot do their jobs because materials are not arriving. An FPGA accelerator can face the same problem: adding more MAC units will not help if data cannot reach them quickly enough.</p><h2>8. The real optimisation problem: move data efficiently</h2>
 <p>It is tempting to think that accelerating AI means adding as many multipliers as possible. In practice, an accelerator can spend a large amount of time waiting for data. If the design cannot supply weights and feature-map values quickly enough, extra compute units remain idle.</p>
 <p>That is why FPGA CNN designs use tiling, buffering, streaming and data reuse. Instead of moving an entire large feature map through the system repeatedly, the design processes manageable tiles and reuses data while it is available. Line buffers are common in streaming image-processing pipelines because neighbouring convolution windows overlap.</p>
 <p>Designers must balance several choices:</p>
@@ -165,7 +165,7 @@ const schema = {
 </section>
 
 <section id="quantization">
-<h2>8. Quantization: making neural networks hardware-friendly</h2>
+<p>In simple terms, quantization is like choosing a smaller measuring scale. We use fewer bits to represent numbers, which can make a model easier to fit into hardware. The important question is whether the model still gives sufficiently accurate results.</p><h2>9. Quantization: making neural networks hardware-friendly</h2>
 <p>Many models are trained using 32-bit floating-point values. That is convenient for numerical optimisation, but edge inference may not need the same precision. Quantization represents weights and activations using fewer bits, such as 16-bit, 8-bit or, for selected workloads, lower-bit formats.</p>
 <p>Reducing precision can lower memory usage and data movement, and may allow more arithmetic operations to fit into the available hardware. It can also improve throughput or energy efficiency when the FPGA architecture and toolchain support the chosen format effectively.</p>
 <p>There are two common starting approaches:</p>
@@ -175,7 +175,7 @@ const schema = {
 </section>
 
 <section id="toolchains">
-<h2>9. Current FPGA AI platforms and development toolchains</h2>
+<h2>10. Current FPGA AI platforms and development toolchains</h2>
 <p>The FPGA ecosystem has moved beyond hand-coding every multiply and memory transfer. Vendors now provide model conversion, quantization, compiler, runtime and reference-design flows. These tools lower the entry barrier, but they do not remove the need to understand the hardware.</p>
 <h3>AMD: Vitis AI and adaptive SoCs</h3>
 <p>AMD's Vitis AI developer platform targets AI inference on AMD adaptive SoCs. Its documented flow includes model optimisation and quantization, compilation, runtime components and support for selected neural-network architectures. AMD's Versal AI Edge family combines programmable logic with dedicated AI Engine resources and processing-system components. It is important to distinguish a traditional FPGA fabric from a heterogeneous adaptive SoC: the latter may use several types of compute engines in one device.</p>
@@ -188,7 +188,7 @@ const schema = {
 </section>
 
 <section id="asic">
-<h2>10. FPGA and ASIC: prototype before committing to silicon</h2>
+<h2>11. FPGA and ASIC: prototype before committing to silicon</h2>
 <p>There is another important use for FPGAs beyond deploying an AI model: they can help validate a custom hardware design before an ASIC is manufactured.</p>
 <p>An Application-Specific Integrated Circuit (ASIC) is designed for a particular product or class of workloads. Once fabricated, its logic is generally fixed. An FPGA can be reconfigured, which makes it useful for functional prototyping, interface validation and early system testing of digital designs.</p>
 <p>A simplified development path may look like this:</p>
@@ -197,7 +197,7 @@ const schema = {
 </section>
 
 <section id="limitations">
-<h2>11. Limitations and trade-offs: when an FPGA may not be the right choice</h2>
+<p>It is equally important to know when not to use an FPGA. Good engineering is not about choosing the most advanced chip; it is about choosing a solution that meets the actual requirement.</p><h2>12. Limitations and trade-offs: when an FPGA may not be the right choice</h2>
 <p>FPGAs are powerful, but they are not a universal accelerator. Development can take longer than a software deployment on a GPU or CPU. Hardware debugging and timing closure require specialised skills. Device resources, external-memory bandwidth and toolchain support may limit the model size or operator set.</p>
 <p>For a frequently changing model, a GPU or CPU may be easier to update. For very high-volume products with a stable workload, an ASIC may offer better unit economics once development cost and manufacturing volume are considered. For small models with modest throughput, a microcontroller or low-power NPU may be sufficient.</p>
 <p>There is also a model-evolution challenge. CNNs remain important, but modern AI includes vision Transformers, language models and multimodal networks. These models can have different memory patterns, dynamic shapes, attention operations and runtime requirements. A 2026 survey of FPGA deep-learning deployment methods notes that practical performance increasingly depends on memory capacity, operator coverage, state management and the complete compiler/runtime flow—not only peak MAC throughput.</p>
@@ -205,21 +205,21 @@ const schema = {
 </section>
 
 <section id="evaluation">
-<h2>12. How should we evaluate an FPGA AI accelerator?</h2>
+<h2>13. How should we evaluate an FPGA AI accelerator?</h2>
 <p>A credible evaluation should compare complete and clearly defined systems. At minimum, report:</p>
 <ul><li><strong>Model and dataset:</strong> exact architecture, input size, preprocessing and evaluation split.</li><li><strong>Numerical precision:</strong> floating-point or integer format, calibration method and accuracy impact.</li><li><strong>Latency:</strong> per-inference delay, including or excluding preprocessing and data transfer—state which.</li><li><strong>Throughput:</strong> inferences or frames per second under a specified batch size and input rate.</li><li><strong>Power and energy:</strong> measurement point, idle baseline, board/system boundary and energy per inference.</li><li><strong>Resource use:</strong> LUTs, registers, DSPs, BRAM/URAM and external memory bandwidth.</li><li><strong>Implementation evidence:</strong> distinguish simulation, HLS estimates, post-synthesis estimates, post-route timing and actual board measurements.</li><li><strong>Toolchain:</strong> FPGA part number, board, compiler/runtime version, clock frequency and build settings.</li></ul>
 <p>Without these details, a statement such as “the FPGA is faster” is difficult to interpret or reproduce. Fair benchmarking is part of the engineering contribution.</p>
 </section>
 
 <section id="roadmap">
-<h2>13. A practical learning roadmap for students and researchers</h2>
+<h2>14. A practical learning roadmap for students and researchers</h2>
 <p>Students who know Python and basic digital electronics can approach FPGA-based AI step by step. There is no need to begin with a large neural network or an expensive board.<div class="student-example"><h3>Beginner mini project: a 3 × 3 image filter</h3><p>Compare a simple image filter in Python with a Verilog implementation.</p><ol><li>Choose a small grayscale image.</li><li>Apply a 3 × 3 blur or edge-detection filter using Python and OpenCV.</li><li>Record the output and execution time.</li><li>Implement the same arithmetic in Verilog and verify it with a testbench.</li><li>If an FPGA board is available, synthesise and test the design.</li><li>Compare correctness, latency and hardware resources. Do not claim a speed-up unless it has been measured fairly.</li></ol></div></p>
 <ol><li><strong>Build the software baseline:</strong> implement a small image-processing or CNN inference task in Python using NumPy and a deep-learning framework.</li><li><strong>Understand the arithmetic:</strong> identify convolution, matrix multiplication, activation and data movement. Count MAC operations for a small layer.</li><li><strong>Learn digital design:</strong> study combinational logic, registers, finite-state machines, pipelining and timing.</li><li><strong>Write a small RTL module:</strong> implement a counter, MAC unit or simple streaming filter in Verilog or VHDL and verify it with a testbench.</li><li><strong>Explore HLS and vendor tools:</strong> understand how loops, memory access and pipelining affect generated hardware.</li><li><strong>Quantize a model:</strong> test an 8-bit or other supported model and record the accuracy change.</li><li><strong>Deploy one small layer:</strong> begin with a convolution or image filter, measure the hardware and compare it with the software baseline.</li><li><strong>Scale carefully:</strong> add buffering, multiple compute units and system-level integration only after the first implementation is understood.</li></ol>
 <p>A good first project is a streaming 3 × 3 image filter, followed by a small convolution layer. Students can compare a Python implementation with an FPGA implementation and discuss latency, resource use and power measurement. This makes the connection between mathematics, algorithms and digital hardware tangible.</p>
 </section>
 
 <section id="future">
-<h2>14. Where is FPGA-based AI heading?</h2>
+<h2>15. Where is FPGA-based AI heading?</h2>
 <p>Three directions are especially worth watching.</p>
 <h3>Heterogeneous computing</h3><p>Future systems will increasingly combine CPU cores, GPU or NPU engines, FPGA fabric and specialised accelerators. The design question becomes which stage should run where, and how data should move between them.</p>
 <h3>Hardware-aware model design</h3><p>Model architecture, quantization and compiler decisions will be increasingly considered together. Rather than training a model first and asking hardware engineers to fit it later, teams can consider memory, precision and operator support earlier in the design process.</p>
@@ -228,7 +228,7 @@ const schema = {
 </section>
 
 <section id="conclusion">
-<h2>15. Conclusion: choose the architecture around the problem</h2>
+<h2>16. Conclusion: choose the architecture around the problem</h2>
 <p>FPGAs are not here to replace GPUs, CPUs or ASICs. They offer a different point in the computing design space: hardware that can be configured to match a particular dataflow and integrated closely with the rest of an embedded or edge system.</p>
 <p>For deep learning, their potential comes from parallel arithmetic, streaming pipelines, local data reuse, flexible interfaces and the ability to tailor an accelerator to a workload. Their success, however, depends on more than the number of multipliers. Memory movement, quantization, compiler support, verification, power measurement and the complete system architecture all matter.</p>
 <p>For students, the most useful way to learn is to move from a small Python model to a simple hardware datapath, then measure the difference honestly. That journey reveals something important about modern AI engineering: intelligence is not only about designing a model. It is also about building the computing system that can deliver the model's result where and when it is needed.</p>
