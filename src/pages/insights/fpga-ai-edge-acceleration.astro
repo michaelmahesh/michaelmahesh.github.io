@@ -3,6 +3,7 @@ import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import ArticleEssentials from '../../components/ArticleEssentials.astro';
+import ArticleFooter from '../../components/ArticleFooter.astro';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -251,8 +252,7 @@ const schema = {
 <p class="editorial-note"><strong>Editorial note:</strong> This article is an educational overview, not a benchmark of any one FPGA product. Vendor capabilities and software support change; check the latest device documentation before making a design decision. Performance and energy-efficiency claims should be validated on the target hardware using comparable workloads and clearly stated measurement methods.</p>
 </section>
 
-<div class="author-note"><strong>Prepared by: Dr. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai.</span><a href="https://michaelmahesh.github.io/about/">Academic profile and research interests →</a></div>
-<nav class="article-share" aria-label="Share this article"><strong>Share this article</strong><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Ffpga-ai-edge-acceleration%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Ffpga-ai-edge-acceleration%2F&text=FPGA-Based%20AI%20Acceleration%3A%20Powering%20the%20Next%20Generation%20of%20Edge%20Intelligence" target="_blank" rel="noopener noreferrer">X</a><a href="https://api.whatsapp.com/send?text=FPGA-Based%20AI%20Acceleration%3A%20Powering%20the%20Next%20Generation%20of%20Edge%20Intelligence%20https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Ffpga-ai-edge-acceleration%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
+<ArticleFooter title="FPGA-Based AI Acceleration: Powering the Next Generation of Edge Intelligence" url="https://michaelmahesh.github.io/insights/fpga-ai-edge-acceleration/" />
 </article>
 
 <aside class="article-sidebar">
