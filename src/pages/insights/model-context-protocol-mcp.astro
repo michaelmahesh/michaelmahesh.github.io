@@ -2,7 +2,6 @@
 import MainLayout from '../../layouts/MainLayout.astro';
 import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
-import ArticleEssentials from '../../components/ArticleEssentials.astro';
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'TechArticle',
@@ -27,7 +26,6 @@ const schema = {
 <div class="byline"><div class="author"><strong>Dr. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai</span></div><div class="article-meta"><span>12 December 2026</span><span>7–8 min read</span></div></div>
 <ul class="tag-list" aria-label="Article tags"><li>MCP</li><li>Model Context Protocol</li><li>Generative AI</li><li>Agentic AI</li><li>LLM</li><li>AI Agents</li><li>LangGraph</li><li>REST API</li><li>Python</li></ul>
 </header>
-<ArticleEssentials title="Model Context Protocol (MCP): Connecting AI Applications with External Tools and Services" url="https://michaelmahesh.github.io/insights/model-context-protocol-mcp/" takeaways={["MCP provides a standard way for AI applications to discover and use external tools and context.","Hosts, clients and servers work together to manage tool calls and resources.","Security, permissions and human oversight remain essential when connecting AI to external systems."]} />
 
 <figure class="hero-figure"><img src="/images/blogs/mcp-concept.svg" alt="MCP as a standardized layer between an AI assistant and databases, GitHub, web search, file systems and external APIs." fetchpriority="high" width="1600" height="900"/><figcaption>Figure 1. MCP provides a consistent protocol boundary between an AI application and external capabilities.</figcaption></figure>
 <div class="article-layout"><article class="prose">
