@@ -1,0 +1,13 @@
+---
+interface Props { title: string; url: string; }
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url);
+const encodedTitle = encodeURIComponent(title);
+---
+<div class="article-author-footer">
+  <div class="author-note"><strong>Prepared by: Dr. Michael Mahesh K.</strong><span>Professor – Department of Electronics and Communication Engineering</span><span>Saveetha Engineering College, Chennai.</span><a href="https://michaelmahesh.github.io/about/">Academic profile and research interests →</a></div>
+  <nav class="article-share" aria-label="Share this article"><strong>Share this article</strong><a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn</a><a href={`https://twitter.com/intent/tweet?url=${encodedUrl}&amp;text=${encodedTitle}`} target="_blank" rel="noopener noreferrer">X</a><a href={`https://api.whatsapp.com/send?text=${encodedTitle}%20${encodedUrl}`} target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
+</div>
+<style>
+.article-author-footer{margin:34px 0 10px}.author-note{display:flex;flex-direction:column;gap:5px;padding:20px;border:1px solid #c7d2fe;border-radius:14px;background:#f8faff;font-size:13px;color:#64748b}.author-note strong{color:#172554;font-size:15px}.author-note a{margin-top:5px;font-weight:700;color:#4338ca;text-decoration:none}.article-share{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-top:1px solid #e2e8f0;padding-top:20px;margin-top:20px;font-size:12px}.article-share strong{margin-right:5px;color:#172554}.article-share a{padding:7px 11px;border:1px solid #cbd5e1;border-radius:8px;text-decoration:none;color:#334155}
+</style>
