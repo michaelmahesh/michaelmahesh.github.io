@@ -150,3 +150,113 @@ select:focus-visible {
     animation-duration: .01ms !important;
   }
 }
+
+/* Blog article readability and responsive layout */
+.article-page .prose p,
+.article-page .dek,
+.article-page .takeaways li,
+.article-page .essentials-editorial p {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.article-page .prose img,
+.article-page .prose video,
+.article-page .prose iframe,
+.article-page .article-essentials img {
+  max-width: 100%;
+}
+
+.article-page .prose img {
+  height: auto;
+}
+
+.article-page .prose pre,
+.article-page .prose .code-block,
+.article-page .prose .table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.article-page .prose pre {
+  white-space: pre;
+}
+
+.article-page .prose table {
+  min-width: 100%;
+  border-collapse: collapse;
+}
+
+.article-page .prose th,
+.article-page .prose td {
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .article-page .article-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .article-page .article-sidebar {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .article-page .article-shell {
+    width: 100%;
+    max-width: 100%;
+    padding: 20px 16px 56px;
+  }
+
+  .article-page .article-header h1 {
+    font-size: clamp(28px, 8vw, 36px);
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .article-page .dek,
+  .article-page .prose {
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .article-page .prose h2 {
+    font-size: clamp(22px, 6vw, 28px);
+    line-height: 1.3;
+  }
+
+  .article-page .prose h3 {
+    font-size: clamp(18px, 5vw, 22px);
+  }
+
+  .article-page .article-layout,
+  .article-page .article-essentials,
+  .article-page .essentials-grid {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .article-page .prose table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .article-page .prose pre {
+    max-width: 100%;
+    font-size: 13px;
+  }
+
+  .article-page .prose a,
+  .article-page .essentials-card a {
+    overflow-wrap: anywhere;
+  }
+}
+
