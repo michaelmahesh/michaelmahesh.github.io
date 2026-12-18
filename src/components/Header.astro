@@ -6,7 +6,7 @@
     <a class="brand" href="/" aria-label="Dr. Michael Mahesh home">
       <img
         class="profile-photo"
-        src="/images/profile.png"
+        src="/images/profile-avatar.jpg"
         alt="Dr. Michael Mahesh K."
         width="48"
         height="48"
@@ -330,7 +330,7 @@
       order: 3;
       width: 100%;
       justify-content: flex-start;
-      overflow-x: auto;
+      flex-wrap: wrap;
       padding: 8px 2px 10px;
       gap: 24px;
       scrollbar-width: none;
@@ -387,6 +387,13 @@
       left: -12px;
       width: 235px;
     }
+  }
+
+  /* Phone: open the Innovation menu inside the screen */
+  @media (max-width: 1100px) {
+    .main-nav { position: relative; }
+    .nav-dropdown { position: static; }
+    .main-nav .dropdown-menu { left: 0; right: auto; }
   }
 
   /* ACCESSIBILITY */
