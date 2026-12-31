@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#dbeafe"/><stop offset="1" stop-color="#f8fafc"/></linearGradient><linearGradient id="road" x2="0" y2="1"><stop stop-color="#475569"/><stop offset="1" stop-color="#0f172a"/></linearGradient><filter id="shadow"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#0f172a" flood-opacity=".16"/></filter></defs>
+<rect width="1600" height="900" fill="url(#sky)"/>
+<circle cx="1320" cy="150" r="72" fill="#fde68a" opacity=".8"/>
+<path d="M0 520 L400 330 L570 330 L0 650Z" fill="#94a3b8" opacity=".35"/><path d="M1600 520 L1200 330 L1030 330 L1600 650Z" fill="#94a3b8" opacity=".35"/>
+<path d="M470 900 L700 300 L900 300 L1130 900Z" fill="url(#road)" filter="url(#shadow)"/>
+<path d="M470 900 L700 300" stroke="#f8fafc" stroke-width="12" stroke-dasharray="32 22" opacity=".95"/>
+<path d="M1130 900 L900 300" stroke="#f8fafc" stroke-width="12" stroke-dasharray="32 22" opacity=".95"/>
+<path d="M560 900 L735 310" stroke="#22c55e" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M1040 900 L865 310" stroke="#22c55e" stroke-width="15" stroke-linecap="round" fill="none"/>
+<path d="M800 900 L800 690 M800 610 L800 520 M800 460 L800 405" stroke="#f8fafc" stroke-width="12" stroke-linecap="round" stroke-dasharray="38 28"/>
+<rect x="85" y="70" width="520" height="170" rx="26" fill="#fff" opacity=".92" filter="url(#shadow)"/>
+<text x="125" y="135" font-family="Arial,sans-serif" font-size="27" font-weight="700" letter-spacing="3" fill="#0f766e">COMPUTER VISION</text>
+<text x="125" y="195" font-family="Arial,sans-serif" font-size="48" font-weight="800" fill="#172554">From pixels to lanes</text>
+<rect x="1010" y="690" width="500" height="120" rx="20" fill="#fff" opacity=".94" filter="url(#shadow)"/>
+<circle cx="1060" cy="750" r="13" fill="#22c55e"/><text x="1090" y="760" font-family="Arial,sans-serif" font-size="27" font-weight="700" fill="#172554">Estimated lane boundaries</text>
+<text x="800" y="860" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#cbd5e1">HOUGH LINE TRANSFORM · PYTHON + OPENCV</text>
+</svg>
