@@ -55,9 +55,9 @@
 <p data-astro-cid-5cfq7q76>The steps are easier to understand when you display the output after each operation. Avoid jumping directly to the final image.</p>
 <figure class="notebook-results" data-astro-cid-5cfq7q76>
 <img src="/images/blogs/hough-notebook-figures.svg" alt="Six visual outputs from the original Hough Transform notebook: input and grayscale road image, thresholding, region of interest mask, Canny edges and blur, Hough line segments, and lane-line extrapolation." loading="lazy" width="1600" height="1320" data-astro-cid-5cfq7q76>
-<figcaption data-astro-cid-5cfq7q76>Figure 2. The six visual outputs captured from the original Exercise No. 06 notebook. These are the intermediate results you should compare with your own run.</figcaption>
+<figcaption data-astro-cid-5cfq7q76>Figure 2. A visual summary of the six stages shown in the original Exercise No. 06 notebook. Compare each stage with the actual output from your own run.</figcaption>
 </figure>
-<p data-astro-cid-5cfq7q76>These figures are included from the notebook's executed outputs. They show why we inspect each stage: the threshold image keeps bright regions, the ROI removes areas outside the road polygon, Canny highlights lane edges, HoughLinesP returns short red line segments, and extrapolation estimates longer left and right lane boundaries.</p>
+<p data-astro-cid-5cfq7q76>This diagram follows the same sequence as the notebook and summarises its six visual stages. It shows why we inspect each stage: the threshold image keeps bright regions, the ROI removes areas outside the road polygon, Canny highlights lane edges, HoughLinesP returns short red line segments, and extrapolation estimates longer left and right lane boundaries.</p>
 </section>
 <section id="hough" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>3. What is the Hough Transform?</h2>
 <p data-astro-cid-5cfq7q76>The Hough Transform is a method for detecting shapes in an image. In this exercise, we use it to detect straight lines. Imagine that several edge pixels appear to lie along the same road marking. Hough Transform gives us a way to find a line that is supported by enough of those pixels.</p>
