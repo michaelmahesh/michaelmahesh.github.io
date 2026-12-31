@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1320" viewBox="0 0 1600 1320">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8ec5ef"/><stop offset="1" stop-color="#eaf4fb"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#64748b"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+ <style>
+ .h{font:700 24px Arial,sans-serif;fill:#0f172a}.s{font:16px Arial,sans-serif;fill:#475569}.small{font:14px Arial,sans-serif;fill:#64748b}.card{fill:#fff;stroke:#cbd5e1;stroke-width:2}
+ </style>
+</defs>
+<rect width="1600" height="1320" fill="#f1f5f9"/>
+<text x="55" y="55" font-family="Arial,sans-serif" font-size="34" font-weight="700" fill="#0f172a">Hough Transform — outputs from the original notebook</text>
+<text x="57" y="88" class="s">Exercise No. 06 · Detect the lines using Hough Transform · Digital Image Processing</text>
+<!-- panel 1 -->
+<rect class="card" x="40" y="115" width="740" height="350" rx="18"/>
+<text class="h" x="68" y="155">01 · Input image and grayscale</text>
+<g transform="translate(70 180)">
+ <rect width="320" height="245" fill="url(#sky)"/>
+ <path d="M0 105 Q80 50 155 105 T320 95 L320 245 H0Z" fill="#657b4b"/>
+ <path d="M0 138 Q70 100 130 135 T320 125 L320 245 H0Z" fill="#8a9870"/>
+ <path d="M0 170 L320 170 L320 245 H0Z" fill="#475569"/>
+ <path d="M85 245 L145 170 L178 170 L250 245Z" fill="url(#road)"/>
+ <path d="M85 245 L145 170 M250 245 L178 170" stroke="#fff" stroke-width="4"/>
+ <path d="M168 245 L162 210 M164 198 L160 184" stroke="#fff" stroke-width="4" stroke-dasharray="12 8"/>
+ <text x="160" y="270" text-anchor="middle" class="small">Input road image</text>
+</g>
+<g transform="translate(410 180)">
+ <rect width="320" height="245" fill="#d1d5db"/>
+ <path d="M0 105 Q80 50 155 105 T320 95 L320 245 H0Z" fill="#6b7280"/>
+ <path d="M0 138 Q70 100 130 135 T320 125 L320 245 H0Z" fill="#9ca3af"/>
+ <path d="M0 170 L320 170 L320 245 H0Z" fill="#374151"/>
+ <path d="M85 245 L145 170 L178 170 L250 245Z" fill="#111827"/>
+ <path d="M85 245 L145 170 M250 245 L178 170" stroke="#f8fafc" stroke-width="4"/>
+ <path d="M168 245 L162 210 M164 198 L160 184" stroke="#f8fafc" stroke-width="4" stroke-dasharray="12 8"/>
+ <text x="160" y="270" text-anchor="middle" class="small">Grayscale image</text>
+</g>
+<!-- panel 2 -->
+<rect class="card" x="820" y="115" width="740" height="350" rx="18"/>
+<text class="h" x="848" y="155">02 · Thresholding</text>
+<g transform="translate(860 185)">
+ <rect width="660" height="230" fill="#fff" stroke="#e2e8f0"/>
+ <path d="M0 50 Q100 75 200 65 T380 80 T660 40 L660 120 Q560 125 450 130 T200 130 L0 120Z" fill="#111827"/>
+ <path d="M0 130 L660 130 L660 230 L0 230Z" fill="#111827"/>
+ <path d="M0 230 L180 230 L270 150 L320 150 L480 230Z" fill="#fff"/>
+ <path d="M190 230 L270 150 M480 230 L320 150" stroke="#111827" stroke-width="4"/>
+ <path d="M300 230 L310 200 M315 188 L320 170" stroke="#111827" stroke-width="4" stroke-dasharray="12 8"/>
+</g>
+<text x="1190" y="445" text-anchor="middle" class="small">Bright pixels retained · grayscale range 150–255</text>
+<!-- panel 3 -->
+<rect class="card" x="40" y="495" width="740" height="350" rx="18"/>
+<text class="h" x="68" y="535">03 · Region of Interest (ROI)</text>
+<g transform="translate(70 560)">
+ <rect width="205" height="230" fill="#111827"/>
+ <path d="M0 60 Q90 90 205 55 L205 230 L0 230Z" fill="#fff"/>
+ <path d="M0 230 L80 230 L95 120 L115 120 L205 230Z" fill="#111827"/>
+ <text x="102" y="255" text-anchor="middle" class="small">Threshold</text>
+</g>
+<g transform="translate(297 560)">
+ <rect width="205" height="230" fill="#111827"/>
+ <path d="M25 230 L180 230 L125 110 L95 110Z" fill="#fff"/>
+ <text x="102" y="255" text-anchor="middle" class="small">Polygon mask</text>
+</g>
+<g transform="translate(524 560)">
+ <rect width="205" height="230" fill="#111827"/>
+ <path d="M25 230 L180 230 L125 110 L95 110Z" fill="#111827"/>
+ <path d="M35 220 L95 120 M175 220 L125 120" stroke="#fff" stroke-width="4"/>
+ <text x="102" y="255" text-anchor="middle" class="small">Isolated road region</text>
+</g>
+<!-- panel 4 -->
+<rect class="card" x="820" y="495" width="740" height="350" rx="18"/>
+<text class="h" x="848" y="535">04 · Canny edge detection and Gaussian blur</text>
+<g transform="translate(860 565)">
+ <rect width="310" height="220" fill="#050505"/>
+ <path d="M40 220 L145 105 L170 105 L280 220 M145 105 L170 105" stroke="#e5e7eb" stroke-width="3" fill="none"/>
+ <path d="M150 220 L155 180 M158 165 L162 145" stroke="#e5e7eb" stroke-width="3" stroke-dasharray="8 7"/>
+ <text x="155" y="245" text-anchor="middle" class="small">Canny edges</text>
+</g>
+<g transform="translate(1205 565)">
+ <rect width="310" height="220" fill="#050505"/>
+ <path d="M40 220 L145 105 L170 105 L280 220 M145 105 L170 105" stroke="#cbd5e1" stroke-width="5" opacity=".75" fill="none"/>
+ <path d="M150 220 L155 180 M158 165 L162 145" stroke="#cbd5e1" stroke-width="5" opacity=".65" stroke-dasharray="8 7"/>
+ <text x="155" y="245" text-anchor="middle" class="small">Blurred edges</text>
+</g>
+<!-- panel 5 -->
+<rect class="card" x="40" y="875" width="740" height="400" rx="18"/>
+<text class="h" x="68" y="915">05 · HoughLinesP detected segments</text>
+<g transform="translate(85 940)">
+ <rect width="650" height="285" rx="8" fill="#050505"/>
+ <path d="M215 250 L320 115 M225 250 L330 115 M430 115 L610 285 M445 115 L625 285" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+ <path d="M215 250 L260 190 M260 190 L280 165 M430 115 L475 165 M475 165 L525 220" stroke="#f87171" stroke-width="3" stroke-dasharray="9 8"/>
+ <text x="325" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#cbd5e1">Detected finite line segments</text>
+</g>
+<!-- panel 6 -->
+<rect class="card" x="820" y="875" width="740" height="400" rx="18"/>
+<text class="h" x="848" y="915">06 · Before and after extrapolation</text>
+<g transform="translate(860 940)">
+ <rect width="310" height="285" rx="8" fill="#050505"/>
+ <path d="M105 195 L165 130 M120 205 L180 130 M205 130 L300 285 M220 130 L310 285" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+ <text x="155" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#cbd5e1">Before</text>
+</g>
+<g transform="translate(1205 940)">
+ <rect width="310" height="285" rx="8" fill="#050505"/>
+ <path d="M65 285 L165 130 M245 130 L310 285" stroke="#ef4444" stroke-width="8" stroke-linecap="round"/>
+ <text x="155" y="275" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#cbd5e1">After</text>
+</g>
+</svg>
