@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn the Hough Transform from the beginning with a practical Python and OpenCV road lane detection example. Understand thresholding, ROI, Canny edges, HoughLinesP and line extrapolation.">
+<meta name="theme-color" content="#ffffff">
+<title>Hough Transform Explained with Python: Beginner Road Lane Detection | Dr. Michael Mahesh K.</title>
+<link rel="canonical" href="https://michaelmahesh.github.io/insights/hough-transform-lane-detection/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Michael Mahesh K.">
+<meta property="og:title" content="Hough Transform Explained with Python: Beginner Road Lane Detection">
+<meta property="og:description" content="A student-friendly, step-by-step introduction to detecting straight road lane lines with Python and OpenCV.">
+<meta property="og:url" content="https://michaelmahesh.github.io/insights/hough-transform-lane-detection/">
+<meta property="og:image" content="https://michaelmahesh.github.io/images/blogs/hough-transform-lane-detection.svg">
+<meta property="og:image:alt" content="Road lane detection illustration showing two highlighted lane boundaries">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hough Transform Explained with Python">
+<meta name="twitter:description" content="A beginner-friendly road lane detection practical using Python and OpenCV.">
+<meta name="twitter:image" content="https://michaelmahesh.github.io/images/blogs/hough-transform-lane-detection.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Hough Transform Explained with Python: A Beginner-Friendly Road Lane Detection Tutorial","description":"A student-friendly introduction to the Hough Transform with a practical OpenCV lane detection example.","image":"https://michaelmahesh.github.io/images/blogs/hough-transform-lane-detection.svg","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","name":"Dr. Michael Mahesh K.","jobTitle":"Professor","affiliation":{"@type":"CollegeOrUniversity","name":"Saveetha Engineering College"},"url":"https://michaelmahesh.github.io/about/"},"mainEntityOfPage":"https://michaelmahesh.github.io/insights/hough-transform-lane-detection/","keywords":"Hough Transform, OpenCV, Python, Digital Image Processing, Canny Edge Detection, Lane Detection, Computer Vision"}</script>
+<link rel="stylesheet" href="/_astro/Footer.BQxDa0-s.css">
+<link rel="stylesheet" href="/_astro/fishfresh-ai-jepa-marine-fish-quality.CzxCleHw.css">
+</head>
+<body>
+<header class="site-header" data-astro-cid-nen7h5rs><div class="container nav" data-astro-cid-nen7h5rs>
+<a class="brand" href="/" aria-label="Dr. Michael Mahesh home" data-astro-cid-nen7h5rs><img class="profile-photo" src="/images/profile.png" alt="Dr. Michael Mahesh K." width="48" height="48" data-astro-cid-nen7h5rs><span class="brand-content" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>Dr. Michael Mahesh K.</span><span class="brand-subtitle" data-astro-cid-nen7h5rs>PROFESSOR <i data-astro-cid-nen7h5rs></i> RESEARCHER <i data-astro-cid-nen7h5rs></i> INNOVATOR</span></span></a>
+<nav class="main-nav" aria-label="Main navigation" data-astro-cid-nen7h5rs><a class="nav-link" href="/" data-astro-cid-nen7h5rs>Home</a><a class="nav-link" href="/research/" data-astro-cid-nen7h5rs>Research</a><a class="nav-link" href="/publications/" data-astro-cid-nen7h5rs>Publications</a><details class="nav-dropdown" data-astro-cid-nen7h5rs><summary data-astro-cid-nen7h5rs>Innovation<svg viewBox="0 0 20 20" aria-hidden="true" data-astro-cid-nen7h5rs><path d="m5 7 5 5 5-5" data-astro-cid-nen7h5rs></path></svg></summary><div class="dropdown-menu" data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>01</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Projects</strong><small data-astro-cid-nen7h5rs>Research &amp; technology projects</small></span></a><a href="/startups/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>02</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Startup Lab</strong><small data-astro-cid-nen7h5rs>Early product ideas and initiatives</small></span></a><a href="/technologies/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>03</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Professor Michael Technologies</strong><small data-astro-cid-nen7h5rs>AI, SaaS and intelligent products</small></span></a></div></details><a class="nav-link" href="/learning/" data-astro-cid-nen7h5rs>Learning</a><a class="nav-link" href="/insights/" data-astro-cid-nen7h5rs>Insights</a><a class="nav-link" href="/about/" data-astro-cid-nen7h5rs>About</a></nav>
+<a class="contact-link" href="/contact/" data-astro-cid-nen7h5rs>Let's Connect<span aria-hidden="true" data-astro-cid-nen7h5rs>→</span></a>
+</div></header>
+<main class="article-page" id="top" data-astro-cid-5cfq7q76>
+<div class="article-shell" data-astro-cid-5cfq7q76>
+<nav class="breadcrumbs" aria-label="Breadcrumb" data-astro-cid-5cfq7q76><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">Hough Transform</span></nav>
+<header class="article-header" data-astro-cid-5cfq7q76>
+<span class="eyebrow" data-astro-cid-5cfq7q76>DIGITAL IMAGE PROCESSING · PYTHON · BEGINNER PRACTICAL</span>
+<h1 data-astro-cid-5cfq7q76>Hough Transform Explained with Python: Detecting Road Lane Lines</h1>
+<p class="dek" data-astro-cid-5cfq7q76>Have you ever wondered how a computer can find the white lines on a road? In this beginner-friendly practical, we will start with an ordinary road image and gradually turn it into detected lane boundaries using Python and OpenCV. No deep learning is required for this first experiment.</p>
+<div class="byline" data-astro-cid-5cfq7q76><div class="author" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Dr. Michael Mahesh K.</strong><span data-astro-cid-5cfq7q76>Professor – Department of Electronics and Communication Engineering</span><span data-astro-cid-5cfq7q76>Saveetha Engineering College, Chennai</span></div><div class="article-meta" data-astro-cid-5cfq7q76><span data-astro-cid-5cfq7q76>31 December 2026</span><span data-astro-cid-5cfq7q76>12–15 min read</span></div></div>
+<ul class="tag-list" aria-label="Article tags" data-astro-cid-5cfq7q76><li data-astro-cid-5cfq7q76>Hough Transform</li><li data-astro-cid-5cfq7q76>OpenCV</li><li data-astro-cid-5cfq7q76>Python</li><li data-astro-cid-5cfq7q76>Digital Image Processing</li><li data-astro-cid-5cfq7q76>Lane Detection</li></ul>
+</header>
+<figure class="hero-figure" data-astro-cid-5cfq7q76><img src="/images/blogs/hough-transform-lane-detection.svg" alt="Illustration of a road with left and right lane boundaries highlighted for computer vision" fetchpriority="high" width="1600" height="900" data-astro-cid-5cfq7q76><figcaption data-astro-cid-5cfq7q76>Figure 1. Our goal: use image processing to estimate the two visible lane boundaries.</figcaption></figure>
+<div class="article-layout" data-astro-cid-5cfq7q76>
+<article class="prose" data-astro-cid-5cfq7q76>
+<section id="start" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>1. What are we going to build?</h2>
+<p data-astro-cid-5cfq7q76>Think about a road photograph taken from the front of a car. You can probably spot the lane markings in a second. A computer, however, receives only pixel values. It needs a sequence of image-processing steps to find the same visual pattern.</p>
+<p data-astro-cid-5cfq7q76>In this practical, we will use a still road image and identify the left and right lane boundaries. The notebook that inspired this article is Exercise No. 06, “Detect the Lines Using Hough Transform”, from Digital Image Processing Techniques (19AI406).</p>
+<p data-astro-cid-5cfq7q76>We will follow the same sequence as the notebook: threshold bright pixels, select the road region, detect edges, find line segments, separate the two sides, and extend the detected segments to estimate longer lane lines.</p>
+<div class="callout"><strong>Our learning goal</strong><p>Understand what each processing stage does and why it is needed. Do not worry if the first output is not perfect. Looking at intermediate images is part of learning computer vision.</p></div>
+</section>
+<section id="pipeline" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>2. The complete pipeline</h2>
+<p data-astro-cid-5cfq7q76>We do not ask the computer to find lanes in one step. We break the task into smaller operations. Each operation prepares the image for the next one.</p>
+<ol data-astro-cid-5cfq7q76><li>Read the road image.</li><li>Convert it to grayscale.</li><li>Keep brighter pixels using thresholding.</li><li>Keep only the road area using a Region of Interest (ROI) mask.</li><li>Find edges using Canny edge detection.</li><li>Apply a small Gaussian blur to smooth the edge image.</li><li>Detect line segments using <code>cv2.HoughLinesP()</code>.</li><li>Group the detected segments into left and right sets.</li><li>Estimate longer lane boundaries by extrapolating the lines.</li></ol>
+<p data-astro-cid-5cfq7q76>The steps are easier to understand when you display the output after each operation. Avoid jumping directly to the final image.</p>
+</section>
+<section id="hough" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>3. What is the Hough Transform?</h2>
+<p data-astro-cid-5cfq7q76>The Hough Transform is a method for detecting shapes in an image. In this exercise, we use it to detect straight lines. Imagine that several edge pixels appear to lie along the same road marking. Hough Transform gives us a way to find a line that is supported by enough of those pixels.</p>
+<p data-astro-cid-5cfq7q76>A simple straight line can be written as:</p>
+<p data-astro-cid-5cfq7q76><strong>y = mx + c</strong></p>
+<p data-astro-cid-5cfq7q76>Here, <em>m</em> is the slope and <em>c</em> is the y-intercept. This form is easy to understand, but it is inconvenient for vertical lines because their slope is undefined.</p>
+<p data-astro-cid-5cfq7q76>The standard Hough line method commonly uses a polar form:</p>
+<p data-astro-cid-5cfq7q76><strong>ρ = x cos θ + y sin θ</strong></p>
+<p data-astro-cid-5cfq7q76>In this equation, ρ (rho) is the perpendicular distance from the origin to the line, and θ (theta) is the angle of that perpendicular. The algorithm uses an accumulator to collect votes for possible line parameters. A parameter pair receiving enough votes is treated as a candidate line.</p>
+<p data-astro-cid-5cfq7q76>For this practical, OpenCV uses the <strong>Probabilistic Hough Line Transform</strong>, called with <code>cv2.HoughLinesP()</code>. It returns finite line segments with endpoint coordinates, rather than an infinite line represented by rho and theta.</p>
+</section>
+<section id="setup" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>4. Set up Python and OpenCV</h2>
+<p data-astro-cid-5cfq7q76>You need Python, OpenCV, NumPy and Matplotlib. If you already use Jupyter Notebook, you can run the cells one by one there.</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>python -m pip install opencv-python numpy matplotlib</code></pre>
+<p data-astro-cid-5cfq7q76>At the top of the notebook, import the libraries:</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>import cv2
+import numpy as np
+import matplotlib.pyplot as plt</code></pre>
+<p data-astro-cid-5cfq7q76><code>cv2</code> is OpenCV, which performs the image-processing operations. <code>numpy</code> helps us work with image arrays and coordinates. <code>matplotlib</code> displays the original image and the intermediate results.</p>
+</section>
+<section id="image" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>5. Read the image and convert it to grayscale</h2>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>img = cv2.imread("lan_img1.jpg")
+
+if img is None:
+    raise FileNotFoundError("Could not find lan_img1.jpg")
+
+img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+gray = cv2.cvtColor(img, cv2.COLOR_RGB2GRAY)
+
+plt.figure(figsize=(12, 5))
+plt.subplot(1, 2, 1)
+plt.imshow(img)
+plt.title("Input image")
+plt.axis("off")
+
+plt.subplot(1, 2, 2)
+plt.imshow(gray, cmap="gray")
+plt.title("Grayscale image")
+plt.axis("off")
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76><code>cv2.imread()</code> reads the image from the current working directory. The small check is useful: if the filename is wrong or the image is missing, Python stops with a clear message instead of failing later during colour conversion.</p>
+<p data-astro-cid-5cfq7q76>OpenCV reads colour images in BGR order. We convert BGR to RGB so that Matplotlib displays the colours correctly. We then convert the image to grayscale. A grayscale image stores one intensity value per pixel rather than three colour-channel values.</p>
+</section>
+<section id="threshold" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>6. Highlight brighter pixels with thresholding</h2>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>threshold_img = cv2.inRange(gray, 150, 255)
+
+plt.figure(figsize=(10, 5))
+plt.imshow(threshold_img, cmap="gray")
+plt.title("Threshold image")
+plt.axis("off")
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76>The notebook uses <code>cv2.inRange(gray, 150, 255)</code>. This keeps pixels whose grayscale intensity is between 150 and 255. Pixels inside that range become white (255); pixels outside it become black (0).</p>
+<p data-astro-cid-5cfq7q76>Why start with bright pixels? Road lane markings are often brighter than the road surface. This simple step can make the markings easier to isolate. It is not a universal rule: shadows, worn paint, night scenes and bright objects can affect the result.</p>
+</section>
+<section id="roi" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>7. Keep the road area using an ROI mask</h2>
+<p data-astro-cid-5cfq7q76>ROI means <strong>Region of Interest</strong>. Instead of analysing every part of the photograph, we create a polygon over the road area where lane markings are expected.</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>roi_vertices = np.array([[
+    [100, 540],
+    [900, 540],
+    [515, 320],
+    [450, 320]
+]], dtype=np.int32)
+
+mask = np.zeros_like(threshold_img)
+cv2.fillPoly(mask, roi_vertices, 255)
+
+roi = cv2.bitwise_and(threshold_img, mask)
+
+plt.figure(figsize=(15, 5))
+plt.subplot(1, 3, 1)
+plt.imshow(threshold_img, cmap="gray")
+plt.title("Threshold")
+plt.subplot(1, 3, 2)
+plt.imshow(mask, cmap="gray")
+plt.title("ROI mask")
+plt.subplot(1, 3, 3)
+plt.imshow(roi, cmap="gray")
+plt.title("Selected road region")
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76><code>np.zeros_like()</code> creates a black mask with the same image dimensions. <code>cv2.fillPoly()</code> fills the polygon with white. Finally, <code>cv2.bitwise_and()</code> keeps thresholded pixels only where the mask is white.</p>
+<p data-astro-cid-5cfq7q76>The four coordinates are taken from the original practical. They are not suitable for every photograph. If your image has a different width or height, adjust the coordinates so that the polygon covers the road. A useful habit is to display the mask before moving to the next step.</p>
+</section>
+<section id="canny" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>8. Find edges using Canny</h2>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>low_threshold = 50
+high_threshold = 100
+
+edges = cv2.Canny(
+    roi,
+    low_threshold,
+    high_threshold
+)
+
+kernel_size = 3
+canny_blur = cv2.GaussianBlur(
+    edges,
+    (kernel_size, kernel_size),
+    0
+)
+
+plt.figure(figsize=(12, 5))
+plt.subplot(1, 2, 1)
+plt.imshow(edges, cmap="gray")
+plt.title("Canny edges")
+plt.subplot(1, 2, 2)
+plt.imshow(canny_blur, cmap="gray")
+plt.title("Smoothed edge image")
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76>An edge is a place where image intensity changes noticeably. The boundary between a light lane marking and the darker road is one example.</p>
+<p data-astro-cid-5cfq7q76>Canny uses two threshold values to identify and connect meaningful edge responses. The notebook uses 50 and 100. We then apply a 3 × 3 Gaussian blur. Smoothing can reduce small variations, although it may also soften some edge details. We keep the blur step here because it is part of the original practical pipeline.</p>
+</section>
+<section id="hough-lines" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>9. Detect line segments with HoughLinesP</h2>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>rho = 1
+theta = np.pi / 180
+hough_threshold = 50
+min_line_len = 10
+max_line_gap = 20
+
+lines = cv2.HoughLinesP(
+    canny_blur,
+    rho,
+    theta,
+    hough_threshold,
+    minLineLength=min_line_len,
+    maxLineGap=max_line_gap
+)</code></pre>
+<p data-astro-cid-5cfq7q76>Here is what the settings mean:</p>
+<ul data-astro-cid-5cfq7q76><li><strong>rho = 1:</strong> the distance resolution is one pixel.</li><li><strong>theta = π/180:</strong> the angle resolution is one degree.</li><li><strong>threshold = 50:</strong> a candidate needs at least 50 votes to be accepted.</li><li><strong>minLineLength = 10:</strong> line segments shorter than 10 pixels are rejected.</li><li><strong>maxLineGap = 20:</strong> a gap of up to 20 pixels may be joined when forming a line segment.</li></ul>
+<p data-astro-cid-5cfq7q76>The exact number of detected segments depends on the image and parameter values. The function may return <code>None</code> when it does not find a line. Therefore, check the result before using <code>len(lines)</code> or accessing <code>lines[0]</code>.</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>if lines is None:
+    print("No line segments were detected.")
+else:
+    print("Number of detected segments:", len(lines))
+    print("First segment:", lines[0])</code></pre>
+<p data-astro-cid-5cfq7q76>Each detected segment contains four values: <code>[x1, y1, x2, y2]</code>. They describe the two endpoints of that segment.</p>
+</section>
+<section id="draw" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>10. Draw the detected segments</h2>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>def draw_lines(image, lines, color=(255, 0, 0), thickness=2):
+    if lines is not None:
+        for line in lines:
+            for x1, y1, x2, y2 in line:
+                cv2.line(
+                    image,
+                    (x1, y1),
+                    (x2, y2),
+                    color,
+                    thickness
+                )
+
+hough_image = np.zeros(
+    (img.shape[0], img.shape[1], 3),
+    dtype=np.uint8
+)
+
+draw_lines(hough_image, lines)
+
+plt.figure(figsize=(12, 6))
+plt.imshow(hough_image)
+plt.title("Detected line segments")
+plt.axis("off")
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76>We create a black colour image and draw the detected segments on it. At this point, you may see several short pieces rather than two complete lane boundaries. That is expected. The next step groups and extends these pieces.</p>
+</section>
+<section id="separate" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>11. Separate the left and right line segments</h2>
+<p data-astro-cid-5cfq7q76>The original notebook separates segments using the order of their endpoint y-coordinates:</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>def separate_left_right_lines(lines):
+    left_lines = []
+    right_lines = []
+
+    if lines is not None:
+        for line in lines:
+            for x1, y1, x2, y2 in line:
+                if y1 > y2:
+                    left_lines.append([x1, y1, x2, y2])
+                elif y1 < y2:
+                    right_lines.append([x1, y1, x2, y2])
+
+    return left_lines, right_lines
+
+lines_left, lines_right = separate_left_right_lines(lines)</code></pre>
+<p data-astro-cid-5cfq7q76>In the notebook's expected road geometry and endpoint ordering, this condition places segments into left and right groups. Notice that it does not calculate the slope directly. It relies on how the endpoints are ordered in the returned segments.</p>
+<p data-astro-cid-5cfq7q76>This is a simple classroom heuristic, not a general lane-classification rule. For a different camera view or a different endpoint ordering, it may put a segment in the wrong group. A more advanced implementation would calculate each segment's slope and also consider its position in the image.</p>
+</section>
+<section id="average" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>12. Calculate an average line</h2>
+<p data-astro-cid-5cfq7q76>Several detected segments may belong to the same lane marking. We can estimate one representative line by calculating the average slope and average intercept.</p>
+<p data-astro-cid-5cfq7q76>For a line written as <strong>y = mx + c</strong>, the slope is <strong>m = (y₂ − y₁) / (x₂ − x₁)</strong>, and the intercept is <strong>c = y₁ − mx₁</strong>.</p>
+<p data-astro-cid-5cfq7q76>The notebook's original average helper has a small Python type-checking mistake. It compares <code>type(values)</code> with the text <code>'NoneType'</code>. A safer beginner-friendly version is:</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>def cal_avg(values):
+    if values is None or len(values) == 0:
+        return None
+
+    return sum(values) / len(values)</code></pre>
+<p data-astro-cid-5cfq7q76>This helper returns <code>None</code> when there are no values, instead of trying to divide by zero. It is a small change, but these checks make image-processing programs easier to debug.</p>
+</section>
+<section id="extrapolate" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>13. Extend the line segments to estimate lane boundaries</h2>
+<p data-astro-cid-5cfq7q76>Extrapolation means extending a line beyond the points where it was observed. In our example, we estimate where the average lane line intersects two horizontal image positions: an upper border and a lower border.</p>
+<p data-astro-cid-5cfq7q76>Starting from <strong>y = mx + c</strong>, rearrange the equation to obtain:</p>
+<p data-astro-cid-5cfq7q76><strong>x = (y − c) / m</strong></p>
+<p data-astro-cid-5cfq7q76>We can use this equation to calculate the x-coordinate at the selected upper and lower y-coordinates. The following version adds checks for missing segments and vertical lines:</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>def extrapolate_lines(lines, upper_border, lower_border):
+    slopes = []
+    intercepts = []
+
+    if not lines:
+        return None
+
+    for x1, y1, x2, y2 in lines:
+        if x2 == x1:
+            continue
+
+        slope = (y2 - y1) / (x2 - x1)
+        if abs(slope) &lt; 1e-6:
+            continue
+
+        intercept = y1 - slope * x1
+        slopes.append(slope)
+        intercepts.append(intercept)
+
+    if not slopes:
+        return None
+
+    avg_slope = cal_avg(slopes)
+    avg_intercept = cal_avg(intercepts)
+
+    x_lower = int((lower_border - avg_intercept) / avg_slope)
+    x_upper = int((upper_border - avg_intercept) / avg_slope)
+
+    return [x_lower, lower_border, x_upper, upper_border]</code></pre>
+<p data-astro-cid-5cfq7q76>The original practical uses an upper border of 340 and a lower border of 540. These values should match the input image and the chosen road region. If no usable segments are available, the function returns <code>None</code>, so the drawing code must check the result before trying to draw it.</p>
+</section>
+<section id="final" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>14. Draw the estimated left and right lanes</h2>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>roi_upper_border = 340
+roi_lower_border = 540
+
+lane_left = extrapolate_lines(
+    lines_left, roi_upper_border, roi_lower_border
+)
+
+lane_right = extrapolate_lines(
+    lines_right, roi_upper_border, roi_lower_border
+)
+
+lanes_image = np.zeros_like(img)
+
+for lane in (lane_left, lane_right):
+    if lane is not None:
+        x1, y1, x2, y2 = lane
+        cv2.line(
+            lanes_image,
+            (x1, y1),
+            (x2, y2),
+            (255, 0, 0),
+            10
+        )
+
+plt.figure(figsize=(12, 6))
+plt.subplot(1, 2, 1)
+plt.imshow(hough_image)
+plt.title("Before extrapolation")
+plt.axis("off")
+
+plt.subplot(1, 2, 2)
+plt.imshow(lanes_image)
+plt.title("After extrapolation")
+plt.axis("off")
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76>The first image shows the individual line segments. The second image shows the longer estimated left and right lane boundaries. The final result is an estimate based on the detected segments; it is not a guarantee that every lane marking has been identified correctly.</p>
+<p data-astro-cid-5cfq7q76>If you want to display the estimated lines over the original photograph, add this optional step:</p>
+<pre data-astro-cid-5cfq7q76><code data-astro-cid-5cfq7q76>overlay = cv2.addWeighted(
+    img, 0.8,
+    lanes_image, 1.0,
+    0
+)
+
+plt.figure(figsize=(12, 6))
+plt.imshow(overlay)
+plt.title("Lane boundaries over the road image")
+plt.axis("off")
+plt.show()</code></pre>
+</section>
+<section id="parameters" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>15. Try changing the parameters</h2>
+<p data-astro-cid-5cfq7q76>Do not stop after running the program once. Change one parameter at a time and observe what happens. This is one of the best ways to understand image processing.</p>
+<ul data-astro-cid-5cfq7q76><li>Change the Canny thresholds from 50 and 100 to 30 and 80. Compare the number of edge responses.</li><li>Increase the Hough vote threshold from 50 to 100. Fewer line segments may be accepted because stronger voting support is required.</li><li>Increase <code>minLineLength</code> from 10 to 50. Shorter segments are more likely to be rejected.</li><li>Increase <code>maxLineGap</code> from 20 to 50. The algorithm may join segments separated by larger gaps.</li><li>Adjust the ROI polygon and check whether it includes the road but excludes unnecessary parts of the image.</li></ul>
+<p data-astro-cid-5cfq7q76>Keep a small table in your lab record with the parameter values and what you observed. Your observations should come from your own run; do not copy expected results without checking them.</p>
+</section>
+<section id="limitations" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>16. What are the limitations?</h2>
+<p data-astro-cid-5cfq7q76>This practical is a useful introduction, but it is not a complete lane detection system. It works best when lane markings are visible and the road has a reasonably predictable shape.</p>
+<ul data-astro-cid-5cfq7q76><li><strong>Lighting:</strong> shadows, glare and night scenes can affect thresholding and edge detection.</li><li><strong>Worn markings:</strong> faded or missing lane paint may produce incomplete edges.</li><li><strong>Curved roads:</strong> a straight-line model cannot accurately represent a strongly curved lane.</li><li><strong>Fixed ROI:</strong> the polygon coordinates must be adjusted for the camera view and image size.</li><li><strong>False lines:</strong> road edges, barriers and other objects may also create line segments.</li><li><strong>Grouping heuristic:</strong> the notebook's endpoint-order rule is specific to its expected geometry and may need improvement for other images.</li></ul>
+<p data-astro-cid-5cfq7q76>Real driver-assistance systems use additional information and validation. This exercise teaches one classical computer vision component, not a complete autonomous driving solution.</p>
+</section>
+<section id="applications" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>17. Where is this technique useful?</h2>
+<p data-astro-cid-5cfq7q76>Hough Transform can be used to find straight structures in many types of images. Examples include document analysis, industrial inspection, road marking analysis and geometric shape detection. In Advanced Driver Assistance Systems (ADAS), lane perception is one part of functions such as lane departure warning. A real system needs more than this single algorithm to make safe decisions.</p>
+</section>
+<section id="practice" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>18. Small exercises to check your understanding</h2>
+<ol data-astro-cid-5cfq7q76><li>Run the notebook with the original parameter values and save the intermediate images.</li><li>Change the Canny thresholds and explain how the edge image changes.</li><li>Change the Hough threshold and compare the number of detected line segments.</li><li>Try a different road image. Which ROI coordinates need to change?</li><li>Compare the image before and after extrapolation. What is the difference?</li><li>Find one case where the program detects an unwanted line. Explain why it may have happened.</li></ol>
+</section>
+<section id="summary" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>19. What should you remember?</h2>
+<p data-astro-cid-5cfq7q76>We started with a road photograph and applied a sequence of simple image-processing operations. Thresholding highlighted bright pixels. The ROI mask restricted processing to the road. Canny detected edges. HoughLinesP found line segments. Finally, we grouped and extrapolated those segments to estimate longer lane boundaries.</p>
+<p data-astro-cid-5cfq7q76>The key lesson is simple: <strong>do not treat computer vision as a black box.</strong> Look at the image after every step, understand what changed, and ask why. Once these fundamentals are clear, moving to more advanced lane detection methods becomes much easier.</p>
+</section>
+<section id="notebook-notes" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>20. Notes about the original practical</h2>
+<p data-astro-cid-5cfq7q76>This article follows the sequence in the Hough Transform notebook. A few small defensive changes are included so that beginners can handle missing images, no detected lines, empty line groups and vertical segments more safely.</p>
+<ul data-astro-cid-5cfq7q76><li>The original notebook expects an image named <code>lan_img1.jpg</code> in the notebook's working directory.</li><li>The ROI points and the upper/lower borders are image-specific and may need adjustment.</li><li>The original print statement assumes that at least one line was detected. The guarded version shown here avoids an error when the result is <code>None</code>.</li><li>The original average helper compares a Python type with a string. The corrected helper uses a direct <code>None</code> check.</li><li>The extrapolation function now checks for empty input and avoids division by zero.</li></ul>
+<p data-astro-cid-5cfq7q76>These are code-safety improvements to the teaching example. They do not change the main idea of the experiment.</p>
+</section>
+<section id="next" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>Continue learning</h2>
+<p data-astro-cid-5cfq7q76>After this practical, try Sobel and Laplacian edge detection, standard Hough Line Transform, Hough Circle Transform, perspective transformation and lane detection using polynomial fitting. Later, you can compare these classical techniques with deep learning-based approaches.</p>
+<p data-astro-cid-5cfq7q76>Start with the fundamentals, experiment carefully, and keep a record of what you observe.</p>
+</section>
+</article>
+<aside class="sidebar" data-astro-cid-5cfq7q76>
+<div class="side-card toc" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>On this page</h2><ol data-astro-cid-5cfq7q76>
+<li><a href="#start">What we will build</a></li><li><a href="#pipeline">Pipeline</a></li><li><a href="#hough">Hough Transform</a></li><li><a href="#setup">Setup</a></li><li><a href="#image">Read image</a></li><li><a href="#threshold">Thresholding</a></li><li><a href="#roi">Region of Interest</a></li><li><a href="#canny">Canny edges</a></li><li><a href="#hough-lines">HoughLinesP</a></li><li><a href="#draw">Draw segments</a></li><li><a href="#separate">Separate lanes</a></li><li><a href="#average">Average line</a></li><li><a href="#extrapolate">Extrapolation</a></li><li><a href="#final">Final result</a></li><li><a href="#parameters">Parameter experiments</a></li><li><a href="#limitations">Limitations</a></li><li><a href="#practice">Exercises</a></li></ol></div>
+<div class="side-card" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>Key takeaways</h2><ul class="takeaways" data-astro-cid-5cfq7q76><li>Hough Transform detects straight-line structures.</li><li>Canny provides edge points for line detection.</li><li>ROI focuses processing on the road area.</li><li>HoughLinesP returns finite line segments.</li><li>Extrapolation estimates longer lane boundaries.</li></ul></div>
+<div class="side-card" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>Continue learning</h2><a href="/learning/">Learning resources →</a><a href="/research/">Research interests →</a><a href="/insights/">More articles →</a></div>
+</aside>
+</div>
+</div>
+<section class="article-essentials" data-astro-cid-5cfq7q76>
+<div class="essentials-author" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Prepared by: Dr. Michael Mahesh K.</strong><span data-astro-cid-5cfq7q76>Professor – Department of Electronics and Communication Engineering</span><span data-astro-cid-5cfq7q76>Saveetha Engineering College, Chennai.</span><a href="https://michaelmahesh.github.io/about/">Academic profile and research interests →</a></div>
+<nav class="essentials-share" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Share this article</strong><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fhough-transform-lane-detection%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fhough-transform-lane-detection%2F" target="_blank" rel="noopener noreferrer">X</a><a href="https://api.whatsapp.com/send?text=Hough%20Transform%20lane%20detection%20https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fhough-transform-lane-detection%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
+<aside class="essentials-editorial" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>LEARNING NOTE</strong><p data-astro-cid-5cfq7q76>This is a beginner-level educational tutorial based on the still-image Hough Transform practical. The code examples include defensive checks. Results depend on the input image and parameter choices; no measured accuracy or real-time performance is claimed.</p></aside>
+</section>
+</main>
+<footer class="site-footer" data-astro-cid-jo6i4kqk><div class="container footer-container" data-astro-cid-jo6i4kqk><div class="footer-left" data-astro-cid-jo6i4kqk><span data-astro-cid-jo6i4kqk>© 2026 · All rights reserved.</span></div><div class="footer-verse" data-astro-cid-jo6i4kqk><p class="verse-english" data-astro-cid-jo6i4kqk>“Commit to the LORD whatever you do, and he will establish your plans.”</p><span class="verse-reference" data-astro-cid-jo6i4kqk>PROVERBS 16:3</span></div><div class="footer-right" data-astro-cid-jo6i4kqk><span class="footer-label" data-astro-cid-jo6i4kqk>CONNECT</span><div class="footer-socials" data-astro-cid-jo6i4kqk><a href="https://www.linkedin.com/in/michaelmahesh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2zM4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" data-astro-cid-jo6i4kqk></path></svg></a><a href="https://github.com/michaelmahesh" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-1.5a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-6.9 0C5.5 1.1 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22" data-astro-cid-jo6i4kqk></path></svg></a><a href="mailto:michaelmaheshk@gmail.com" aria-label="Email" title="Email" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><rect x="3" y="5" width="18" height="14" rx="2" data-astro-cid-jo6i4kqk></rect><path d="m3 7 9 6 9-6" data-astro-cid-jo6i4kqk></path></svg></a></div><a class="back-to-top" href="#top" data-astro-cid-jo6i4kqk>Back to top ↑</a></div></div></footer>
+<style>
+.callout{background:#f0fdfa;border-left:4px solid #0f766e;border-radius:0 10px 10px 0;padding:16px 18px;margin:18px 0}
+.callout strong{color:#0f766e}.callout p{margin:7px 0 0}
+.prose pre{overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:17px;border-radius:10px;text-align:left;font-size:12px;line-height:1.65}
+.prose pre code{color:inherit;white-space:pre}
+.prose code{background:#f1f5f9;border-radius:4px;padding:2px 5px;font-size:.92em}
+.prose pre code{background:transparent;padding:0}
+@media (max-width:600px){.prose pre{font-size:11px}}
+</style>
+</body>
+</html>
