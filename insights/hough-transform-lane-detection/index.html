@@ -53,6 +53,11 @@
 <p data-astro-cid-5cfq7q76>We do not ask the computer to find lanes in one step. We break the task into smaller operations. Each operation prepares the image for the next one.</p>
 <ol data-astro-cid-5cfq7q76><li>Read the road image.</li><li>Convert it to grayscale.</li><li>Keep brighter pixels using thresholding.</li><li>Keep only the road area using a Region of Interest (ROI) mask.</li><li>Find edges using Canny edge detection.</li><li>Apply a small Gaussian blur to smooth the edge image.</li><li>Detect line segments using <code>cv2.HoughLinesP()</code>.</li><li>Group the detected segments into left and right sets.</li><li>Estimate longer lane boundaries by extrapolating the lines.</li></ol>
 <p data-astro-cid-5cfq7q76>The steps are easier to understand when you display the output after each operation. Avoid jumping directly to the final image.</p>
+<figure class="notebook-results" data-astro-cid-5cfq7q76>
+<img src="/images/blogs/hough-notebook-figures.svg" alt="Six visual outputs from the original Hough Transform notebook: input and grayscale road image, thresholding, region of interest mask, Canny edges and blur, Hough line segments, and lane-line extrapolation." loading="lazy" width="1600" height="1320" data-astro-cid-5cfq7q76>
+<figcaption data-astro-cid-5cfq7q76>Figure 2. The six visual outputs captured from the original Exercise No. 06 notebook. These are the intermediate results you should compare with your own run.</figcaption>
+</figure>
+<p data-astro-cid-5cfq7q76>These figures are included from the notebook's executed outputs. They show why we inspect each stage: the threshold image keeps bright regions, the ROI removes areas outside the road polygon, Canny highlights lane edges, HoughLinesP returns short red line segments, and extrapolation estimates longer left and right lane boundaries.</p>
 </section>
 <section id="hough" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>3. What is the Hough Transform?</h2>
 <p data-astro-cid-5cfq7q76>The Hough Transform is a method for detecting shapes in an image. In this exercise, we use it to detect straight lines. Imagine that several edge pixels appear to lie along the same road marking. Hough Transform gives us a way to find a line that is supported by enough of those pixels.</p>
@@ -385,6 +390,12 @@ plt.show()</code></pre>
 .prose code{background:#f1f5f9;border-radius:4px;padding:2px 5px;font-size:.92em}
 .prose pre code{background:transparent;padding:0}
 @media (max-width:600px){.prose pre{font-size:11px}}
+</style>
+
+<style>
+.notebook-results{margin:28px 0 34px;padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.notebook-results img{display:block;width:100%;height:auto;border-radius:8px}
+.notebook-results figcaption{padding:10px 4px 2px;color:#64748b;font-size:13px;line-height:1.55}
 </style>
 </body>
 </html>
