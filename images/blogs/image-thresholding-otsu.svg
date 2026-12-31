@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 760" role="img" aria-labelledby="t d">
+<title id="t">Otsu thresholding histogram</title><desc id="d">A bimodal grayscale histogram with two intensity groups and an automatically selected threshold between them.</desc>
+<rect width="1400" height="760" rx="28" fill="#f8fafc"/>
+<text x="65" y="82" font-family="Arial,sans-serif" font-size="36" font-weight="700" fill="#172554">Otsu’s method: choose a threshold from the histogram</text>
+<text x="65" y="132" font-family="Arial,sans-serif" font-size="23" fill="#64748b">A simplified example with two distinguishable intensity groups.</text>
+<path d="M150 590 V210 M150 590 H1240" fill="none" stroke="#334155" stroke-width="5"/>
+<path d="M170 585 C210 560 220 360 300 270 C360 205 425 245 470 360 C510 455 520 570 600 585" fill="none" stroke="#2563eb" stroke-width="9"/>
+<path d="M650 585 C710 565 735 400 805 290 C865 205 930 220 975 330 C1035 470 1055 555 1135 585" fill="none" stroke="#0d9488" stroke-width="9"/>
+<path d="M625 190 V590" stroke="#e11d48" stroke-width="7" stroke-dasharray="14 12"/>
+<text x="625" y="175" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#be123c">Selected threshold</text>
+<text x="350" y="650" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#2563eb">Background class</text>
+<text x="930" y="650" text-anchor="middle" font-family="Arial,sans-serif" font-size="26" fill="#0d9488">Foreground class</text>
+<text x="150" y="635" font-family="Arial,sans-serif" font-size="20" fill="#64748b">0</text><text x="1240" y="635" text-anchor="end" font-family="Arial,sans-serif" font-size="20" fill="#64748b">255 intensity</text>
+<text x="65" y="720" font-family="Arial,sans-serif" font-size="20" fill="#64748b">Conceptual histogram only; the actual threshold is calculated from the input image.</text>
+</svg>

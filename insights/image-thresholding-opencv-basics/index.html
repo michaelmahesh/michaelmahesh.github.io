@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn image thresholding from the basics with Python and OpenCV. Understand all five global threshold types, adaptive mean and Gaussian thresholding, and Otsu’s automatic threshold selection.">
+<meta name="theme-color" content="#ffffff">
+<title>Image Thresholding with OpenCV: A Beginner’s Guide | Dr. Michael Mahesh K.</title>
+<link rel="canonical" href="https://michaelmahesh.github.io/insights/image-thresholding-opencv-basics/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Michael Mahesh K.">
+<meta property="og:title" content="Image Thresholding with OpenCV: A Beginner’s Guide">
+<meta property="og:description" content="A friendly, step-by-step introduction to global, adaptive and Otsu thresholding using Python and OpenCV.">
+<meta property="og:url" content="https://michaelmahesh.github.io/insights/image-thresholding-opencv-basics/">
+<meta property="og:image" content="https://michaelmahesh.github.io/images/blogs/image-thresholding-opencv.svg">
+<meta property="og:image:alt" content="Image thresholding diagram showing grayscale pixels converted into a binary image">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Image Thresholding with OpenCV">
+<meta name="twitter:description" content="A beginner-friendly OpenCV tutorial covering global, adaptive and Otsu thresholding.">
+<meta name="twitter:image" content="https://michaelmahesh.github.io/images/blogs/image-thresholding-opencv.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Image Thresholding with OpenCV: A Beginner’s Guide","description":"A beginner-friendly introduction to global, adaptive and Otsu thresholding using Python and OpenCV, with clear explanations and runnable examples.","image":"https://michaelmahesh.github.io/images/blogs/image-thresholding-opencv.svg","datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Person","name":"Dr. Michael Mahesh K.","jobTitle":"Professor","affiliation":{"@type":"CollegeOrUniversity","name":"Saveetha Engineering College"},"url":"https://michaelmahesh.github.io/about/"},"mainEntityOfPage":"https://michaelmahesh.github.io/insights/image-thresholding-opencv-basics/","keywords":"Image Thresholding, OpenCV, Python, Digital Image Processing, Global Thresholding, Adaptive Thresholding, Otsu"}</script>
+<link rel="stylesheet" href="/_astro/Footer.BQxDa0-s.css">
+<link rel="stylesheet" href="/_astro/fishfresh-ai-jepa-marine-fish-quality.CzxCleHw.css">
+</head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container nav" data-astro-cid-nen7h5rs>
+<a class="brand" href="/" aria-label="Dr. Michael Mahesh home" data-astro-cid-nen7h5rs><img class="profile-photo" src="/images/profile.png" alt="Dr. Michael Mahesh K." width="48" height="48" data-astro-cid-nen7h5rs><span class="brand-content" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>Dr. Michael Mahesh K.</span><span class="brand-subtitle" data-astro-cid-nen7h5rs>PROFESSOR <i data-astro-cid-nen7h5rs></i> RESEARCHER <i data-astro-cid-nen7h5rs></i> INNOVATOR</span></span></a>
+<nav class="main-nav" aria-label="Main navigation" data-astro-cid-nen7h5rs><a class="nav-link" href="/" data-astro-cid-nen7h5rs>Home</a><a class="nav-link" href="/research/" data-astro-cid-nen7h5rs>Research</a><a class="nav-link" href="/publications/" data-astro-cid-nen7h5rs>Publications</a><details class="nav-dropdown" data-astro-cid-nen7h5rs><summary data-astro-cid-nen7h5rs>Innovation<svg viewBox="0 0 20 20" aria-hidden="true" data-astro-cid-nen7h5rs><path d="m5 7 5 5 5-5" data-astro-cid-nen7h5rs></path></svg></summary><div class="dropdown-menu" data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>01</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Projects</strong><small data-astro-cid-nen7h5rs>Research &amp; technology projects</small></span></a><a href="/startups/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>02</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Startup Lab</strong><small data-astro-cid-nen7h5rs>Early product ideas and initiatives</small></span></a><a href="/technologies/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>03</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Professor Michael Technologies</strong><small data-astro-cid-nen7h5rs>AI, SaaS and intelligent products</small></span></a></div></details><a class="nav-link" href="/learning/" data-astro-cid-nen7h5rs>Learning</a><a class="nav-link" href="/insights/" data-astro-cid-nen7h5rs>Insights</a><a class="nav-link" href="/about/" data-astro-cid-nen7h5rs>About</a></nav>
+<a class="contact-link" href="/contact/" data-astro-cid-nen7h5rs>Let's Connect<span aria-hidden="true" data-astro-cid-nen7h5rs>→</span></a>
+</div></header>
+<main class="article-page" id="top" data-astro-cid-5cfq7q76>
+<div class="article-shell" data-astro-cid-5cfq7q76>
+<nav class="breadcrumbs" aria-label="Breadcrumb" data-astro-cid-5cfq7q76><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">Image Thresholding</span></nav>
+<header class="article-header" data-astro-cid-5cfq7q76>
+<span class="eyebrow" data-astro-cid-5cfq7q76>DIGITAL IMAGE PROCESSING · PYTHON · OPENCV BASICS</span>
+<h1 data-astro-cid-5cfq7q76>Image Thresholding with OpenCV: A Beginner’s Guide</h1>
+<p class="dek" data-astro-cid-5cfq7q76>Have you ever looked at a scanned page and wondered how a computer separates the letters from the paper? One simple answer is thresholding. In this tutorial, we will start with pixel values, try the main OpenCV thresholding methods, and compare what changes when we use one threshold for the whole image, local thresholds, or an automatically selected threshold.</p>
+<div class="byline" data-astro-cid-5cfq7q76><div class="author" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Dr. Michael Mahesh K.</strong><span data-astro-cid-5cfq7q76>Professor – Department of Electronics and Communication Engineering</span><span data-astro-cid-5cfq7q76>Saveetha Engineering College, Chennai</span></div><div class="article-meta" data-astro-cid-5cfq7q76><span data-astro-cid-5cfq7q76>31 December 2026</span><span data-astro-cid-5cfq7q76>12–15 min read</span></div></div>
+<ul class="tag-list" aria-label="Article tags" data-astro-cid-5cfq7q76><li data-astro-cid-5cfq7q76>Digital Image Processing</li><li data-astro-cid-5cfq7q76>OpenCV</li><li data-astro-cid-5cfq7q76>Python</li><li data-astro-cid-5cfq7q76>Image Segmentation</li><li data-astro-cid-5cfq7q76>Beginner Tutorial</li></ul>
+</header>
+<figure class="hero-figure" data-astro-cid-5cfq7q76><img src="/images/blogs/image-thresholding-opencv.svg" alt="Grayscale image, threshold selection and binary output illustration" fetchpriority="high" width="1600" height="900" data-astro-cid-5cfq7q76><figcaption data-astro-cid-5cfq7q76>Figure 1. The basic idea: compare pixel intensities with a threshold and create a new image.</figcaption></figure>
+<div class="article-layout" data-astro-cid-5cfq7q76>
+<article class="prose" data-astro-cid-5cfq7q76>
+<section id="start" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>1. What are we trying to do?</h2>
+<p data-astro-cid-5cfq7q76>Imagine that you have taken a photograph of a page from a notebook. You can easily recognise the writing because your eyes separate the dark letters from the lighter paper. A computer does not see “letters” in the same way. It receives an image made up of pixels, and each pixel has a numerical value.</p>
+<p data-astro-cid-5cfq7q76>Thresholding gives us a simple rule for grouping those pixels. We choose an intensity value, called the <strong>threshold</strong>, and decide what should happen to pixels above and below it. This is one of the easiest ways to begin image segmentation.</p>
+<p data-astro-cid-5cfq7q76>We will work through three approaches: Global Thresholding, Adaptive Thresholding and Otsu’s Thresholding. Under Global Thresholding, we will also try all five basic threshold types provided by OpenCV.</p>
+<div class="callout"><strong>What you will learn</strong><p>By the end, you should be able to look at an image, think about its lighting and contrast, and make a sensible first choice between a global, adaptive or Otsu threshold.</p></div>
+</section>
+<section id="pixel-basics" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>2. A quick look at pixels and grayscale images</h2>
+<p data-astro-cid-5cfq7q76>A colour image usually stores three channels: red, green and blue. For basic intensity thresholding, we normally begin with a grayscale image. Each pixel then has one intensity value, commonly from 0 to 255 in an 8-bit image.</p>
+<ul><li><strong>0</strong> represents black.</li><li><strong>255</strong> represents white.</li><li>Values between 0 and 255 represent different shades of grey.</li></ul>
+<figure class="notebook-results"><img src="/images/blogs/image-thresholding-global-types.svg" alt="Illustration of five global thresholding operations and example pixel groups" loading="lazy" width="1400" height="700"><figcaption>Figure 2. Thresholding compares pixel intensities with a chosen value. The five global operations produce different kinds of output.</figcaption></figure>
+<p data-astro-cid-5cfq7q76>Why convert to grayscale? A simple threshold needs one value to compare. If we start with a colour image, we would need to decide how to handle its three channels. Converting to grayscale gives us one intensity value per pixel and makes the first experiment easier to understand.</p>
+<pre><code>import cv2
+import matplotlib.pyplot as plt
+
+# Read a colour image
+image = cv2.imread("document_uniform.png")
+
+if image is None:
+    raise FileNotFoundError("Could not find document_uniform.png")
+
+# OpenCV reads colour images in BGR order
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+plt.figure(figsize=(10, 4))
+plt.subplot(1, 2, 1)
+plt.imshow(cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
+plt.title("Original colour image")
+plt.axis("off")
+
+plt.subplot(1, 2, 2)
+plt.imshow(gray, cmap="gray")
+plt.title("Grayscale image")
+plt.axis("off")
+plt.tight_layout()
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76>Notice that we use <code>cv2.COLOR_BGR2GRAY</code>, not RGB, because OpenCV loads ordinary colour images in BGR channel order. When displaying a colour image with Matplotlib, we convert it to RGB so the colours appear correctly.</p>
+</section>
+<section id="threshold-rule" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>3. The basic thresholding rule</h2>
+<p data-astro-cid-5cfq7q76>Let us use a threshold value of 127. In a simple binary threshold, every pixel is checked against this value. If the pixel is greater than 127, it becomes white (255). If it is 127 or below, it becomes black (0).</p>
+<p><strong>For binary thresholding:</strong></p>
+<p><strong>g(x, y) = 255, when f(x, y) &gt; T; otherwise g(x, y) = 0.</strong></p>
+<p data-astro-cid-5cfq7q76>Here, <em>f(x, y)</em> is the original pixel value, <em>T</em> is the threshold and <em>g(x, y)</em> is the output pixel. The important detail is that a pixel equal to the threshold goes into the “otherwise” group.</p>
+<table><thead><tr><th>Input intensity</th><th>Output when T = 127</th><th>Reason</th></tr></thead><tbody><tr><td>30</td><td>0 (black)</td><td>30 is not greater than 127</td></tr><tr><td>80</td><td>0 (black)</td><td>80 is not greater than 127</td></tr><tr><td>127</td><td>0 (black)</td><td>Equal to the threshold</td></tr><tr><td>150</td><td>255 (white)</td><td>150 is greater than 127</td></tr><tr><td>200</td><td>255 (white)</td><td>200 is greater than 127</td></tr><tr><td>255</td><td>255 (white)</td><td>255 is greater than 127</td></tr></tbody></table>
+</section>
+<section id="setup" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>4. Prepare a few sample images</h2>
+<p data-astro-cid-5cfq7q76>To make the experiments easy to repeat, we will create three small sample images using OpenCV itself. This means you do not need to search for a dataset before trying the code. One image has a clean, bright background; another has uneven lighting; and the third contains bright objects against a darker background.</p>
+<p data-astro-cid-5cfq7q76>These are teaching images, not photographs of real documents or coins. Once the code makes sense, try the same methods on your own scanned pages, product images or microscopy images.</p>
+<p data-astro-cid-5cfq7q76>Install the required packages:</p>
+<pre><code>python -m pip install opencv-python numpy matplotlib</code></pre>
+<p data-astro-cid-5cfq7q76>Now run this setup code once. It creates the three input images in your current folder.</p>
+<pre><code>import cv2
+import numpy as np
+
+height, width = 420, 720
+
+# 1. Clean document: uniform bright background
+document = np.full((height, width), 245, dtype=np.uint8)
+cv2.putText(document, "DIGITAL IMAGE PROCESSING",
+            (35, 75), cv2.FONT_HERSHEY_SIMPLEX,
+            1.0, 20, 2, cv2.LINE_AA)
+cv2.putText(document, "Thresholding separates text from paper.",
+            (35, 145), cv2.FONT_HERSHEY_SIMPLEX,
+            0.65, 25, 2, cv2.LINE_AA)
+cv2.putText(document, "Global thresholding uses one value.",
+            (35, 205), cv2.FONT_HERSHEY_SIMPLEX,
+            0.65, 25, 2, cv2.LINE_AA)
+cv2.putText(document, "Adaptive thresholding uses local values.",
+            (35, 265), cv2.FONT_HERSHEY_SIMPLEX,
+            0.65, 25, 2, cv2.LINE_AA)
+cv2.imwrite("document_uniform.png", document)
+
+# 2. Document with a gradual lighting change
+x = np.linspace(95, 240, width, dtype=np.float32)
+background = np.tile(x, (height, 1))
+document_uneven = np.clip(background, 0, 255).astype(np.uint8)
+cv2.putText(document_uneven, "DOCUMENT WITH UNEVEN LIGHT",
+            (35, 75), cv2.FONT_HERSHEY_SIMPLEX,
+            0.85, 15, 2, cv2.LINE_AA)
+cv2.putText(document_uneven, "The background becomes brighter",
+            (35, 150), cv2.FONT_HERSHEY_SIMPLEX,
+            0.65, 15, 2, cv2.LINE_AA)
+cv2.putText(document_uneven, "from left to right.",
+            (35, 215), cv2.FONT_HERSHEY_SIMPLEX,
+            0.65, 15, 2, cv2.LINE_AA)
+cv2.imwrite("document_uneven.png", document_uneven)
+
+# 3. Bright objects on a darker background
+rng = np.random.default_rng(7)
+objects = np.full((height, width), 70, dtype=np.float32)
+objects += rng.normal(0, 4, objects.shape)
+objects = np.clip(objects, 0, 255).astype(np.uint8)
+
+cv2.circle(objects, (170, 180), 75, 185, -1)
+cv2.circle(objects, (360, 180), 95, 205, -1)
+cv2.circle(objects, (570, 180), 65, 175, -1)
+cv2.circle(objects, (250, 340), 38, 195, -1)
+cv2.circle(objects, (475, 340), 48, 190, -1)
+cv2.imwrite("objects.png", objects)
+
+print("Sample images created successfully.")</code></pre>
+<p data-astro-cid-5cfq7q76>We have deliberately kept the images simple. That is useful when learning because we can focus on what the thresholding operation does, rather than wondering whether a complicated background caused the result.</p>
+</section>
+<section id="global" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>5. Global Thresholding</h2>
+<h3>5.1 What does “global” mean?</h3>
+<p data-astro-cid-5cfq7q76>Global Thresholding uses one threshold value for the entire image. It does not matter whether a pixel is in the top-left corner or the bottom-right corner: the same threshold is applied everywhere.</p>
+<p data-astro-cid-5cfq7q76>This is a good first choice when the image is evenly illuminated and the foreground and background have a clear intensity difference. It can struggle when one side of the image is much darker or brighter than another.</p>
+<h3>5.2 The OpenCV function</h3>
+<pre><code>ret, output = cv2.threshold(
+    source,
+    threshold_value,
+    maximum_value,
+    threshold_type
+)</code></pre>
+<p data-astro-cid-5cfq7q76>The input should normally be a grayscale image. The function returns two values: <code>ret</code>, which contains the threshold used, and <code>output</code>, which contains the processed image.</p>
+<table><thead><tr><th>Parameter</th><th>Meaning</th></tr></thead><tbody><tr><td><code>source</code></td><td>Input grayscale image</td></tr><tr><td><code>threshold_value</code></td><td>Threshold used for comparison</td></tr><tr><td><code>maximum_value</code></td><td>Maximum output value, usually 255</td></tr><tr><td><code>threshold_type</code></td><td>The operation to perform</td></tr><tr><td><code>ret</code></td><td>Threshold value returned by OpenCV</td></tr><tr><td><code>output</code></td><td>Resulting image</td></tr></tbody></table>
+<h3>5.3 The five basic global thresholding operations</h3>
+<p data-astro-cid-5cfq7q76>OpenCV provides five basic threshold types. They all use the same threshold value, but they do not all produce the same kind of output. In particular, <code>THRESH_TRUNC</code> and the two “to zero” operations preserve some original grey values.</p>
+<figure class="notebook-results"><img src="/images/blogs/image-thresholding-global-types.svg" alt="Conceptual diagram comparing the five global thresholding operations" loading="lazy" width="1400" height="700"><figcaption>Figure 3. The five operations use the same threshold but treat pixels above and below it differently.</figcaption></figure>
+<h4>A. Binary Thresholding – THRESH_BINARY</h4>
+<p>Pixels greater than T become 255. Pixels equal to or below T become 0.</p>
+<p><strong>g(x,y) = 255 if f(x,y) &gt; T; otherwise 0.</strong></p>
+<h4>B. Inverted Binary – THRESH_BINARY_INV</h4>
+<p>This reverses the binary result. Pixels greater than T become 0, while pixels equal to or below T become 255.</p>
+<p><strong>g(x,y) = 0 if f(x,y) &gt; T; otherwise 255.</strong></p>
+<h4>C. Truncate – THRESH_TRUNC</h4>
+<p>Pixels above T are clipped to T. Pixels at or below T keep their original values. This is useful when we want to limit bright intensities without converting the whole image to black and white.</p>
+<p><strong>g(x,y) = min(f(x,y), T).</strong></p>
+<h4>D. Threshold to Zero – THRESH_TOZERO</h4>
+<p>Pixels above T keep their original values. Pixels equal to or below T become 0.</p>
+<p><strong>g(x,y) = f(x,y) if f(x,y) &gt; T; otherwise 0.</strong></p>
+<h4>E. Inverted Threshold to Zero – THRESH_TOZERO_INV</h4>
+<p>Pixels above T become 0. Pixels equal to or below T keep their original values.</p>
+<p><strong>g(x,y) = 0 if f(x,y) &gt; T; otherwise f(x,y).</strong></p>
+<table><thead><tr><th>Input</th><th>BINARY</th><th>BINARY_INV</th><th>TRUNC</th><th>TOZERO</th><th>TOZERO_INV</th></tr></thead><tbody>
+<tr><td>30</td><td>0</td><td>255</td><td>30</td><td>0</td><td>30</td></tr>
+<tr><td>80</td><td>0</td><td>255</td><td>80</td><td>0</td><td>80</td></tr>
+<tr><td>127</td><td>0</td><td>255</td><td>127</td><td>0</td><td>127</td></tr>
+<tr><td>150</td><td>255</td><td>0</td><td>127</td><td>150</td><td>0</td></tr>
+<tr><td>200</td><td>255</td><td>0</td><td>127</td><td>200</td><td>0</td></tr>
+<tr><td>255</td><td>255</td><td>0</td><td>127</td><td>255</td><td>0</td></tr>
+</tbody></table>
+<p data-astro-cid-5cfq7q76>This table is worth spending time on. Notice that only the first two methods always produce a binary image. The other three retain some grayscale information.</p>
+<h3>5.4 Run all five operations</h3>
+<pre><code>import cv2
+import matplotlib.pyplot as plt
+
+gray = cv2.imread("document_uniform.png", cv2.IMREAD_GRAYSCALE)
+
+if gray is None:
+    raise FileNotFoundError("Run the sample-image setup code first.")
+
+threshold_value = 127
+maximum_value = 255
+
+operations = [
+    ("Binary", cv2.THRESH_BINARY),
+    ("Binary inverse", cv2.THRESH_BINARY_INV),
+    ("Truncate", cv2.THRESH_TRUNC),
+    ("To zero", cv2.THRESH_TOZERO),
+    ("To zero inverse", cv2.THRESH_TOZERO_INV)
+]
+
+fig, axes = plt.subplots(2, 3, figsize=(14, 8))
+axes = axes.ravel()
+
+axes[0].imshow(gray, cmap="gray")
+axes[0].set_title("Original grayscale")
+
+for index, (name, threshold_type) in enumerate(operations, start=1):
+    used_threshold, result = cv2.threshold(
+        gray, threshold_value, maximum_value, threshold_type
+    )
+    axes[index].imshow(result, cmap="gray")
+    axes[index].set_title(name)
+
+for axis in axes:
+    axis.axis("off")
+
+plt.tight_layout()
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76>Run the code and compare the five outputs. The input image and threshold stay the same; only the threshold type changes. That makes the difference between the operations much easier to see.</p>
+<h3>5.5 What happens when we change the threshold?</h3>
+<p data-astro-cid-5cfq7q76>Try 80, 127 and 180 with <code>THRESH_BINARY</code>. A lower threshold turns more pixels white. A higher threshold makes it harder for a pixel to become white. There is no universally correct value: it depends on the image.</p>
+<pre><code>for value in [80, 127, 180]:
+    _, result = cv2.threshold(
+        gray, value, 255, cv2.THRESH_BINARY
+    )
+    plt.figure(figsize=(5, 3))
+    plt.imshow(result, cmap="gray")
+    plt.title(f"Global threshold = {value}")
+    plt.axis("off")
+    plt.show()</code></pre>
+</section>
+<section id="adaptive" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>6. Adaptive Thresholding</h2>
+<h3>6.1 Why do we need it?</h3>
+<p data-astro-cid-5cfq7q76>Now let us make the problem a little more realistic. Imagine a page photographed near a window. One side receives more light than the other. A single threshold may work well on the bright side but fail on the darker side.</p>
+<p data-astro-cid-5cfq7q76>Adaptive Thresholding addresses this by calculating a threshold from a small neighbourhood around each pixel. In other words, the threshold can change from one part of the image to another.</p>
+<figure class="notebook-results"><img src="/images/blogs/image-thresholding-adaptive.svg" alt="Diagram showing local neighbourhoods used by adaptive mean and Gaussian thresholding" loading="lazy" width="1400" height="760"><figcaption>Figure 4. Adaptive methods estimate a local threshold instead of applying one value to the entire image.</figcaption></figure>
+<h3>6.2 Adaptive Mean</h3>
+<p>For each pixel, OpenCV calculates the average intensity in its local neighbourhood and subtracts the constant C. This gives the local threshold.</p>
+<p><strong>Local threshold = local mean − C</strong></p>
+<h3>6.3 Adaptive Gaussian</h3>
+<p>This method also uses the local neighbourhood, but nearby pixels receive different weights. Pixels closer to the centre have more influence, following a Gaussian weighting pattern.</p>
+<p><strong>Local threshold = weighted local mean − C</strong></p>
+<h3>6.4 OpenCV implementation</h3>
+<pre><code>import cv2
+import matplotlib.pyplot as plt
+
+gray = cv2.imread("document_uneven.png", cv2.IMREAD_GRAYSCALE)
+
+if gray is None:
+    raise FileNotFoundError("Run the sample-image setup code first.")
+
+# A global result gives us a useful comparison
+_, global_result = cv2.threshold(
+    gray, 127, 255, cv2.THRESH_BINARY
+)
+
+# Adaptive Mean
+mean_result = cv2.adaptiveThreshold(
+    gray,
+    255,
+    cv2.ADAPTIVE_THRESH_MEAN_C,
+    cv2.THRESH_BINARY,
+    31,
+    10
+)
+
+# Adaptive Gaussian
+gaussian_result = cv2.adaptiveThreshold(
+    gray,
+    255,
+    cv2.ADAPTIVE_THRESH_GAUSSIAN_C,
+    cv2.THRESH_BINARY,
+    31,
+    10
+)
+
+fig, axes = plt.subplots(1, 4, figsize=(16, 4))
+images = [
+    ("Uneven-light image", gray),
+    ("Global threshold", global_result),
+    ("Adaptive Mean", mean_result),
+    ("Adaptive Gaussian", gaussian_result)
+]
+
+for axis, (title, result) in zip(axes, images):
+    axis.imshow(result, cmap="gray")
+    axis.set_title(title)
+    axis.axis("off")
+
+plt.tight_layout()
+plt.show()</code></pre>
+<h3>6.5 Understanding blockSize and C</h3>
+<table><thead><tr><th>Parameter</th><th>What it controls</th></tr></thead><tbody><tr><td><code>blockSize</code></td><td>Size of the local neighbourhood; it must be an odd integer greater than 1.</td></tr><tr><td><code>C</code></td><td>A constant subtracted from the local mean or weighted mean.</td></tr><tr><td><code>maxValue</code></td><td>Output value assigned to pixels classified as white.</td></tr></tbody></table>
+<p data-astro-cid-5cfq7q76>Try block sizes 11, 21 and 31. Then change C from 2 to 10. Observe the output after each change. A larger neighbourhood is not automatically better; choose values by looking at the image and the result.</p>
+<div class="callout"><strong>A small but important point</strong><p>OpenCV’s <code>adaptiveThreshold()</code> works on an 8-bit, single-channel grayscale image. Its thresholding type is normally <code>THRESH_BINARY</code> or <code>THRESH_BINARY_INV</code>; it does not offer the five global threshold modes here.</p></div>
+</section>
+<section id="otsu" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>7. Otsu’s Thresholding</h2>
+<h3>7.1 Let the image help choose the threshold</h3>
+<p data-astro-cid-5cfq7q76>With global thresholding, we choose the threshold ourselves. But what if we are not sure which value to use? Otsu’s method can estimate a threshold automatically from the grayscale image histogram.</p>
+<p data-astro-cid-5cfq7q76>A histogram shows how many pixels have each intensity value. In a simple image with a dark background and bright objects, the histogram may show two broad groups. Otsu’s method searches for a threshold that separates the two classes by maximising their between-class variance.</p>
+<figure class="notebook-results"><img src="/images/blogs/image-thresholding-otsu.svg" alt="Conceptual bimodal histogram with an automatically selected Otsu threshold" loading="lazy" width="1400" height="760"><figcaption>Figure 5. Otsu’s method looks for a useful dividing point between two intensity groups. This is a conceptual histogram, not the measured histogram from the sample image.</figcaption></figure>
+<h3>7.2 The mathematical idea</h3>
+<p data-astro-cid-5cfq7q76>Otsu’s method divides pixels into two classes: a background class and a foreground class. It evaluates candidate thresholds and selects the one that maximises the between-class variance:</p>
+<p><strong>σ²<sub>B</sub>(T) = ω₀(T) ω₁(T) [μ₀(T) − μ₁(T)]²</strong></p>
+<p data-astro-cid-5cfq7q76>Here, ω₀ and ω₁ are the proportions of pixels in the two classes, while μ₀ and μ₁ are their mean intensities. You do not need to calculate these values by hand for this OpenCV experiment. The main idea is that a good threshold separates the two intensity groups clearly.</p>
+<h3>7.3 OpenCV implementation</h3>
+<pre><code>import cv2
+import matplotlib.pyplot as plt
+
+gray = cv2.imread("objects.png", cv2.IMREAD_GRAYSCALE)
+
+if gray is None:
+    raise FileNotFoundError("Run the sample-image setup code first.")
+
+# Otsu selects the threshold automatically
+otsu_value, otsu_result = cv2.threshold(
+    gray,
+    0,
+    255,
+    cv2.THRESH_BINARY + cv2.THRESH_OTSU
+)
+
+print("Otsu threshold selected:", otsu_value)
+
+fig, axes = plt.subplots(1, 3, figsize=(14, 4))
+
+axes[0].imshow(gray, cmap="gray")
+axes[0].set_title("Original grayscale image")
+
+axes[1].hist(gray.ravel(), bins=256, range=(0, 256))
+axes[1].set_title("Grayscale histogram")
+axes[1].set_xlabel("Pixel intensity")
+axes[1].set_ylabel("Number of pixels")
+
+axes[2].imshow(otsu_result, cmap="gray")
+axes[2].set_title(f"Otsu result (T = {otsu_value:.0f})")
+
+for axis in axes:
+    if axis is not axes[1]:
+        axis.axis("off")
+
+plt.tight_layout()
+plt.show()</code></pre>
+<p data-astro-cid-5cfq7q76>Notice that we pass 0 as the threshold argument and add <code>cv2.THRESH_OTSU</code> to the threshold type. OpenCV calculates the threshold and returns it in <code>otsu_value</code>. The maximum output value is still 255.</p>
+<h3>7.4 When does Otsu work well?</h3>
+<p data-astro-cid-5cfq7q76>Otsu is a useful starting point when the foreground and background have reasonably distinct intensity distributions, often producing a histogram with two noticeable groups. It is not guaranteed to work well for every image. If the image has strong shadows or overlapping intensity values, a single automatically selected threshold may still give a poor result.</p>
+</section>
+<section id="comparison" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>8. Which method should we choose?</h2>
+<p data-astro-cid-5cfq7q76>Here is a practical way to remember the difference. Global uses one value for the whole image. Adaptive works with local neighbourhoods. Otsu automatically chooses one global value from the image histogram.</p>
+<table><thead><tr><th>Feature</th><th>Global</th><th>Adaptive</th><th>Otsu</th></tr></thead><tbody>
+<tr><td>Threshold selection</td><td>Manual</td><td>Calculated locally</td><td>Calculated automatically</td></tr>
+<tr><td>Threshold count</td><td>One</td><td>Changes across image</td><td>One</td></tr>
+<tr><td>Uneven illumination</td><td>Often struggles</td><td>Often handles it better</td><td>Does not correct it by itself</td></tr>
+<tr><td>Good starting point</td><td>Uniform lighting, clear contrast</td><td>Shadows or gradual lighting changes</td><td>Two reasonably distinct intensity groups</td></tr>
+<tr><td>OpenCV function</td><td><code>cv2.threshold()</code></td><td><code>cv2.adaptiveThreshold()</code></td><td><code>cv2.threshold()</code> + OTSU flag</td></tr>
+</tbody></table>
+<p data-astro-cid-5cfq7q76>For documents, try adaptive thresholding if lighting varies across the page. For an object against a fairly uniform background, try global or Otsu thresholding. For any new image, inspect the grayscale image and histogram before deciding.</p>
+</section>
+<section id="applications" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>9. Where is thresholding used?</h2>
+<ul>
+<li><strong>Document processing:</strong> separating printed or handwritten text from paper before OCR.</li>
+<li><strong>Object counting:</strong> isolating coins, components or particles when the background is sufficiently different.</li>
+<li><strong>Medical and microscopy images:</strong> assisting with preliminary separation of cells or structures. The result needs domain validation and may require more advanced segmentation.</li>
+<li><strong>Industrial inspection:</strong> highlighting some scratches, holes or surface defects when their intensity differs from the material around them.</li>
+<li><strong>Computer vision pre-processing:</strong> creating a simpler mask for later operations such as contour detection and morphology.</li>
+</ul>
+<p data-astro-cid-5cfq7q76>Thresholding is useful, but it is not object understanding. It only applies an intensity-based rule. If an object and its background have similar pixel values, or if the scene is very noisy, thresholding alone may not be enough.</p>
+</section>
+<section id="mistakes" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>10. Common beginner mistakes</h2>
+<ul>
+<li>Passing a three-channel colour image to a thresholding operation that expects a single-channel grayscale image.</li>
+<li>Assuming that all five global threshold types produce only black and white pixels.</li>
+<li>Using an even number for adaptive <code>blockSize</code>; OpenCV requires an odd value greater than 1.</li>
+<li>Expecting Otsu to fix shadows. It selects a global threshold; it does not perform local illumination correction.</li>
+<li>Forgetting to check whether <code>cv2.imread()</code> successfully loaded the image.</li>
+<li>Choosing a method based on its name instead of inspecting the input image and the output.</li>
+</ul>
+</section>
+<section id="practice" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>11. Try these small experiments</h2>
+<p data-astro-cid-5cfq7q76>You will understand thresholding much better if you change one parameter at a time and observe what happens.</p>
+<ol>
+<li>Apply all five global threshold types to <code>document_uniform.png</code>. Write one sentence describing how each output differs.</li>
+<li>Try global thresholding on <code>document_uneven.png</code>. What happens to the darker side of the background?</li>
+<li>Apply Adaptive Mean and Adaptive Gaussian to the uneven-light image. Compare block sizes 11, 21 and 31.</li>
+<li>Change C from 2 to 10. Which output gives clearer text in your experiment?</li>
+<li>Apply Otsu to <code>objects.png</code>. Record the threshold value printed by OpenCV and inspect the histogram.</li>
+<li>Take a photograph of a page under ordinary room lighting and repeat the experiments. Does the best method change?</li>
+</ol>
+<div class="callout"><strong>Keep a simple experiment record</strong><p>For each run, note the input image, method, parameter values, output and one observation. This is a good habit in image processing: record what you tried and what the image actually showed.</p></div>
+</section>
+<section id="takeaways" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>12. Final thoughts</h2>
+<p data-astro-cid-5cfq7q76>Thresholding is a small operation, but it teaches an important lesson: the result depends on the image and on the rule we choose. A single global threshold is simple and fast. Adaptive thresholding is useful when brightness changes across the image. Otsu’s method removes the need to guess one global threshold when the intensity distribution can be separated reasonably well.</p>
+<p data-astro-cid-5cfq7q76>Start with a simple image, display every result and change one parameter at a time. Once you are comfortable with these methods, you will be ready to explore contour detection, morphological operations and more advanced image segmentation techniques.</p>
+<p data-astro-cid-5cfq7q76>That is the best way to learn image processing: not just by reading the function names, but by looking closely at what each operation does to an image.</p>
+</section>
+</article>
+<aside class="sidebar" data-astro-cid-5cfq7q76>
+<div class="side-card toc" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>On this page</h2><ol data-astro-cid-5cfq7q76>
+<li><a href="#start">What we will learn</a></li><li><a href="#pixel-basics">Pixels and grayscale</a></li><li><a href="#threshold-rule">Threshold rule</a></li><li><a href="#setup">Sample images</a></li><li><a href="#global">Global Thresholding</a></li><li><a href="#adaptive">Adaptive Thresholding</a></li><li><a href="#otsu">Otsu’s Thresholding</a></li><li><a href="#comparison">Method comparison</a></li><li><a href="#applications">Applications</a></li><li><a href="#mistakes">Common mistakes</a></li><li><a href="#practice">Practice exercises</a></li><li><a href="#takeaways">Final thoughts</a></li></ol></div>
+<div class="side-card" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>Key takeaways</h2><ul class="takeaways"><li>Global thresholding applies one value to the whole image.</li><li>OpenCV provides five basic global threshold types.</li><li>Adaptive thresholding calculates local thresholds.</li><li>Otsu automatically chooses a global threshold from the histogram.</li><li>Always inspect the input image and the output.</li></ul></div>
+<div class="side-card" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>Continue learning</h2><a href="/learning/">Learning resources →</a><a href="/research/">Research interests →</a><a href="/insights/">More articles →</a></div>
+</aside>
+</div>
+</div>
+<section class="article-essentials" data-astro-cid-5cfq7q76>
+<div class="essentials-author" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Prepared by: Dr. Michael Mahesh K.</strong><span data-astro-cid-5cfq7q76>Professor – Department of Electronics and Communication Engineering</span><span data-astro-cid-5cfq7q76>Saveetha Engineering College, Chennai.</span><a href="https://michaelmahesh.github.io/about/">Academic profile and research interests →</a></div>
+<nav class="essentials-share" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Share this article</strong><a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fimage-thresholding-opencv-basics%2F" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fimage-thresholding-opencv-basics%2F" target="_blank" rel="noopener noreferrer">X</a><a href="https://api.whatsapp.com/send?text=Image%20Thresholding%20with%20OpenCV%20https%3A%2F%2Fmichaelmahesh.github.io%2Finsights%2Fimage-thresholding-opencv-basics%2F" target="_blank" rel="noopener noreferrer">WhatsApp</a></nav>
+<aside class="essentials-editorial" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>LEARNING NOTE</strong><p data-astro-cid-5cfq7q76>This is a beginner-level educational tutorial. The sample images are generated with OpenCV so the experiments can be repeated without downloading a dataset. The diagrams are conceptual illustrations; run the code to see the actual outputs for your generated images. Results depend on the image and parameter choices.</p></aside>
+</section>
+</main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="container footer-container" data-astro-cid-jo6i4kqk><div class="footer-left" data-astro-cid-jo6i4kqk><span data-astro-cid-jo6i4kqk>© 2026 · All rights reserved.</span></div><div class="footer-verse" data-astro-cid-jo6i4kqk><p class="verse-english" data-astro-cid-jo6i4kqk>“Commit to the LORD whatever you do, and he will establish your plans.”</p><span class="verse-reference" data-astro-cid-jo6i4kqk>PROVERBS 16:3</span></div><div class="footer-right" data-astro-cid-jo6i4kqk><span class="footer-label" data-astro-cid-jo6i4kqk>CONNECT</span><div class="footer-socials" data-astro-cid-jo6i4kqk><a href="https://www.linkedin.com/in/michaelmahesh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2zM4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" data-astro-cid-jo6i4kqk></path></svg></a><a href="https://github.com/michaelmahesh" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-1.5a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-6.9 0C5.5 1.1 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22" data-astro-cid-jo6i4kqk></path></svg></a><a href="mailto:michaelmaheshk@gmail.com" aria-label="Email" title="Email" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><rect x="3" y="5" width="18" height="14" rx="2" data-astro-cid-jo6i4kqk></rect><path d="m3 7 9 6 9-6" data-astro-cid-jo6i4kqk></path></svg></a></div><a class="back-to-top" href="#top" data-astro-cid-jo6i4kqk>Back to top ↑</a></div></div></footer><style>
+.callout{background:#f0fdfa;border-left:4px solid #0f766e;border-radius:0 10px 10px 0;padding:16px 18px;margin:18px 0}
+.callout strong{color:#0f766e}.callout p{margin:7px 0 0}
+.prose pre{overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:17px;border-radius:10px;text-align:left;font-size:12px;line-height:1.65}
+.prose pre code{color:inherit;white-space:pre}
+.prose code{background:#f1f5f9;border-radius:4px;padding:2px 5px;font-size:.92em}
+.prose pre code{background:transparent;padding:0}
+.prose table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;font-size:13px}
+.prose th,.prose td{border:1px solid #e2e8f0;padding:9px 10px;text-align:left;vertical-align:top}
+.prose th{background:#f8fafc;color:#172554}
+.notebook-results{margin:28px 0 34px;padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.notebook-results img{display:block;width:100%;height:auto;border-radius:8px}
+.notebook-results figcaption{padding:10px 4px 2px;color:#64748b;font-size:13px;line-height:1.55}
+@media (max-width:600px){.prose pre{font-size:11px}}
+</style></body></html>
