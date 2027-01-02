@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A practical look at the SEC CIA to CAMU Converter, an independently developed utility for Moodle rubric matching, mark conversion and validation.">
+<meta name="theme-color" content="#ffffff">
+<title>SEC CIA → CAMU Converter: Simplifying a Repetitive Academic Workflow | Dr. Michael Mahesh K.</title>
+<link rel="canonical" href="https://michaelmahesh.github.io/insights/sec-cia-camu-converter/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="sitemap" href="/sitemap.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dr. Michael Mahesh K.">
+<meta property="og:title" content="SEC CIA → CAMU Converter: Simplifying a Repetitive Academic Workflow">
+<meta property="og:description" content="A faculty-support utility to prepare, match and validate CIA marks from Moodle rubric exports for the CAMU Excel format.">
+<meta property="og:url" content="https://michaelmahesh.github.io/insights/sec-cia-camu-converter/">
+<meta property="og:image" content="https://michaelmahesh.github.io/images/blogs/sec-cia-camu-workflow.svg">
+<meta property="og:image:alt" content="Workflow from Moodle rubric export through matching and validation to a CAMU workbook">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SEC CIA → CAMU Converter">
+<meta name="twitter:description" content="An independent faculty-support utility for preparing and checking CIA marks for CAMU.">
+<meta name="twitter:image" content="https://michaelmahesh.github.io/images/blogs/sec-cia-camu-workflow.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"SEC CIA → CAMU Converter: Simplifying a Repetitive Academic Workflow","description":"An independently developed faculty-support utility for matching Moodle rubric exports, applying configured CIA mark-conversion rules and preparing a CAMU workbook with a matching report.","image":"https://michaelmahesh.github.io/images/blogs/sec-cia-camu-workflow.svg","datePublished":"2027-01-02","dateModified":"2027-01-02","author":{"@type":"Person","name":"Dr. Michael Mahesh K.","jobTitle":"Professor","affiliation":{"@type":"CollegeOrUniversity","name":"Saveetha Engineering College"},"url":"https://michaelmahesh.github.io/about/"},"mainEntityOfPage":"https://michaelmahesh.github.io/insights/sec-cia-camu-converter/","keywords":"Academic Automation, Moodle, CAMU, CIA, Python, Streamlit, Excel Automation"}</script>
+<link rel="stylesheet" href="/_astro/Footer.BQxDa0-s.css">
+<link rel="stylesheet" href="/_astro/fishfresh-ai-jepa-marine-fish-quality.CzxCleHw.css">
+</head><body><header class="site-header" data-astro-cid-nen7h5rs><div class="container nav" data-astro-cid-nen7h5rs>
+<a class="brand" href="/" aria-label="Dr. Michael Mahesh home" data-astro-cid-nen7h5rs><img class="profile-photo" src="/images/profile.png" alt="Dr. Michael Mahesh K." width="48" height="48" data-astro-cid-nen7h5rs><span class="brand-content" data-astro-cid-nen7h5rs><span class="brand-name" data-astro-cid-nen7h5rs>Dr. Michael Mahesh K.</span><span class="brand-subtitle" data-astro-cid-nen7h5rs>PROFESSOR <i data-astro-cid-nen7h5rs></i> RESEARCHER <i data-astro-cid-nen7h5rs></i> INNOVATOR</span></span></a>
+<nav class="main-nav" aria-label="Main navigation" data-astro-cid-nen7h5rs><a class="nav-link" href="/" data-astro-cid-nen7h5rs>Home</a><a class="nav-link" href="/research/" data-astro-cid-nen7h5rs>Research</a><a class="nav-link" href="/publications/" data-astro-cid-nen7h5rs>Publications</a><details class="nav-dropdown" data-astro-cid-nen7h5rs><summary data-astro-cid-nen7h5rs>Innovation<svg viewBox="0 0 20 20" aria-hidden="true" data-astro-cid-nen7h5rs><path d="m5 7 5 5 5-5" data-astro-cid-nen7h5rs></path></svg></summary><div class="dropdown-menu" data-astro-cid-nen7h5rs><a href="/projects/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>01</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Projects</strong><small data-astro-cid-nen7h5rs>Research &amp; technology projects</small></span></a><a href="/startups/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>02</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Startup Lab</strong><small data-astro-cid-nen7h5rs>Early product ideas and initiatives</small></span></a><a href="/technologies/" data-astro-cid-nen7h5rs><span class="dropdown-icon" data-astro-cid-nen7h5rs>03</span><span data-astro-cid-nen7h5rs><strong data-astro-cid-nen7h5rs>Professor Michael Technologies</strong><small data-astro-cid-nen7h5rs>AI, SaaS and intelligent products</small></span></a></div></details><a class="nav-link" href="/learning/" data-astro-cid-nen7h5rs>Learning</a><a class="nav-link" href="/insights/" data-astro-cid-nen7h5rs>Insights</a><a class="nav-link" href="/about/" data-astro-cid-nen7h5rs>About</a></nav>
+<a class="contact-link" href="/contact/" data-astro-cid-nen7h5rs>Let's Connect<span aria-hidden="true" data-astro-cid-nen7h5rs>→</span></a>
+</div></header>
+<main class="article-page" id="top" data-astro-cid-5cfq7q76>
+<div class="article-shell" data-astro-cid-5cfq7q76>
+<nav class="breadcrumbs" aria-label="Breadcrumb" data-astro-cid-5cfq7q76><a href="/">Home</a><span>/</span><a href="/insights/">Insights</a><span>/</span><span aria-current="page">SEC CIA → CAMU Converter</span></nav>
+<header class="article-header" data-astro-cid-5cfq7q76>
+<span class="eyebrow" data-astro-cid-5cfq7q76>ACADEMIC AUTOMATION · PYTHON · STREAMLIT</span>
+<h1 data-astro-cid-5cfq7q76>SEC CIA → CAMU Converter: Simplifying a Repetitive Academic Workflow</h1>
+<p class="dek" data-astro-cid-5cfq7q76>Preparing CIA marks for CAMU upload involves more than transferring numbers between spreadsheets. Student matching, question-wise conversion, absent-student identification and validation all need attention. I wanted to see whether a small Python-based utility could make this routine work a little easier, while keeping faculty review at the centre of the process.</p>
+<div class="byline" data-astro-cid-5cfq7q76><div class="author" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Dr. Michael Mahesh K.</strong><span data-astro-cid-5cfq7q76>Professor – Department of Electronics and Communication Engineering</span><span data-astro-cid-5cfq7q76>Saveetha Engineering College, Chennai</span></div><div class="article-meta" data-astro-cid-5cfq7q76><span data-astro-cid-5cfq7q76>2 January 2027</span><span data-astro-cid-5cfq7q76>6–8 min read</span></div></div>
+<ul class="tag-list" aria-label="Article tags" data-astro-cid-5cfq7q76><li data-astro-cid-5cfq7q76>Academic Automation</li><li data-astro-cid-5cfq7q76>Python</li><li data-astro-cid-5cfq7q76>Streamlit</li><li data-astro-cid-5cfq7q76>Excel</li><li data-astro-cid-5cfq7q76>Faculty Workflow</li></ul>
+</header>
+<figure class="hero-figure" data-astro-cid-5cfq7q76><img src="/images/blogs/sec-cia-camu-workflow.svg" alt="Moodle rubric export flows through student matching, mark conversion and validation to a CAMU workbook and matching report" fetchpriority="high" width="1600" height="900" data-astro-cid-5cfq7q76><figcaption data-astro-cid-5cfq7q76>Figure 1. The converter's basic workflow: Moodle rubric export, register-number matching, configured mark conversion, validation and CAMU output.</figcaption></figure>
+<div class="article-layout" data-astro-cid-5cfq7q76>
+<article class="prose" data-astro-cid-5cfq7q76>
+<section id="why" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>1. A familiar academic task</h2>
+<p data-astro-cid-5cfq7q76>When we prepare CIA marks, the work often starts with an assessment export and an Excel template. We need to match students, transfer question-wise scores, calculate totals and check that the final workbook follows the required format. If something does not match, we go back and inspect the records again.</p>
+<p data-astro-cid-5cfq7q76>None of these steps is unusual. The challenge is that they are repeated, and small manual errors can create extra checking. I wanted to automate the repetitive parts without taking the final decision away from the faculty member.</p>
+<div class="callout"><strong>The idea</strong><p>Use a small Python application to handle repeatable matching, conversion and validation steps, then let the faculty member review the result before using it.</p></div>
+</section>
+<section id="workflow" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>2. From Moodle rubric export to CAMU workbook</h2>
+<p data-astro-cid-5cfq7q76>The application accepts two workbooks: the CAMU template and the Moodle rubric marks export. It reads the relevant columns, identifies student records and uses register numbers as the primary matching key. It then applies the configured conversion rules and prepares a converted workbook together with a matching report.</p>
+<p data-astro-cid-5cfq7q76>The workflow is intentionally straightforward. The matching report is there so that users can review what was matched and what needs attention, rather than treating the converted file as something that should be accepted without checking.</p>
+</section>
+<section id="conversion" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>3. Question-wise conversion</h2>
+<p data-astro-cid-5cfq7q76>The current version follows the configured CIA conversion rules:</p>
+<ul><li><strong>Part A (Q1–Q5):</strong> the Moodle Question Grade is distributed using the approved fixed lookup table.</li><li><strong>Part B (Q6–Q8):</strong> each rubric score is multiplied by two and written to its corresponding CAMU question field.</li><li><strong>Part C (Q9–Q11):</strong> each rubric score is multiplied by two and written to the corresponding <code>.1</code> CAMU field; the paired <code>.2</code> field is left blank.</li><li><strong>Total marks:</strong> the CAMU total is calculated from the converted question marks.</li></ul>
+<p data-astro-cid-5cfq7q76>The original Moodle Final grade is used to verify the unscaled source components. It is not copied directly into the CAMU total field.</p>
+</section>
+<section id="absent" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>4. Handling students who have not submitted</h2>
+<p data-astro-cid-5cfq7q76>One practical detail needed special attention: a student with no Moodle submission should not be treated as a student with invalid marks. The converter now recognises the Moodle status indicating that nothing has been submitted and handles that record separately.</p>
+<table><thead><tr><th>Moodle status</th><th>CAMU IsAbs</th><th>Marks and total</th></tr></thead><tbody><tr><td>Submitted with valid marks</td><td><code>N</code></td><td>Converted values</td></tr><tr><td>Nothing has been submitted</td><td><code>Y</code></td><td>Left blank</td></tr><tr><td>Submitted with invalid marks</td><td><code>N</code></td><td>Conversion is blocked for review</td></tr></tbody></table>
+<p data-astro-cid-5cfq7q76>For absent records, the tool leaves the mark and total cells blank. It does not invent a pass/fail result or change the ineligibility field. This keeps the output aligned with the information available in the source files.</p>
+</section>
+<section id="validation" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>5. Validation is part of the workflow</h2>
+<p data-astro-cid-5cfq7q76>Automation should not mean accepting every output without review. The application checks register-number matching, missing or invalid marks, name differences and source-total discrepancies. When submitted marks are invalid or a blocking validation issue is found, conversion is stopped so that the issue can be checked.</p>
+<figure class="notebook-results"><img src="/images/blogs/sec-cia-camu-validation.svg" alt="Four validation checkpoints: match register numbers, confirm submission status, validate marks and verify the CAMU workbook" loading="lazy" width="1400" height="700"><figcaption>Figure 2. Four useful checkpoints before using the generated workbook.</figcaption></figure>
+<p data-astro-cid-5cfq7q76>A successful validation means the checks implemented by the application have passed. It does not replace a final inspection of the downloaded workbook or the institution's official marks-submission process.</p>
+</section>
+<section id="try" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>6. Try the application</h2>
+<p data-astro-cid-5cfq7q76>The converter is available online for faculty members who are authorised to work with the relevant assessment files.</p>
+<p><a class="button" href="https://sec-cia-camu-converter.streamlit.app" target="_blank" rel="noopener noreferrer">Open SEC CIA → CAMU Converter ↗</a></p>
+<p data-astro-cid-5cfq7q76>The basic workflow is:</p><ol><li>Open the application.</li><li>Upload the CAMU Excel template.</li><li>Upload the Moodle rubric marks export.</li><li>Review student matching and validation results.</li><li>Generate and download the converted workbook and matching report.</li><li>Inspect the output before any actual marks submission.</li></ol>
+</section>
+<section id="feedback" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>7. Your feedback will help improve it</h2>
+<p data-astro-cid-5cfq7q76>I would be glad if fellow faculty members could try the application and share practical feedback. Is the workflow easy to follow? Does the generated workbook match the expected CAMU format? Are the student matching and absent-student checks clear? Please also let me know if you notice an error, an unclear message or a useful improvement.</p>
+<p data-astro-cid-5cfq7q76>When sharing feedback, please do not include student names, register numbers, marks or screenshots containing identifiable student information. A description of the issue is usually enough.</p>
+</section>
+<section id="important" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>8. An important clarification</h2>
+<div class="callout"><strong>Independent faculty-support utility — not an official college application.</strong><p>This is an independently developed utility intended to simplify a repetitive academic task. It is not an official Saveetha Engineering College application, and it is not an officially approved or endorsed CAMU integration. It is shared for exploration, testing and feedback only. Please continue to follow institutional instructions and approved procedures for marks submission.</p></div>
+<p data-astro-cid-5cfq7q76>Please use only files you are authorised to process. Before uploading real student information to any hosted service, ensure that its use is permitted under the applicable institutional data-handling requirements. The generated workbook must be checked by the responsible faculty member before use.</p>
+</section>
+<section id="closing" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>9. A small step towards a simpler workflow</h2>
+<p data-astro-cid-5cfq7q76>Not every useful technology project needs to begin with a large platform or a complex model. Sometimes, a small improvement to a task we repeat every week can make a meaningful difference. This project is one attempt to apply Python, Excel automation and validation to an everyday academic workflow.</p>
+<p data-astro-cid-5cfq7q76>Thank you for taking a look. I welcome your suggestions and constructive feedback.</p>
+<p data-astro-cid-5cfq7q76><strong>Dr. Michael Mahesh K.</strong><br>Professor<br>Saveetha Engineering College, Chennai</p>
+</section>
+</article>
+</div>
+</div>
+</main><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="container footer-container" data-astro-cid-jo6i4kqk><div class="footer-left" data-astro-cid-jo6i4kqk><span data-astro-cid-jo6i4kqk>© 2026 · All rights reserved.</span></div><div class="footer-verse" data-astro-cid-jo6i4kqk><p class="verse-english" data-astro-cid-jo6i4kqk>“Commit to the LORD whatever you do, and he will establish your plans.”</p><span class="verse-reference" data-astro-cid-jo6i4kqk>PROVERBS 16:3</span></div><div class="footer-right" data-astro-cid-jo6i4kqk><span class="footer-label" data-astro-cid-jo6i4kqk>CONNECT</span><div class="footer-socials" data-astro-cid-jo6i4kqk><a href="https://www.linkedin.com/in/michaelmahesh/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6ZM2 9h4v12H2zM4 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" data-astro-cid-jo6i4kqk></path></svg></a><a href="https://github.com/michaelmahesh" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.2-1.5 6.2-1.5a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6s-1.2-.4-3.8 1.4a13.2 13.2 0 0 0-6.9 0C5.5 1.1 4.3 1.5 4.3 1.5a4.8 4.8 0 0 0-.1 3.6 5.2 5.2 0 0 0-1.4 3.6c0 5.2 3.2 6.4 6.2 6.7a3.4 3.4 0 0 0-.9 2.7V22" data-astro-cid-jo6i4kqk></path></svg></a><a href="mailto:michaelmaheshk@gmail.com" aria-label="Email" title="Email" data-astro-cid-jo6i4kqk><svg viewBox="0 0 24 24" aria-hidden="true" data-astro-cid-jo6i4kqk><rect x="3" y="5" width="18" height="14" rx="2" data-astro-cid-jo6i4kqk></rect><path d="m3 7 9 6 9-6" data-astro-cid-jo6i4kqk></path></svg></a></div><a class="back-to-top" href="#top" data-astro-cid-jo6i4kqk>Back to top ↑</a></div></div></footer><style>
+.callout{background:#f0fdfa;border-left:4px solid #0f766e;border-radius:0 10px 10px 0;padding:16px 18px;margin:18px 0}
+.callout strong{color:#0f766e}.callout p{margin:7px 0 0}
+.prose pre{overflow-x:auto;background:#0f172a;color:#e2e8f0;padding:17px;border-radius:10px;text-align:left;font-size:12px;line-height:1.65}
+.prose pre code{color:inherit;white-space:pre}
+.prose code{background:#f1f5f9;border-radius:4px;padding:2px 5px;font-size:.92em}
+.prose pre code{background:transparent;padding:0}
+.prose table{display:block;width:100%;overflow-x:auto;border-collapse:collapse;font-size:13px}
+.prose th,.prose td{border:1px solid #e2e8f0;padding:9px 10px;text-align:left;vertical-align:top}
+.prose th{background:#f8fafc;color:#172554}
+.notebook-results{margin:28px 0 34px;padding:12px;border:1px solid #e2e8f0;border-radius:14px;background:#fff}
+.notebook-results img{display:block;width:100%;height:auto;border-radius:8px}
+.notebook-results figcaption{padding:10px 4px 2px;color:#64748b;font-size:13px;line-height:1.55}
+@media (max-width:600px){.prose pre{font-size:11px}}
+</style></body></html>
