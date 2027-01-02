@@ -67,15 +67,10 @@
 <p data-astro-cid-5cfq7q76>The Moodle <code>Question grade</code> is on a 0–5 scale. It is doubled to obtain a converted grade from 0 to 10, then distributed across five CAMU questions, each carrying a maximum of 2 marks. The distribution follows a fixed lookup table rather than an arbitrary proportional split.</p>
 <table><thead><tr><th>Moodle grade</th><th>Converted grade</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th></tr></thead><tbody>
 <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>0.5</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
 <tr><td>1</td><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>1.5</td><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
 <tr><td>2</td><td>4</td><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
-<tr><td>2.5</td><td>5</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
 <tr><td>3</td><td>6</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-<tr><td>3.5</td><td>7</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
 <tr><td>4</td><td>8</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td></tr>
-<tr><td>4.5</td><td>9</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
 <tr><td>5</td><td>10</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
 </tbody></table>
 <p data-astro-cid-5cfq7q76>For example, a Moodle Question Grade of 4 becomes 8 after scaling and is distributed as <code>[2, 2, 2, 1, 1]</code>. The five CAMU question values add up to 8, and no individual question exceeds its 2-mark limit.</p>
