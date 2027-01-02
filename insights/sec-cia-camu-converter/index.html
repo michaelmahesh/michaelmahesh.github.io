@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A practical look at the SEC CIA to CAMU Converter, an independently developed utility for Moodle rubric matching, mark conversion and validation.">
+<meta name="description" content="A technical overview of an independently developed Python and Streamlit utility for matching Moodle CIA rubric exports, applying question-wise CAMU conversion rules and validating assessment workbooks.">
 <meta name="theme-color" content="#ffffff">
 <title>SEC CIA → CAMU Converter: Simplifying a Repetitive Academic Workflow | Dr. Michael Mahesh K.</title>
 <link rel="canonical" href="https://michaelmahesh.github.io/insights/sec-cia-camu-converter/">
@@ -34,53 +34,108 @@
 <header class="article-header" data-astro-cid-5cfq7q76>
 <span class="eyebrow" data-astro-cid-5cfq7q76>ACADEMIC AUTOMATION · PYTHON · STREAMLIT</span>
 <h1 data-astro-cid-5cfq7q76>SEC CIA → CAMU Converter: Simplifying a Repetitive Academic Workflow</h1>
-<p class="dek" data-astro-cid-5cfq7q76>Preparing CIA marks for CAMU upload involves more than transferring numbers between spreadsheets. Student matching, question-wise conversion, absent-student identification and validation all need attention. I wanted to see whether a small Python-based utility could make this routine work a little easier, while keeping faculty review at the centre of the process.</p>
+<p class="dek" data-astro-cid-5cfq7q76>A detailed account of the design and validation of a Python and Streamlit utility for reconciling Moodle CIA rubric exports with the CAMU Excel format, with question-wise conversion and faculty review.</p>
 <div class="byline" data-astro-cid-5cfq7q76><div class="author" data-astro-cid-5cfq7q76><strong data-astro-cid-5cfq7q76>Dr. Michael Mahesh K.</strong><span data-astro-cid-5cfq7q76>Professor – Department of Electronics and Communication Engineering</span><span data-astro-cid-5cfq7q76>Saveetha Engineering College, Chennai</span></div><div class="article-meta" data-astro-cid-5cfq7q76><span data-astro-cid-5cfq7q76>2 January 2027</span><span data-astro-cid-5cfq7q76>6–8 min read</span></div></div>
 <ul class="tag-list" aria-label="Article tags" data-astro-cid-5cfq7q76><li data-astro-cid-5cfq7q76>Academic Automation</li><li data-astro-cid-5cfq7q76>Python</li><li data-astro-cid-5cfq7q76>Streamlit</li><li data-astro-cid-5cfq7q76>Excel</li><li data-astro-cid-5cfq7q76>Faculty Workflow</li></ul>
 </header>
 <figure class="hero-figure" data-astro-cid-5cfq7q76><img src="/images/blogs/sec-cia-camu-workflow.svg" alt="Moodle rubric export flows through student matching, mark conversion and validation to a CAMU workbook and matching report" fetchpriority="high" width="1600" height="900" data-astro-cid-5cfq7q76><figcaption data-astro-cid-5cfq7q76>Figure 1. The converter's basic workflow: Moodle rubric export, register-number matching, configured mark conversion, validation and CAMU output.</figcaption></figure>
 <div class="article-layout" data-astro-cid-5cfq7q76>
 <article class="prose" data-astro-cid-5cfq7q76>
-<section id="why" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>1. A familiar academic task</h2>
-<p data-astro-cid-5cfq7q76>When we prepare CIA marks, the work often starts with an assessment export and an Excel template. We need to match students, transfer question-wise scores, calculate totals and check that the final workbook follows the required format. If something does not match, we go back and inspect the records again.</p>
-<p data-astro-cid-5cfq7q76>None of these steps is unusual. The challenge is that they are repeated, and small manual errors can create extra checking. I wanted to automate the repetitive parts without taking the final decision away from the faculty member.</p>
-<div class="callout"><strong>The idea</strong><p>Use a small Python application to handle repeatable matching, conversion and validation steps, then let the faculty member review the result before using it.</p></div>
+<section id="why" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>1. The problem is not entering marks. It is maintaining consistency.</h2>
+<p data-astro-cid-5cfq7q76>Continuous Internal Assessment (CIA) work does not end when an assessment is evaluated. The marks may be available in a Moodle rubric export, while the institutional entry process expects them in a prescribed CAMU Excel template. Between those two files, several checks have to happen: identifying the same student in both workbooks, interpreting question-wise rubric scores, applying the required conversion, accounting for non-submissions and confirming that the output follows the target template.</p>
+<p data-astro-cid-5cfq7q76>These are straightforward operations when considered individually. They become time-consuming when repeated across a class, particularly when a mismatch requires the faculty member to move between files and verify a record manually. The purpose of this project is to reduce that repetitive handling—not to automate academic judgement or remove the faculty member from the approval process.</p>
+<div class="callout"><strong>Design principle</strong><p>Automate the deterministic work, make exceptions visible, and keep the final review with the responsible faculty member.</p></div>
 </section>
-<section id="workflow" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>2. From Moodle rubric export to CAMU workbook</h2>
-<p data-astro-cid-5cfq7q76>The application accepts two workbooks: the CAMU template and the Moodle rubric marks export. It reads the relevant columns, identifies student records and uses register numbers as the primary matching key. It then applies the configured conversion rules and prepares a converted workbook together with a matching report.</p>
-<p data-astro-cid-5cfq7q76>The workflow is intentionally straightforward. The matching report is there so that users can review what was matched and what needs attention, rather than treating the converted file as something that should be accepted without checking.</p>
+<section id="workflow" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>2. A two-workbook workflow with an auditable matching step</h2>
+<p data-astro-cid-5cfq7q76>The application takes two inputs: the Moodle rubric marks export and the CAMU student-result template. The Moodle workbook provides the assessment records and rubric information; the CAMU workbook provides the student rows and the destination columns that must be preserved.</p>
+<p data-astro-cid-5cfq7q76>Register number is used as the primary key for matching records across the two workbooks. This is more reliable than relying on a student's name alone, because names can contain differences in spacing, spelling or presentation. Name differences can still be useful review signals, but the register number drives the match.</p>
+<ol>
+<li><strong>Read the source and destination workbooks.</strong> Identify the relevant student, rubric and mark fields.</li>
+<li><strong>Match student records.</strong> Compare register numbers and identify matched and unmatched records.</li>
+<li><strong>Interpret submission status.</strong> Separate a genuine non-submission from a submitted record containing invalid marks.</li>
+<li><strong>Apply the configured CIA rules.</strong> Convert each assessment component into its corresponding CAMU question field.</li>
+<li><strong>Validate and prepare the output.</strong> Calculate totals, report exceptions and generate the converted workbook for faculty review.</li>
+</ol>
+<p data-astro-cid-5cfq7q76>The matching report is an important part of this workflow. It makes the reconciliation visible instead of silently assuming that every Moodle record has a corresponding CAMU row. Unmatched records need to be investigated; they should not be treated as successfully processed simply because a workbook was generated.</p>
 </section>
-<section id="conversion" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>3. Question-wise conversion</h2>
-<p data-astro-cid-5cfq7q76>The current version follows the configured CIA conversion rules:</p>
-<ul><li><strong>Part A (Q1–Q5):</strong> the Moodle Question Grade is distributed using the approved fixed lookup table.</li><li><strong>Part B (Q6–Q8):</strong> each rubric score is multiplied by two and written to its corresponding CAMU question field.</li><li><strong>Part C (Q9–Q11):</strong> each rubric score is multiplied by two and written to the corresponding <code>.1</code> CAMU field; the paired <code>.2</code> field is left blank.</li><li><strong>Total marks:</strong> the CAMU total is calculated from the converted question marks.</li></ul>
-<p data-astro-cid-5cfq7q76>The original Moodle Final grade is used to verify the unscaled source components. It is not copied directly into the CAMU total field.</p>
+<section id="conversion" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>3. The CIA conversion logic</h2>
+<p data-astro-cid-5cfq7q76>The converter implements the configured assessment structure, with a maximum of 100 marks across Parts A, B and C. The conversion is performed question-wise so that the generated CAMU fields retain the intended assessment breakdown.</p>
+<h3>Part A — Q1 to Q5 (maximum 10 marks)</h3>
+<p data-astro-cid-5cfq7q76>The Moodle <code>Question grade</code> is on a 0–5 scale. It is doubled to obtain a converted grade from 0 to 10, then distributed across five CAMU questions, each carrying a maximum of 2 marks. The distribution follows a fixed lookup table rather than an arbitrary proportional split.</p>
+<table><thead><tr><th>Moodle grade</th><th>Converted grade</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th><th>Q5</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>0.5</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1</td><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>1.5</td><td>3</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>4</td><td>2</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>2.5</td><td>5</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>3</td><td>6</td><td>2</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>3.5</td><td>7</td><td>2</td><td>2</td><td>1</td><td>1</td><td>1</td></tr>
+<tr><td>4</td><td>8</td><td>2</td><td>2</td><td>2</td><td>1</td><td>1</td></tr>
+<tr><td>4.5</td><td>9</td><td>2</td><td>2</td><td>2</td><td>2</td><td>1</td></tr>
+<tr><td>5</td><td>10</td><td>2</td><td>2</td><td>2</td><td>2</td><td>2</td></tr>
+</tbody></table>
+<p data-astro-cid-5cfq7q76>For example, a Moodle Question Grade of 4 becomes 8 after scaling and is distributed as <code>[2, 2, 2, 1, 1]</code>. The five CAMU question values add up to 8, and no individual question exceeds its 2-mark limit.</p>
+<h3>Part B — Q6 to Q8 (maximum 18 marks)</h3>
+<p data-astro-cid-5cfq7q76>Each Part B rubric score is expected to fall between 0 and 3. The score is multiplied by 2, producing a maximum of 6 marks for each question. Across Q6, Q7 and Q8, the maximum contribution is therefore 18 marks.</p>
+<h3>Part C — Q9 to Q11 (maximum 72 marks)</h3>
+<p data-astro-cid-5cfq7q76>Each Part C rubric score is expected to fall between 0 and 12. Multiplication by 2 produces a maximum of 24 marks per question. The converted values are written to CAMU fields Q9.1, Q10.1 and Q11.1. The corresponding Q9.2, Q10.2 and Q11.2 fields are left blank, as required by this mapping.</p>
+<table><thead><tr><th>Component</th><th>Source scale</th><th>Conversion</th><th>CAMU maximum</th></tr></thead><tbody>
+<tr><td>Part A — Q1–Q5</td><td>Question Grade 0–5</td><td>×2, then fixed distribution</td><td>10</td></tr>
+<tr><td>Part B — Q6–Q8</td><td>Each rubric score 0–3</td><td>×2 per question</td><td>18</td></tr>
+<tr><td>Part C — Q9–Q11</td><td>Each rubric score 0–12</td><td>×2 per question</td><td>72</td></tr>
+<tr><td><strong>Overall</strong></td><td>—</td><td>Sum of converted question marks</td><td><strong>100</strong></td></tr>
+</tbody></table>
+<p data-astro-cid-5cfq7q76>The CAMU total is calculated from the converted question-wise values. The original Moodle Final grade is used as a source-side consistency check against the original, unscaled component scores; it is not copied directly into the converted CAMU total.</p>
 </section>
-<section id="absent" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>4. Handling students who have not submitted</h2>
-<p data-astro-cid-5cfq7q76>One practical detail needed special attention: a student with no Moodle submission should not be treated as a student with invalid marks. The converter now recognises the Moodle status indicating that nothing has been submitted and handles that record separately.</p>
-<table><thead><tr><th>Moodle status</th><th>CAMU IsAbs</th><th>Marks and total</th></tr></thead><tbody><tr><td>Submitted with valid marks</td><td><code>N</code></td><td>Converted values</td></tr><tr><td>Nothing has been submitted</td><td><code>Y</code></td><td>Left blank</td></tr><tr><td>Submitted with invalid marks</td><td><code>N</code></td><td>Conversion is blocked for review</td></tr></tbody></table>
-<p data-astro-cid-5cfq7q76>For absent records, the tool leaves the mark and total cells blank. It does not invent a pass/fail result or change the ineligibility field. This keeps the output aligned with the information available in the source files.</p>
+<section id="absent" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>4. Absence, invalid marks and the importance of keeping them distinct</h2>
+<p data-astro-cid-5cfq7q76>A missing submission is not the same as an invalid mark. Treating both cases as a blank cell would hide an important difference in the source data. The converter therefore handles the Moodle status <code>Nothing has been submitted</code> separately from a submitted record whose marks fail validation.</p>
+<table><thead><tr><th>Source condition</th><th>CAMU IsAbs</th><th>Mark fields and total</th><th>Processing outcome</th></tr></thead><tbody>
+<tr><td>Submitted with valid marks</td><td><code>N</code></td><td>Converted values</td><td>Eligible for output after validation</td></tr>
+<tr><td>Nothing has been submitted</td><td><code>Y</code></td><td>All mark fields and total remain blank</td><td>Handled as absent</td></tr>
+<tr><td>Submitted with invalid marks</td><td><code>N</code></td><td>No fabricated or capped values</td><td>Conversion is blocked for review</td></tr>
+</tbody></table>
+<p data-astro-cid-5cfq7q76>This distinction matters because the application should represent what the source file actually says. It should not invent marks, silently cap an out-of-range score, or infer an academic result. The existing <code>InEligible</code> and <code>Result Status</code> fields are preserved rather than being reinterpreted by the converter.</p>
 </section>
-<section id="validation" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>5. Validation is part of the workflow</h2>
-<p data-astro-cid-5cfq7q76>Automation should not mean accepting every output without review. The application checks register-number matching, missing or invalid marks, name differences and source-total discrepancies. When submitted marks are invalid or a blocking validation issue is found, conversion is stopped so that the issue can be checked.</p>
-<figure class="notebook-results"><img src="/images/blogs/sec-cia-camu-validation.svg" alt="Four validation checkpoints: match register numbers, confirm submission status, validate marks and verify the CAMU workbook" loading="lazy" width="1400" height="700"><figcaption>Figure 2. Four useful checkpoints before using the generated workbook.</figcaption></figure>
-<p data-astro-cid-5cfq7q76>A successful validation means the checks implemented by the application have passed. It does not replace a final inspection of the downloaded workbook or the institution's official marks-submission process.</p>
+<section id="validation" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>5. Validation is a control, not a cosmetic success message</h2>
+<p data-astro-cid-5cfq7q76>A generated Excel file is useful only when the underlying records and calculations are credible. The converter therefore checks the student matching, submission status, permitted score ranges and source-total consistency. It also identifies differences that require attention instead of quietly forcing the data into the expected shape.</p>
+<figure class="notebook-results"><img src="/images/blogs/sec-cia-camu-validation.svg" alt="Validation checkpoints for register-number matching, submission status, mark ranges and CAMU workbook review" loading="lazy" width="1400" height="700"><figcaption>Figure 2. Validation checkpoints built around record identity, submission state, score limits and output review.</figcaption></figure>
+<p data-astro-cid-5cfq7q76>For example, a Part A source grade outside 0–5, a Part B score outside 0–3 or a Part C score outside 0–12 is not silently adjusted. Such an input is treated as invalid and blocks conversion. This is deliberate: a visible exception is safer than a plausible-looking but incorrect mark.</p>
+<p data-astro-cid-5cfq7q76>Validation also has a defined boundary. A successful result means the checks implemented in the application have passed; it is not a guarantee that the source assessment is academically correct, nor a substitute for inspecting the downloaded workbook before marks are entered into CAMU.</p>
 </section>
-<section id="try" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>6. Try the application</h2>
-<p data-astro-cid-5cfq7q76>The converter is available online for faculty members who are authorised to work with the relevant assessment files.</p>
+<section id="engineering" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>6. Implementation and verification</h2>
+<p data-astro-cid-5cfq7q76>The utility is implemented in Python and presented through Streamlit, allowing the workbook workflow to be accessed through a browser. The conversion rules are kept in the processing layer rather than being treated as ad hoc spreadsheet edits in the interface. This separation makes the mark logic easier to test and reduces the risk of interface changes altering the underlying calculation.</p>
+<p data-astro-cid-5cfq7q76>The project includes automated tests for the conversion behaviour, including the Part A distribution, the Part B and Part C scaling rules, invalid input ranges and absence handling. The current local test run completed with <strong>113 tests passing</strong>. That is useful evidence that the implemented cases behave as expected, while still leaving real-workbook review and institutional verification as necessary steps.</p>
+<p data-astro-cid-5cfq7q76>The application is deployed on Streamlit Community Cloud. The hosted interface is intended to make testing convenient; it does not change the responsibility to handle assessment files in accordance with applicable institutional requirements.</p>
+</section>
+<section id="try" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>7. Try the converter</h2>
+<p data-astro-cid-5cfq7q76>Faculty members who are authorised to work with the relevant assessment files can open the hosted application and review its workflow.</p>
 <p><a class="button" href="https://sec-cia-camu-converter.streamlit.app" target="_blank" rel="noopener noreferrer">Open SEC CIA → CAMU Converter ↗</a></p>
-<p data-astro-cid-5cfq7q76>The basic workflow is:</p><ol><li>Open the application.</li><li>Upload the CAMU Excel template.</li><li>Upload the Moodle rubric marks export.</li><li>Review student matching and validation results.</li><li>Generate and download the converted workbook and matching report.</li><li>Inspect the output before any actual marks submission.</li></ol>
+<ol><li>Open the application in your browser.</li><li>Upload the CAMU student-result template.</li><li>Upload the Moodle rubric marks export for the corresponding assessment.</li><li>Review the matching summary and any validation messages.</li><li>Generate the converted workbook and matching report when the checks allow it.</li><li>Inspect the downloaded files and confirm the marks before using the output in the official workflow.</li></ol>
+<p data-astro-cid-5cfq7q76>Please test with sample or appropriately authorised files. Do not upload student information to a hosted service unless its use is permitted under your institution's data-handling requirements.</p>
 </section>
-<section id="feedback" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>7. Your feedback will help improve it</h2>
-<p data-astro-cid-5cfq7q76>I would be glad if fellow faculty members could try the application and share practical feedback. Is the workflow easy to follow? Does the generated workbook match the expected CAMU format? Are the student matching and absent-student checks clear? Please also let me know if you notice an error, an unclear message or a useful improvement.</p>
-<p data-astro-cid-5cfq7q76>When sharing feedback, please do not include student names, register numbers, marks or screenshots containing identifiable student information. A description of the issue is usually enough.</p>
+<section id="feedback" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>8. Feedback from faculty members is welcome</h2>
+<p data-astro-cid-5cfq7q76>This tool has been shaped around a practical academic workflow, and feedback from people who work with assessment records is especially valuable. I welcome observations about the clarity of the upload process, the usefulness of the matching report, the correctness of the generated CAMU layout and any edge cases that the current validation should handle more clearly.</p>
+<p data-astro-cid-5cfq7q76>If you encounter an issue, please describe the step and the message displayed. Avoid sharing student names, register numbers, marks or screenshots containing identifiable student information. A sanitised example is preferable when a sample is needed.</p>
 </section>
-<section id="important" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>8. An important clarification</h2>
-<div class="callout"><strong>Independent faculty-support utility — not an official college application.</strong><p>This is an independently developed utility intended to simplify a repetitive academic task. It is not an official Saveetha Engineering College application, and it is not an officially approved or endorsed CAMU integration. It is shared for exploration, testing and feedback only. Please continue to follow institutional instructions and approved procedures for marks submission.</p></div>
-<p data-astro-cid-5cfq7q76>Please use only files you are authorised to process. Before uploading real student information to any hosted service, ensure that its use is permitted under the applicable institutional data-handling requirements. The generated workbook must be checked by the responsible faculty member before use.</p>
+<section id="important" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>9. Scope and institutional clarification</h2>
+<div class="callout"><strong>An independently developed faculty-support utility — not an official college application.</strong><p>This project is independently developed. It is not an official Saveetha Engineering College application, and it is not an officially approved or endorsed CAMU integration. It is shared for exploration, testing and constructive feedback. It does not replace institutional instructions, approval processes or the official marks-submission workflow.</p></div>
+<p data-astro-cid-5cfq7q76>The faculty member remains responsible for confirming the source data, reviewing the generated workbook and following the applicable institutional process. The application should be used only with files that the user is authorised to process.</p>
 </section>
-<section id="closing" data-astro-cid-5cfq7q76><h2 data-astro-cid-5cfq7q76>9. A small step towards a simpler workflow</h2>
-<p data-astro-cid-5cfq7q76>Not every useful technology project needs to begin with a large platform or a complex model. Sometimes, a small improvement to a task we repeat every week can make a meaningful difference. This project is one attempt to apply Python, Excel automation and validation to an everyday academic workflow.</p>
-<p data-astro-cid-5cfq7q76>Thank you for taking a look. I welcome your suggestions and constructive feedback.</p>
+<section id="closing" data-astro-cid-5cfq7q76>
+<h2 data-astro-cid-5cfq7q76>10. Applying automation where it genuinely helps</h2>
+<p data-astro-cid-5cfq7q76>This project began with a familiar task rather than an attempt to introduce technology for its own sake. It brings together a defined set of conversion rules, spreadsheet processing and validation in a small tool that can be evaluated against a real academic workflow.</p>
+<p data-astro-cid-5cfq7q76>For me, the useful lesson is that practical automation is not simply about reducing clicks. It is about making the process more consistent, making exceptions easier to identify and preserving human responsibility wherever a decision has academic consequences.</p>
+<p data-astro-cid-5cfq7q76>I hope the converter is useful as a starting point. Your experience and constructive suggestions will help identify where it can be made clearer and more dependable.</p>
 <p data-astro-cid-5cfq7q76><strong>Dr. Michael Mahesh K.</strong><br>Professor<br>Saveetha Engineering College, Chennai</p>
 </section>
 </article>
